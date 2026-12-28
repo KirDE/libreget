@@ -41,8 +41,7 @@
     aria-hidden="true"
   >
     <img
-      src="/icons/nav/{penguin}-32.png"
-      srcset="/icons/nav/{penguin}-32.png 1x, /icons/nav/{penguin}-64.png 2x"
+      src="/icons/nav/{penguin}.svg"
       alt=""
       width={size}
       height={size}
@@ -94,17 +93,6 @@
     height: var(--icon-size);
     object-fit: contain;
     display: block;
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
-    transition: transform 0.15s var(--ease-out, ease-out);
-  }
-
-  .nav-icon-active .nav-penguin-img {
-    transform: scale(1.08);
-  }
-
-  :global(.mac-nav-item:hover) .nav-penguin-img:not(.nav-icon-active) {
-    transform: scale(1.08);
   }
 
   .nav-tile {
@@ -141,11 +129,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .nav-penguin-img,
     .nav-tile {
       transition: none;
     }
-    :global(.mac-nav-item:hover) .nav-penguin-img:not(.nav-icon-active),
     :global(.mac-nav-item:hover) .nav-tile:not(.nav-icon-active) {
       transform: none;
     }

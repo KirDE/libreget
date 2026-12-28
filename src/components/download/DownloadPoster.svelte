@@ -32,7 +32,10 @@
     failed = false;
   });
 
-  let art = $derived(`/emoji/${ART[kind ?? "generic"] ?? "package"}.png`);
+  const SVG_ART = new Set(["books", "headphone", "clapper_board"]);
+
+  let artName = $derived(ART[kind ?? "generic"] ?? "package");
+  let art = $derived(`/emoji/${artName}.${SVG_ART.has(artName) ? "svg" : "png"}`);
   let showImage = $derived(!!src && !failed);
 
   function fmtDuration(total: number): string {

@@ -4,7 +4,7 @@
   type MascotEmotion = "idle" | "downloading" | "error" | "stalled" | "queue" | "complete" | "amazed";
 
   function emotionToSrc(e: MascotEmotion): string {
-    return `/mascot/${e}.png`;
+    return `/mascot/${e}.svg`;
   }
 
   let {
@@ -19,7 +19,7 @@
     bubbleText?: string;
   } = $props();
 
-  let currentSrc = $state("/mascot/idle.png");
+  let currentSrc = $state("/mascot/idle.svg");
   let showCurrent = $state(false);
   let errored = $state(false);
   let transitionTimer: ReturnType<typeof setTimeout> | null = null;

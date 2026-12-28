@@ -25,13 +25,13 @@
 
   {#if !category}
     <div class="tools-empty">
-      <img class="empty-state-art" src="/emoji/warning.png" alt="" width="96" height="96" />
+      <img class="empty-state-art" src="/emoji/warning.svg" alt="" width="96" height="96" />
       <h2>{$t("tools.hub.empty_title")}</h2>
     </div>
   {:else}
     <header class="tools-category-head">
       {#if category.id === 'youtube'}
-        <img src="/icons/tube-64.png" alt="" class="tools-cat-hero-img" width="64" height="64" draggable="false" />
+        <img src="/icons/tube.svg" alt="" class="tools-cat-hero-img" width="64" height="64" draggable="false" />
       {:else}
         <ToolIcon icon={category.icon} from={category.from} to={category.to} via={category.via} size={72} />
       {/if}

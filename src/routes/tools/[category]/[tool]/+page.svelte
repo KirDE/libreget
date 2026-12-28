@@ -329,7 +329,7 @@
 
   {#if !tool}
     <div class="tools-empty">
-      <img class="empty-state-art" src="/emoji/warning.png" alt="" width="96" height="96" />
+      <img class="empty-state-art" src="/emoji/warning.svg" alt="" width="96" height="96" />
       <h2>{$t("tools.hub.empty_title")}</h2>
     </div>
   {:else}
