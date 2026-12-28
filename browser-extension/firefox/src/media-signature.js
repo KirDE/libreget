@@ -1,5 +1,5 @@
 // Portions adapted from cat-catch (js/m3u8.js)
-// Copyright (c) xifangczy — https://github.com/xifangczy/cat-catch
+// Copyright (c) xifangczy (https://github.com/xifangczy/cat-catch)
 // Licensed under GPL-3.0, same as this project.
 
 // Binary signature recognition for downloaded media payloads.
@@ -95,7 +95,7 @@ function isMpegTs(bytes) {
 }
 
 /**
- * Report whether the payload is really an HTML/XML document — the shape a CDN
+ * Report whether the payload is really an HTML/XML document, the shape a CDN
  * error page takes when it is served with a 200 status and a media file name.
  * @param {ArrayBuffer|Uint8Array|number[]|null|undefined} buffer
  * @returns {boolean}
@@ -126,7 +126,7 @@ export function looksLikeHtml(buffer) {
 
   // An XML declaration on its own proves nothing: an SVG exported by any design
   // tool opens with one, and so does a DASH manifest. What separates a document
-  // from a file is the element that follows — `<html` for an XHTML error page,
+  // from a file is the element that follows: `<html` for an XHTML error page,
   // `<error` for the XML body an S3-style object store returns for a denied or
   // expired link. Content roots (`<svg`, `<mpd`, `<rss`) carry neither.
   if (head.startsWith("<?xml")) {
@@ -175,7 +175,7 @@ export function sniffMediaFormat(buffer) {
   // both start with 0xFF and both keep their sync bits in the top of byte 1.
   // The MP3 test is the looser one (11-bit sync, mask 0xE0) and ADTS the more
   // specific (12-bit sync, mask 0xF0), so ADTS is tried first. Mask 0xF0 alone
-  // is not enough though — a common MP3 header such as FF FB also satisfies it.
+  // is not enough though: a common MP3 header such as FF FB also satisfies it.
   // The tie-breaker is the layer field (byte 1, bits 2-1): ADTS always encodes
   // layer 00, while a valid MPEG audio frame never does. Testing 0xF6 checks
   // the 12-bit sync and that layer field in one go (matches F0, F1, F8, F9).
@@ -198,8 +198,8 @@ export function isPlausibleMedia(buffer) {
 
 /**
  * Some servers disguise media segments as images. Drop the PNG or JPEG wrapper
- * and return the payload that follows it. Anything else — including an image
- * signature whose end marker is missing — is returned untouched, by reference.
+ * and return the payload that follows it. Anything else (including an image
+ * signature whose end marker is missing) is returned untouched, by reference.
  * @param {ArrayBuffer|Uint8Array|number[]|null|undefined} buffer
  * @returns {Uint8Array|ArrayBuffer|number[]|null|undefined} the trimmed payload
  *   as a Uint8Array, or the original argument when there is nothing to strip.

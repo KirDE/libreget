@@ -135,8 +135,8 @@ async function init() {
 }
 
 // Deep search hooks the page itself, so it stays opt-in and only appears where
-// the browser can register a MAIN-world content script — Chrome 111+ and
-// Firefox 128+. Older Firefox simply never sees the control.
+// the browser can register a MAIN-world content script (Chrome 111+ and
+// Firefox 128+). Older Firefox simply never sees the control.
 function initDeepSearchToggle() {
   const group = document.getElementById("deep-search-group");
   const toggle = document.getElementById("deep-search-toggle");
@@ -495,8 +495,8 @@ async function sendPair(pair) {
   return { ok: video.ok && audio.ok, cookieSummary: video.cookieSummary ?? audio.cookieSummary };
 }
 
-// An m3u8 has no size worth showing — the manifest is a few KB while the media
-// behind it is hundreds of MB — so the row starts without one and fills in once
+// An m3u8 has no size worth showing (the manifest is a few KB while the media
+// behind it is hundreds of MB), so the row starts without one and fills in once
 // a few segments have been sampled. Failure is silent: the row simply keeps the
 // domain it already shows.
 function attachHlsSizeEstimate(item, master, fallbackMeta) {
@@ -604,7 +604,7 @@ function pickBestMedia(media) {
   }
 
   // A DASH manifest carries no useful size, so it can only be picked by recency
-  // — and without this a page whose only media is an mpd renders as "listening"
+  // Without this, a page whose only media is an mpd renders as "listening"
   // while the item sits in the list underneath.
   const dashItems = media.filter(m => m.mediaType === "dash");
   if (dashItems.length > 0) {

@@ -285,6 +285,6 @@
     "message": "Found in page"
   },
   "popup_manifest_gone": {
-    "message": "That playlist was found in a page that has since reloaded — open it again"
+    "message": "That playlist was found in a page that has since reloaded. Open it again"
   }
 }

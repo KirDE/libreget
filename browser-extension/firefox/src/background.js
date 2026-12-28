@@ -39,7 +39,7 @@ async function isPaired() {
 
 // Keep a low-frequency poll alive while unpaired so that, the moment the user
 // clicks "Pair extension" in the desktop app (which opens a ~120s single-use
-// window), the extension grabs the token on its own — no copy-paste, no
+// window), the extension grabs the token on its own: no copy-paste, no
 // returning to the extension. The alarm clears itself once paired.
 async function runAutoPairTick() {
   if (await isPaired()) {
@@ -149,7 +149,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
       }
     }
   } catch {
-    // storage unavailable — fall back to the previous behaviour and only
+    // storage unavailable; fall back to the previous behaviour and only
     // open on a real install.
     if (details?.reason === "install") {
       chrome.runtime.openOptionsPage().catch(() => {});
@@ -460,7 +460,7 @@ async function handleSendToApp(msg) {
     if (manifestText) {
       message.manifestText = manifestText;
     } else if (isSyntheticManifestUrl(url)) {
-      // The text lived in the page and the page is gone — a reload, a closed
+      // The text lived in the page and the page is gone: a reload, a closed
       // tab, an evicted entry. A synthetic URL is an identity, not an address,
       // so there is nothing left to download and no fallback to try. Say so
       // instead of queueing a URL that can only fail at DNS.
@@ -497,8 +497,8 @@ async function handleSendToApp(msg) {
 
   // Fallback: libreget:// scheme handler. The desktop app is launched (or
   // brought to focus) and the URL is queued, but cookies aren't forwarded
-  // — the user can pair the bridge from the extension's options page to
-  // get the full experience.
+  // (the user can pair the bridge from the extension's options page to
+  // get the full experience).
   const schemeResult = await openLibregetScheme(url);
   if (schemeResult?.ok) {
     return { ok: true, viaScheme: true, cookieSummary, bridgeReason: bridgeResult?.reason };
@@ -707,7 +707,7 @@ async function scanOpenTabsForCookies() {
   }
 }
 
-// Scan every tracked platform — useful when the user logged into a service
+// Scan every tracked platform; useful when the user logged into a service
 // before installing the extension (no cookies.onChanged event was ever fired
 // for that login, and they may not have a tab open right now).
 async function scanAllPlatformsForCookies() {
@@ -740,7 +740,7 @@ async function scanAllPlatformsForCookies() {
 
 scanOpenTabsForCookies();
 // Also do a proactive sweep for users who logged in BEFORE installing the
-// extension (cookies.onChanged never fired, no tab open) — covers SoundCloud,
+// extension (cookies.onChanged never fired, no tab open); covers SoundCloud,
 // YouTube etc. when the user already had a session in their browser.
 scanAllPlatformsForCookies();
 

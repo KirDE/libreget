@@ -174,7 +174,7 @@ test("describeRegexTest shows the URL an accept rule rebuilds", () => {
   assert.equal(result.url, "https://cdn.example.com/v/f.mp4?x=1");
   assert.equal(
     result.text,
-    "Rule 2 matches — captured as https://cdn.example.com/v/f.mp4?x=1 (saved as .mp4)",
+    "Rule 2 matches: captured as https://cdn.example.com/v/f.mp4?x=1 (saved as .mp4)",
   );
 });
 
@@ -184,7 +184,7 @@ test("describeRegexTest says so when a rule matches without rewriting", () => {
   ]);
   assert.equal(result.state, "accepted");
   assert.equal(result.url, "https://cdn.example.com/v/f.mp4");
-  assert.equal(result.text, "Rule 1 matches — captured as is.");
+  assert.equal(result.text, "Rule 1 matches: captured as is.");
 });
 
 test("describeRegexTest falls through when nothing matches", () => {

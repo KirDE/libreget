@@ -2,8 +2,8 @@
  * Inventário das extensões instaladas ("extension backup").
  *
  * O Chrome está desligando as extensões Manifest V2. Antes de elas sumirem, o
- * usuário quer um registro do que tinha instalado — nome, versão, permissões e
- * link da loja — para conseguir reinstalar ou procurar substituto depois.
+ * usuário quer um registro do que tinha instalado (nome, versão, permissões e
+ * link da loja) para conseguir reinstalar ou procurar substituto depois.
  *
  * Este módulo é puro de propósito: recebe a lista crua de
  * `chrome.management.getAll()` e devolve o inventário normalizado + os arquivos
@@ -13,7 +13,7 @@
  * Limitação honesta: `chrome.management.ExtensionInfo` NÃO expõe o
  * `manifest_version`. A versão do manifest é inferida por permissões que só
  * existem em um dos dois modelos, e o motivo da inferência viaja junto no
- * resultado. Quando não dá para saber, o campo fica `null` — não se inventa.
+ * resultado. Quando não dá para saber, o campo fica `null`; não se inventa.
  */
 
 export const CHROME_WEB_STORE_DETAIL = "https://chromewebstore.google.com/detail/";
@@ -40,7 +40,7 @@ export const MV3_ONLY_PERMISSIONS = [
  * Permissões que só existem no Manifest V2. `webRequestBlocking` é o coração
  * dos bloqueadores antigos e é justamente o que o MV3 tirou (a exceção são
  * extensões instaladas por política de empresa, que ainda podem pedir isso em
- * MV3 — por isso o sinal é "provável", não "certo").
+ * MV3, por isso o sinal é "provável", não "certo").
  */
 export const MV2_ONLY_PERMISSIONS = ["webRequestBlocking"];
 
@@ -271,9 +271,9 @@ function stateLabel(entry) {
 }
 
 function manifestLabel(entry) {
-  if (entry.manifestVersion === null) return `Manifest version unknown — ${entry.manifestVersionSource}`;
+  if (entry.manifestVersion === null) return `Manifest version unknown: ${entry.manifestVersionSource}`;
   const suffix = entry.manifestVersionConfidence === "certain" ? "" : " (inferred)";
-  return `Manifest V${entry.manifestVersion}${suffix} — ${entry.manifestVersionSource}`;
+  return `Manifest V${entry.manifestVersion}${suffix}: ${entry.manifestVersionSource}`;
 }
 
 const MV2_WARNING =
@@ -291,7 +291,7 @@ function mdEscape(text) {
 
 function markdownEntry(entry) {
   const lines = [];
-  lines.push(`### ${mdEscape(entry.name)}${entry.version ? ` — ${mdEscape(entry.version)}` : ""}`);
+  lines.push(`### ${mdEscape(entry.name)}${entry.version ? ` (${mdEscape(entry.version)})` : ""}`);
   lines.push("");
   lines.push(`- ID: \`${entry.id}\``);
   lines.push(`- Store page: ${entry.storeUrl ?? "unknown"}`);
@@ -307,7 +307,7 @@ function markdownEntry(entry) {
 export function buildMarkdown(backup) {
   const { summary } = backup;
   const out = [];
-  out.push(`# Installed extensions — ${backup.browser}`);
+  out.push(`# Installed extensions (${backup.browser})`);
   out.push("");
   out.push(`Exported by LibreGet on ${backup.generatedAt}.`);
   out.push("");
@@ -323,7 +323,7 @@ export function buildMarkdown(backup) {
   out.push("");
 
   const mv2 = backup.extensions.filter((e) => e.manifestVersion === 2);
-  out.push("## Manifest V2 — at risk");
+  out.push("## Manifest V2 (at risk)");
   out.push("");
   out.push(MV2_WARNING);
   out.push("");
@@ -422,7 +422,7 @@ export function buildHtml(backup) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Installed extensions — ${escapeHtml(backup.browser)}</title>
+<title>Installed extensions (${escapeHtml(backup.browser)})</title>
 <style>
 :root { color-scheme: dark; }
 body { margin: 0; padding: 32px 20px; background: #101114; color: #f5f7fb;
@@ -457,7 +457,7 @@ th { color: #95a0b7; font-weight: 500; }
 </head>
 <body>
 <main>
-<h1>Installed extensions — ${escapeHtml(backup.browser)}</h1>
+<h1>Installed extensions (${escapeHtml(backup.browser)})</h1>
 <p class="meta">Exported by LibreGet on ${escapeHtml(backup.generatedAt)}.</p>
 <ul class="summary">
 <li><b>${summary.total}</b>total</li>
@@ -470,7 +470,7 @@ th { color: #95a0b7; font-weight: 500; }
 </ul>
 <p class="note">${escapeHtml(STORE_NOTE)}</p>
 <section class="at-risk">
-<h2 class="warn">Manifest V2 — at risk</h2>
+<h2 class="warn">Manifest V2 (at risk)</h2>
 <p class="note">${escapeHtml(MV2_WARNING)}</p>
 ${mv2.length === 0 ? empty : mv2.map(htmlEntry).join("")}
 </section>

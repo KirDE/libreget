@@ -8,7 +8,7 @@
  * A permissão `management` é opcional de propósito: ela não vem declarada em
  * `permissions`, então a extensão não pede acesso à lista de extensões de
  * ninguém que não clicar no botão. `chrome.permissions.request` só funciona a
- * partir de um gesto do usuário — daí o botão "Allow access and scan".
+ * partir de um gesto do usuário, daí o botão "Allow access and scan".
  */
 
 import {
@@ -136,7 +136,7 @@ function renderMv2(entries) {
 
     const name = document.createElement("div");
     name.className = "ext-name";
-    name.textContent = entry.version ? `${entry.name} — ${entry.version}` : entry.name;
+    name.textContent = entry.version ? `${entry.name} (${entry.version})` : entry.name;
 
     const meta = document.createElement("div");
     meta.className = "ext-meta";
@@ -202,7 +202,7 @@ async function scan() {
   const risky = backup.summary.mv2;
   setStatus(
     risky > 0
-      ? `${backup.summary.total} extensions read — ${risky} still on Manifest V2. Export a copy before Chrome turns them off.`
+      ? `${backup.summary.total} extensions read: ${risky} still on Manifest V2. Export a copy before Chrome turns them off.`
       : `${backup.summary.total} extensions read. Export a copy to keep the list.`,
     "ok",
   );
@@ -220,13 +220,13 @@ async function requestPermission() {
   if (!granted) {
     setPermissionState("missing", "Access to the extension list was denied.");
     setStatus(
-      "Without that access the list cannot be read. Nothing else changed — click the button again if you change your mind.",
+      "Without that access the list cannot be read. Nothing else changed. Click the button again if you change your mind.",
       "error",
     );
     return;
   }
 
-  setPermissionState("found", "Access granted — reading the list on this machine only.");
+  setPermissionState("found", "Access granted. Reading the list on this machine only.");
   grantBtn.hidden = true;
   await scan();
 }
@@ -271,7 +271,7 @@ mdBtn.addEventListener("click", () => exportAs("md"));
 async function init() {
   setExportsEnabled(false);
   if (await hasPermission()) {
-    setPermissionState("found", "Access granted — reading the list on this machine only.");
+    setPermissionState("found", "Access granted. Reading the list on this machine only.");
     await scan();
     return;
   }

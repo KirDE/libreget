@@ -275,7 +275,7 @@ test("buildHtml escapes hostile names and keeps MV2 on top", () => {
   assert.ok(!html.includes("<script>alert(1)</script>"));
   assert.ok(html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
   assert.ok(html.startsWith("<!doctype html>"));
-  assert.ok(html.indexOf("Manifest V2 — at risk") < html.indexOf("Modern Tool"));
+  assert.ok(html.indexOf("Manifest V2 (at risk)") < html.indexOf("Modern Tool"));
   assert.ok(html.includes(`https://chromewebstore.google.com/detail/${evil.id}`));
 });
 

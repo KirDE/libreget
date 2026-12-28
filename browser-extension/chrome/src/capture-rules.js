@@ -1,10 +1,10 @@
 // Portions adapted from cat-catch (js/background.js, js/init.js)
-// Copyright (c) xifangczy — https://github.com/xifangczy/cat-catch
+// Copyright (c) xifangczy (https://github.com/xifangczy/cat-catch)
 // Licensed under GPL-3.0, same as this project.
 //
 // User-editable capture rules: three tables (extensions, content types, regex)
 // that will eventually replace the fixed detection constants in the sniffer.
-// This module is pure logic only — persistence and UI live elsewhere.
+// This module is pure logic only; persistence and UI live elsewhere.
 
 import {
   MEDIA_CONTENT_TYPES,
@@ -63,7 +63,7 @@ function unitMultiplier(unit) {
  * Parse a size rule typed by the user into a comparison descriptor.
  * Accepts ">100 KB", "<1 GB", "=500 KB", ">=2 MB", "<=2 MB", "!=0" and
  * ranges like "500-1000 MB". Units are case-insensitive and base 1024;
- * a bare number is read as bytes. Never throws — invalid input returns null.
+ * a bare number is read as bytes. Never throws; invalid input returns null.
  * @param {string|number|null|undefined} input
  * @returns {{operator: string, size: number}|{operator: "~", min: number, max: number}|null}
  */
@@ -134,7 +134,7 @@ export function matchesSize(bytes, rule) {
 
 /**
  * Pre-compile user regex rules. An invalid pattern disables that single rule
- * and records the error for the UI — it never throws and never affects the
+ * and records the error for the UI; it never throws and never affects the
  * other rules.
  * @param {Array<{pattern?: string, flags?: string, action?: string, ext?: string, enabled?: boolean}|string>} rules
  * @returns {Array<object>} compiled rules

@@ -33,7 +33,7 @@ export async function handleSupportedActionClick({
       cookies = await getCookies(platform);
     }
   } catch {
-    // Cookie extraction failed — continue without cookies
+    // Cookie extraction failed; continue without cookies
   }
 
   try {

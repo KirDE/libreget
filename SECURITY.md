@@ -42,6 +42,6 @@ To report a vulnerability responsibly:
 
 ### Out of scope
 
-- Vulnerabilities inside third-party tools themselves (`yt-dlp`, `FFmpeg`, `gallery-dl`, `aria2`, etc.) — report those upstream (please also notify us if LibreGet exposes or worsens the risk)
+- Vulnerabilities inside third-party tools themselves (`yt-dlp`, `FFmpeg`, `gallery-dl`, `aria2`, etc.): report those upstream (please also notify us if LibreGet exposes or worsens the risk)
 - Third-party websites that LibreGet downloads from
 - Attack scenarios that assume an attacker already has control of your local user account on the machine

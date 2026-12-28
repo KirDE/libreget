@@ -23,7 +23,7 @@ const HEALTH_TIMEOUT_MS = 1500;
 const ENQUEUE_TIMEOUT_MS = 8000;
 const PROTOCOL_VERSION = 1;
 const DEFAULT_ENDPOINT = "http://127.0.0.1:47720";
-// Mirrors `PORT_RANGE` in src-tauri/src/local_bridge.rs — kept narrow so the
+// Mirrors `PORT_RANGE` in src-tauri/src/local_bridge.rs, kept narrow so the
 // auto-discovery probe is fast.
 export const DEFAULT_PORT_RANGE = [
   47720, 47721, 47722, 47723, 47724, 47725, 47726, 47727, 47728, 47729,
@@ -87,7 +87,7 @@ export async function saveAutoCaptureCookies(
   });
 }
 
-// Forget the stored token (keep the endpoint — it's still valid). Used when
+// Forget the stored token (keep the endpoint; it's still valid). Used when
 // the desktop app rejects our bearer, e.g. after the user rotated the token
 // in Settings; keeping the stale token around would leave this browser
 // permanently unable to re-pair.
@@ -192,7 +192,7 @@ export async function checkBridgeHealth(
 
 // One-shot auto-pair. If we don't have a token yet, discover the bridge and
 // ask `POST /v1/pair`. That endpoint only returns the token while the user has
-// an active, single-use, ~120s pairing window open in the desktop app — so
+// an active, single-use, ~120s pairing window open in the desktop app, so
 // this turns "find the token, copy, paste" into a single click in the app.
 export async function autoPair({
   fetchImpl = typeof fetch !== "undefined" ? fetch : null,
@@ -286,7 +286,7 @@ export async function sendViaBridge(
   }
 
   if (response.status === 401 || response.status === 403) {
-    // Stale token (rotated/reset in the app) — drop it and re-arm autopair
+    // Stale token (rotated/reset in the app): drop it and re-arm autopair
     // so this browser can pair again instead of being locked out forever.
     await handleUnauthorized(storage);
     return {
@@ -377,7 +377,7 @@ export async function sendCookiesViaBridge(
   }
 
   if (response.status === 401 || response.status === 403) {
-    // Stale token (rotated/reset in the app) — drop it and re-arm autopair
+    // Stale token (rotated/reset in the app): drop it and re-arm autopair
     // so this browser can pair again instead of being locked out forever.
     await handleUnauthorized(storage);
     return {

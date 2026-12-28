@@ -285,6 +285,6 @@
     "message": "Achado na página"
   },
   "popup_manifest_gone": {
-    "message": "Essa playlist foi achada numa página que já recarregou — abra de novo"
+    "message": "Essa playlist foi achada numa página que já recarregou. Abra de novo"
   }
 }

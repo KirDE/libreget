@@ -45,7 +45,7 @@ const SIZE_PHRASES = Object.freeze({
   "!=": size => `any size except ${size}`,
 });
 
-export const SIZE_RULE_HELP = "Not a size rule — try \">=50 KB\", \"<1 GB\" or \"500-1000 MB\".";
+export const SIZE_RULE_HELP = "Not a size rule. Try \">=50 KB\", \"<1 GB\" or \"500-1000 MB\".";
 
 /**
  * Render a byte count in the largest unit it actually reaches, with at most
@@ -198,7 +198,7 @@ export function describeRegexTest(url, rules) {
   if (!result) {
     return {
       state: "no-match",
-      text: "No rule matched — the extension and content-type tables decide this URL.",
+      text: "No rule matched: the extension and content-type tables decide this URL.",
       url: "",
     };
   }
@@ -206,15 +206,15 @@ export function describeRegexTest(url, rules) {
   const position = compiled.indexOf(result.rule) + 1;
   const label = position > 0 ? `Rule ${position}` : "A rule";
   if (result.action === "block") {
-    return { state: "blocked", text: `${label} blocks this URL — it is never captured.`, url: "" };
+    return { state: "blocked", text: `${label} blocks this URL; it is never captured.`, url: "" };
   }
 
   const ext = typeof result.ext === "string" ? result.ext.replace(/^\.+/, "") : "";
   const savedAs = ext === "" ? "" : ` (saved as .${ext})`;
   if (result.url === text) {
-    return { state: "accepted", text: `${label} matches — captured as is${savedAs}.`, url: result.url };
+    return { state: "accepted", text: `${label} matches: captured as is${savedAs}.`, url: result.url };
   }
-  return { state: "accepted", text: `${label} matches — captured as ${result.url}${savedAs}`, url: result.url };
+  return { state: "accepted", text: `${label} matches: captured as ${result.url}${savedAs}`, url: result.url };
 }
 
 // ---------------------------------------------------------------------------
@@ -288,7 +288,7 @@ if (typeof document !== "undefined") {
     endpointInput.value = endpoint || "";
     tokenInput.value = token || "";
     setDiscovery("found", `Paired with LibreGet at ${endpoint}.`);
-    setStatus("Paired automatically — you're all set.", "ok");
+    setStatus("Paired automatically. You're all set.", "ok");
     stopPairPolling();
   }
 
@@ -357,8 +357,8 @@ if (typeof document !== "undefined") {
     }
 
     // Skip auto-discovery if the user is already paired AND we have a stored
-    // endpoint that responds — they're probably here to change the token, no
-    // need to overwrite the URL they trust.
+    // endpoint that responds (they're probably here to change the token, no
+    // need to overwrite the URL they trust).
     if (alreadyPaired) {
       const result = await checkBridgeHealth(endpoint);
       if (result.ok) {
@@ -381,7 +381,7 @@ if (typeof document !== "undefined") {
         `Found LibreGet${versionSuffix} on ${found.endpoint}. Paste the token from LibreGet → Settings → Network → Browser extension to finish.`
       );
       endpointHint.textContent =
-        "Auto-detected — change only if your LibreGet runs on a different host.";
+        "Auto-detected. Change only if your LibreGet runs on a different host.";
       return;
     }
 
@@ -390,7 +390,7 @@ if (typeof document !== "undefined") {
     if (advancedDetails) advancedDetails.open = true;
     setDiscovery(
       "missing",
-      "LibreGet doesn't seem to be running. Launch the desktop app, then refresh this page — or set the endpoint manually below."
+      "LibreGet doesn't seem to be running. Launch the desktop app, then refresh this page, or set the endpoint manually below."
     );
   }
 
@@ -431,7 +431,7 @@ if (typeof document !== "undefined") {
       const paired = await tryAutoPair({ force: true });
       if (paired) return;
       setStatus(
-        "No open pairing window found. In LibreGet, go to Settings → Network → Browser extension and click \"Pair extension\", then try again (or just wait — this page keeps retrying).",
+        "No open pairing window found. In LibreGet, go to Settings → Network → Browser extension and click \"Pair extension\", then try again (or wait: this page keeps retrying).",
         "error"
       );
       if (!document.hidden) startPairPolling();
@@ -725,7 +725,7 @@ if (typeof document !== "undefined") {
   async function saveRulesNow() {
     const bad = firstBadRow();
     if (bad) {
-      setRulesStatus(`Fix the highlighted ${bad} — nothing was saved.`, "error");
+      setRulesStatus(`Fix the highlighted ${bad}; nothing was saved.`, "error");
       return;
     }
     try {

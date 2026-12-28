@@ -1,5 +1,5 @@
 // Portions adapted from cat-catch (catch-script/search.js)
-// Copyright (c) xifangczy — https://github.com/xifangczy/cat-catch
+// Copyright (c) xifangczy (https://github.com/xifangczy/cat-catch)
 // Licensed under GPL-3.0, same as this project.
 //
 // Isolated-world half of deep search. It is the only side that can talk to

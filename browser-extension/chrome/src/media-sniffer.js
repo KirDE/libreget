@@ -76,7 +76,7 @@ const persistTimers = new Map();
 
 // Entries are normally removed in onHeadersReceived / onErrorOccurred, but a
 // redirected or cancelled request can leave one behind forever. Cap the map and
-// drop the oldest half when it fills up — insertion order is chronological.
+// drop the oldest half when it fills up; insertion order is chronological.
 export const MAX_PENDING_REQUESTS = 4096;
 // Infinite-scroll feeds share one query-stripped pageKey for 24h; bounding
 // entries and batching storage writes avoids multi-MB IDB churn while scrolling.
@@ -381,7 +381,7 @@ export async function restoreMedia() {
 // Must be called synchronously while the service worker module is evaluated.
 // In MV3 an event only wakes a terminated worker back up if its listener was
 // registered during that first synchronous pass, so registration can never wait
-// on a promise — the enable check lives inside each handler instead.
+// on a promise; the enable check lives inside each handler instead.
 // Files the entry under the tab's page key and persists the page. Shared by the
 // webRequest sniffer and by deep search, which finds media the network layer
 // never sees. Resolves to false when the tab has no usable page key (an
@@ -478,7 +478,7 @@ export function registerSnifferListeners(onMediaDetected) {
 
       // The user's regex table gets the first and last word. A block rule kills
       // the request outright; an accept rule bypasses every heuristic below,
-      // because its whole purpose is to catch what the heuristics miss — an
+      // because its whole purpose is to catch what the heuristics miss: an
       // Instagram byte-range fragment, say, which isPlatformCdnFragment drops
       // and which the accept rule rewrites into the URL of the whole file.
       const regexResult = applyRegexRules(url, getCompiledRegexRules());

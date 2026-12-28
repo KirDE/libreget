@@ -31,7 +31,7 @@ const MATCHES = ["*://*/*"];
 //
 // That second part is what makes this the loopback address and not a reserved
 // `.invalid` name. `registerContentScripts` refuses a pattern the extension has
-// no host permission for, and the wildcard is optional — only granted once the
+// no host permission for, and the wildcard is optional, only granted once the
 // user turns something on. Probing an origin we do not hold yet would fail on a
 // fresh install for lack of permission, be read as "MAIN world unsupported",
 // and hide the toggle that asks for the permission in the first place. The

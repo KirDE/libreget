@@ -1,5 +1,5 @@
 // Portions adapted from cat-catch (js/background.js)
-// Copyright (c) xifangczy — https://github.com/xifangczy/cat-catch
+// Copyright (c) xifangczy (https://github.com/xifangczy/cat-catch)
 // Licensed under GPL-3.0, same as this project.
 
 // Adaptive players request the video track and its audio track back to back, so

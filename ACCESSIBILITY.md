@@ -26,6 +26,6 @@ If a missing label, keyboard trap, contrast issue, or screen-reader bug stops yo
 
 ## Notes for contributors
 
-- Do not add `svelte-ignore a11y_` comments to silence warnings on controls users need to reach—use proper semantic elements, accessible labels, and keyboard handlers.
+- Do not add `svelte-ignore a11y_` comments to silence warnings on controls users need to reach. Use proper semantic elements, accessible labels, and keyboard handlers.
 - Localize all UI and `aria-label` strings in `src/lib/i18n/en.json` (`pnpm generate:i18n-keys`) instead of hardcoding English or Portuguese strings.
 - Respect reduced-motion preferences in new animations, keep interactive sizes and focus outlines aligned with [DESIGN.md](DESIGN.md), and verify theme contrast changes with `node scripts/contrast-audit.mjs`.

@@ -168,7 +168,7 @@ function createZip(sourceDir, outputPath) {
   fd.end();
 }
 
-/** CRC-32 (ISO 3309) — same algorithm as used by ZIP. */
+/** CRC-32 (ISO 3309): same algorithm as used by ZIP. */
 function crc32(buf) {
   let crc = 0xffffffff;
   for (let i = 0; i < buf.length; i++) {

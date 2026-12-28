@@ -1,5 +1,5 @@
 // Portions adapted from cat-catch (catch-script/search.js)
-// Copyright (c) xifangczy — https://github.com/xifangczy/cat-catch
+// Copyright (c) xifangczy (https://github.com/xifangczy/cat-catch)
 // Licensed under GPL-3.0, same as this project.
 //
 // Deep search runs in the page's MAIN world and watches the JavaScript APIs a
@@ -149,7 +149,7 @@
   // The host is a reserved `.invalid` name (RFC 2606) rather than the page's
   // own host, for two reasons. It can never resolve, so a bug that does try to
   // fetch it fails loudly instead of hitting the site. And the app picks its
-  // downloader by host — a synthetic URL on `youtube.com` would be handed to
+  // downloader by host: a synthetic URL on `youtube.com` would be handed to
   // the YouTube extractor, which would ignore the playlist we captured. The
   // page host stays in the path so the URL is still readable in a log.
   function syntheticManifestUrl(pageUrl) {
@@ -413,7 +413,7 @@
 
   // ------------------------------------------------------------------- hooks
 
-  // JSON.parse — the cheapest way to see a playlist a site embeds in an API
+  // JSON.parse: the cheapest way to see a playlist a site embeds in an API
   // payload. The raw-text pre-filter keeps the common case to one regex test.
   JSON.parse = function (text) {
     const result = nativeJsonParse.apply(this, arguments);
@@ -430,7 +430,7 @@
     return nativeJsonParse.toString();
   };
 
-  // fetch — the body is only read when the Content-Type and Content-Length say
+  // fetch: the body is only read when the Content-Type and Content-Length say
   // it could be a manifest. Cloning and reading every response is exactly what
   // makes a deep-search extension unusable on heavy sites.
   if (nativeFetch) {
@@ -520,7 +520,7 @@
     return out;
   }
 
-  // XMLHttpRequest — same content-type gate, and the response is only touched
+  // XMLHttpRequest: same content-type gate, and the response is only touched
   // for text-ish responseTypes, since reading responseText otherwise throws.
   if (nativeXhrOpen) {
     XMLHttpRequest.prototype.open = function () {
@@ -565,7 +565,7 @@
     handleBodyText(text, xhr.responseURL, contentType);
   }
 
-  // TextDecoder — catches a playlist assembled from raw bytes in memory, the
+  // TextDecoder: catches a playlist assembled from raw bytes in memory, the
   // MSE path where nothing recognisable ever hits the network.
   if (nativeTextDecode) {
     TextDecoder.prototype.decode = function () {
@@ -589,7 +589,7 @@
     };
   }
 
-  // Worker — hls.js and shaka parse the playlist inside a worker, where none of
+  // Worker: hls.js and shaka parse the playlist inside a worker, where none of
   // the hooks above exist. The worker source is fetched with a synchronous XHR
   // and re-served from a Blob with this whole script prepended, so the hooks
   // are installed in the worker realm too. Any failure falls straight back to
