@@ -4265,7 +4265,7 @@
     "hero_desc_advanced": "Hardware acceleration, debug diagnostics, storage paths, and app reset"
   },
   "librebox": {
-    "placeholder": "Paste a URL, magnet link, .torrent, or search",
+    "placeholder": "Grab a link",
     "searching": "Searching...",
     "search_empty": "No results found",
     "unsupported": "Platform not supported yet",
