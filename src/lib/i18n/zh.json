@@ -116,7 +116,7 @@
     "subs_title": "提取字幕",
     "subs_desc": "下载字幕，或将两种语言合并为一个双语文件。",
     "subs_action": "列出字幕",
-    "subs_none": "— 无 —",
+    "subs_none": "(无)",
     "subs_primary": "主语言",
     "subs_format": "格式",
     "subs_secondary": "第二语言",
@@ -241,7 +241,7 @@
       },
       "ctf": {
         "name": "CTF 与分析",
-        "desc": "哈希、文件签名、古典密码和频率分析——全部离线进行。"
+        "desc": "哈希、文件签名、古典密码和频率分析，全部离线进行。"
       },
       "twitch": {
         "name": "Twitch",
@@ -257,7 +257,7 @@
       },
       "bilibili": {
         "name": "Bilibili",
-        "desc": "弹幕——提取出来或烧录进画面"
+        "desc": "弹幕：提取出来或烧录进画面"
       },
       "games": {
         "name": "游戏",
@@ -703,7 +703,7 @@
       },
       "video-compress": {
         "name": "压缩到指定大小",
-        "desc": "精确命中目标大小——Discord 用 10 MB、电子邮件用 25 MB——采用两遍编码。"
+        "desc": "精确命中目标大小（Discord 用 10 MB、电子邮件用 25 MB）采用两遍编码。"
       },
       "pdf-repair": {
         "name": "修复 PDF",
@@ -711,7 +711,7 @@
       },
       "img-exif": {
         "name": "元数据与 GPS",
-        "desc": "查看照片携带的信息——位置、相机、序列号——并在不影响像素的情况下清除它们。"
+        "desc": "查看照片携带的信息（位置、相机、序列号）并在不影响像素的情况下清除它们。"
       },
       "img-icon": {
         "name": "图标包",
@@ -727,7 +727,7 @@
       },
       "video-subconvert": {
         "name": "转换字幕",
-        "desc": "SRT、VTT 和 ASS 之间互转——或把一种烧录进画面。"
+        "desc": "SRT、VTT 和 ASS 之间互转，或把一种烧录进画面。"
       },
       "video-subresync": {
         "name": "重新同步字幕",
@@ -751,7 +751,7 @@
       },
       "img-dupes": {
         "name": "重复照片",
-        "desc": "查找被重复保存的同一张图片——重新压缩、缩放或裁剪过的也能认出，而不只是字节完全相同的副本。"
+        "desc": "查找被重复保存的同一张图片，重新压缩、缩放或裁剪过的也能认出，而不只是字节完全相同的副本。"
       },
       "pdf-redaction": {
         "name": "检查涂黑处理",
@@ -763,7 +763,7 @@
       },
       "ctf-hash": {
         "name": "哈希与 HMAC",
-        "desc": "对文本或文件计算 MD5、SHA 系列、CRC-32 和 HMAC——还能猜测未知哈希的算法。"
+        "desc": "对文本或文件计算 MD5、SHA 系列、CRC-32 和 HMAC，还能猜测未知哈希的算法。"
       },
       "ctf-magic": {
         "name": "这是什么文件",
@@ -779,7 +779,7 @@
       },
       "ctf-encode": {
         "name": "编码工具",
-        "desc": "base64、base32、hex、URL、HTML 实体、二进制和摩尔斯电码——双向转换，带自动识别。"
+        "desc": "base64、base32、hex、URL、HTML 实体、二进制和摩尔斯电码，双向转换，带自动识别。"
       },
       "ctf-freq": {
         "name": "频率分析",
@@ -795,7 +795,7 @@
       },
       "pdf-crop": {
         "name": "裁剪边距",
-        "desc": "裁掉白色边框，让文字铺满电子阅读器屏幕——可自动检测，也可手动设置。"
+        "desc": "裁掉白色边框，让文字铺满电子阅读器屏幕，可自动检测，也可手动设置。"
       },
       "pdf-outline": {
         "name": "目录",
@@ -803,11 +803,11 @@
       },
       "img-compress": {
         "name": "压缩到指定大小",
-        "desc": "通过搜索能塞下的最佳质量，把图片压到目标 KB 大小——塞不下时会明确告诉你。"
+        "desc": "通过搜索能塞下的最佳质量，把图片压到目标 KB 大小，塞不下时会明确告诉你。"
       },
       "tw-emotes": {
         "name": "表情包",
-        "desc": "下载一个频道的全部表情和徽章——Twitch、BTTV、FFZ 和 7TV——按来源分类"
+        "desc": "下载一个频道的全部表情和徽章（Twitch、BTTV、FFZ 和 7TV）按来源分类"
       },
       "tw-chat": {
         "name": "VOD 弹幕",
@@ -875,7 +875,7 @@
       },
       "pdf-markdown": {
         "name": "PDF 转 Markdown",
-        "desc": "干净的 Markdown，带标题、列表和表格——可直接粘贴给 LLM"
+        "desc": "干净的 Markdown，带标题、列表和表格，可直接粘贴给 LLM"
       },
       "li-overview": {
         "name": "数据概览",
@@ -2189,7 +2189,7 @@
       "mode_rebuild": "仅重建 xref",
       "run": "修复",
       "gs_found": "已找到 Ghostscript",
-      "gs_missing": "未安装 Ghostscript——仅靠重建也能工作，只是修复得少一些",
+      "gs_missing": "未安装 Ghostscript，仅靠重建也能工作，只是修复得少一些",
       "opened_before": "修复前可以打开",
       "broken_before": "之前无法打开",
       "objects": "个对象",
@@ -2225,7 +2225,7 @@
       "padding": "内边距",
       "run": "生成",
       "folder": "文件夹",
-      "small_source": "源图只有 {size}px——更大的图标是放大生成的。",
+      "small_source": "源图只有 {size}px，更大的图标是放大生成的。",
       "square_note": "非正方形图片会居中放置在透明正方形画布上。"
     },
     "gif": {
@@ -2293,7 +2293,7 @@
       "run_denoise": "降噪",
       "measured": "实测",
       "gain": "增益",
-      "two_pass": "先测量，再应用——不会有抽吸效应。",
+      "two_pass": "先测量，再应用，不会有抽吸效应。",
       "video_kept": "视频文件中只会重写音轨。",
       "no_model": "没有 .rnnn 文件时，会回退使用频谱滤波器。"
     },
@@ -2331,7 +2331,7 @@
       "kind_same": "同一图片",
       "kind_near": "外观相似",
       "distance": "距离",
-      "note": "这里不会删除任何内容——每组中最大的那一份会被标记为保留。"
+      "note": "这里不会删除任何内容，每组中最大的那一份会被标记为保留。"
     },
     "redaction": {
       "file": "PDF",
@@ -2353,7 +2353,7 @@
       "rename": "删除前重命名",
       "dry_run": "仅列出",
       "run": "安全删除",
-      "ssd_warning": "在 SSD 或 APFS/Btrfs 上，覆写并不能保证旧数据块被清除——真正能保护你的是全盘加密。",
+      "ssd_warning": "在 SSD 或 APFS/Btrfs 上，覆写并不能保证旧数据块被清除，真正能保护你的是全盘加密。",
       "danger": "没有撤销，文件也不会进废纸篓。",
       "erased": "已擦除",
       "listed": "将被删除"
@@ -2459,7 +2459,7 @@
       "quality": "画质",
       "scaled": "已缩放",
       "missed": "未能达到目标",
-      "note": "透明区域会被填平，所有图片都输出为 JPEG——这样才能变小。",
+      "note": "透明区域会被填平，所有图片都输出为 JPEG，这样才能变小。",
       "saved": "已节省"
     },
     "twemotes": {
@@ -2754,7 +2754,7 @@
       "video": "视频",
       "ass": "弹幕轨道",
       "clip": "片段",
-      "clip_hint": "起始点和时长（秒）——填 0 表示整个视频",
+      "clip_hint": "起始点和时长（秒），填 0 表示整个视频",
       "target": "目标大小",
       "quality": "画质",
       "max_height": "分辨率",
@@ -2798,7 +2798,7 @@
       "imported": "已导入",
       "skipped": "已跳过",
       "unknown": "未知游戏",
-      "unknown_hint": "文件夹名保留的是编号——改个名，下次导入就会跟着用",
+      "unknown_hint": "文件夹名保留的是编号，改个名，下次导入就会跟着用",
       "unknown_tag": "未知",
       "games": "游戏",
       "images": "截图",
@@ -2850,7 +2850,7 @@
     },
     "protondb": {
       "inputs": "游戏",
-      "inputs_hint": "App ID、商店链接或名称——每行一个",
+      "inputs_hint": "App ID、商店链接或名称，每行一个",
       "scan_library": "我的整个 Steam 库",
       "scan_library_hint": "从磁盘读取已安装的游戏，无需登录",
       "steam_dirs": "额外的 Steam 库",
@@ -2898,7 +2898,7 @@
       "extra_hint": "你自己的域名，以空格分隔",
       "dry_run": "仅预览",
       "dry_run_hint": "统计全部内容，不写入任何数据",
-      "safety": "只有 LibreGet 的屏蔽段会改变——其余内容逐字节保持不变",
+      "safety": "只有 LibreGet 的屏蔽段会改变，其余内容逐字节保持不变",
       "export": "保存到文件",
       "preview": "预览",
       "run": "应用",
@@ -2966,7 +2966,7 @@
       "images_dir": "图片文件夹",
       "two_columns": "双栏",
       "needs_ocr": "扫描页面",
-      "needs_ocr_sub": "页面上没有文本——请先运行 OCR",
+      "needs_ocr_sub": "页面上没有文本，请先运行 OCR",
       "preview": "预览"
     },
     "lidata": {
@@ -3087,7 +3087,7 @@
     "phase_downloading_audio": "正在下载音频",
     "phase_postprocessing": "收尾中（元数据、封面）",
     "phase_finalizing": "正在完成文件",
-    "phase_stalled": "已停滞 — 等待数据",
+    "phase_stalled": "已停滞：等待数据",
     "phase_queued_starting": "正在启动…",
     "phase_waiting_rate_limit": "等待站点限速…",
     "phase_extracting_audio": "正在提取音频…",
@@ -3194,7 +3194,7 @@
       "target_lang": "目标语言",
       "translate": "AI 翻译",
       "translated": "字幕已翻译",
-      "translate_mismatch": "翻译未对齐 — 请重试",
+      "translate_mismatch": "翻译未对齐，请重试",
       "not_configured": "请先在设置中配置 AI 提供方",
       "saved": "字幕已保存",
       "split": "拆分",
@@ -3208,7 +3208,7 @@
       "action_label": "AI 视频工具",
       "title": "AI 视频工具",
       "not_configured": "请先在设置中配置 AI 提供方",
-      "done": "完成 — 已保存到：",
+      "done": "完成：已保存到：",
       "quick_actions": "快捷操作",
       "extract_audio": "提取音频",
       "mute": "移除音频",
@@ -3218,7 +3218,7 @@
       "smart_speed_check": "测量静音",
       "smart_speed": "剪掉静音",
       "smart_speed_measuring": "正在测量静音…",
-      "smart_speed_estimate": "约有 {{minutes}} 分钟静音——剪掉可缩短约 {{percent}}%",
+      "smart_speed_estimate": "约有 {{minutes}} 分钟静音，剪掉可缩短约 {{percent}}%",
       "smart_speed_no_gain": "这里几乎没有可剪的静音",
       "trim_start": "开始（hh:mm:ss）",
       "trim_end": "结束（hh:mm:ss）",
@@ -3275,14 +3275,14 @@
     "external_url_queued": "已从 Chrome 扩展添加下载",
     "hotkey_queued": "已从剪贴板开始下载",
     "hotkey_already_queued": "该链接已在队列中",
-    "hotkey_not_a_url": "请先复制一个链接——剪贴板里没有网址",
+    "hotkey_not_a_url": "请先复制一个链接，剪贴板里没有网址",
     "hotkey_unsupported": "没有下载器支持该链接。请在首页粘贴以查看可用选项。",
     "hotkey_clipboard_error": "无法读取剪贴板。请重新复制链接后再按快捷键。",
     "channel_new": "{{channel}}：{{count}} 个新视频",
     "channel_new_auto": "{{channel}}：正在下载 {{count}} 个新视频",
     "file_copied_to_clipboard": "文件已复制到剪贴板",
-    "drm_skipped": "{{count}} 个视频已跳过 — 受DRM保护（FairPlay/SAMPLE-AES）",
-    "generic_download_complete": "{{name}} — 下载完成！"
+    "drm_skipped": "{{count}} 个视频已跳过，受DRM保护（FairPlay/SAMPLE-AES）",
+    "generic_download_complete": "{{name}}：下载完成！"
   },
   "reencode": {
     "title": "重新编码视频",
@@ -3447,8 +3447,8 @@
       "ago_min": "{{min}}分钟前",
       "ago_hr": "{{hr}}小时前",
       "ago_day": "{{day}}天前",
-      "title_enabled": "每 {{min}} 分钟自动同步 — 点击立即强制同步",
-      "title_disabled": "同步已禁用 — 点击立即强制同步",
+      "title_enabled": "每 {{min}} 分钟自动同步，点击立即强制同步",
+      "title_disabled": "同步已禁用，点击立即强制同步",
       "updated_channels": "已更新 {{count}} 个频道",
       "sync_error": "同步失败"
     },
@@ -3589,14 +3589,14 @@
       "tab_sessions": "任务 {{count}}",
       "tab_new": "新建",
       "field_source": "来源",
-      "select_source_placeholder": "— 选择一个频道 —",
+      "select_source_placeholder": "选择一个频道",
       "field_dest": "目标",
       "dest_create_new": "创建新频道",
       "dest_create_new_desc": "自动创建，你将成为所有者。",
       "dest_name_placeholder": "新频道名称（可选）",
       "dest_existing": "现有频道",
       "dest_existing_desc": "使用你自己的频道或群组。",
-      "dest_select_placeholder": "— 请选择 —",
+      "dest_select_placeholder": "请选择",
       "advanced_options": "高级选项",
       "delay_label": "批次间隔延迟 (毫秒)",
       "batch_size_label": "每批数量",
@@ -3696,7 +3696,7 @@
     },
     "download": {
       "default_output_dir": "默认文件夹",
-      "path_too_long": "此文件夹路径过长（{{current}}/{{limit}} 个字符）。文件名较长时下载可能失败 — 请选择更短的文件夹。",
+      "path_too_long": "此文件夹路径过长（{{current}}/{{limit}} 个字符）。文件名较长时下载可能失败，请选择更短的文件夹。",
       "choose_folder": "选择",
       "always_ask_path": "每次都询问保存位置",
       "always_ask_path_desc": "每次下载前询问保存位置。",
@@ -3879,8 +3879,8 @@
       "description": "同一个文件放在两处只占一份空间，长时间的静音也不必看完。",
       "dedupe_label": "去重下载文件",
       "pick_files": "选择文件",
-      "dedupe_empty": "尚未存储任何内容 —— 在你常下载的文件夹上试试。",
-      "dedupe_unmeasurable": "已存储 {{objects}} 个文件 —— 该平台无法测量节省量",
+      "dedupe_empty": "尚未存储任何内容，在你常下载的文件夹上试试。",
+      "dedupe_unmeasurable": "已存储 {{objects}} 个文件，该平台无法测量节省量",
       "dedupe_stats": "已存储 {{objects}} 个文件，节省 {{saved}}",
       "dedupe_action": "去重…",
       "dedupe_running": "处理中…",
@@ -3894,10 +3894,10 @@
       "silence_running": "测量中…",
       "pick_media": "选择一个媒体文件",
       "silence_none": "这个文件几乎没有静音",
-      "silence_done": "发现 {{saved}} 的静音 —— 播放时可以跳过",
+      "silence_done": "发现 {{saved}} 的静音，播放时可以跳过",
       "portable_label": "便携模式",
       "portable_active": "便携模式已启用，LibreGet 的数据存储在 {{dir}} 中。",
-      "portable_macos_notice": "在 macOS 上，WebView 仍会把会话数据存储在 ~/Library 下，便携模式无法将其重定向。此处只有 LibreGet 自身的数据是便携的——详见 github.com/OpenSelena/libreget/issues/227。"
+      "portable_macos_notice": "在 macOS 上，WebView 仍会把会话数据存储在 ~/Library 下，便携模式无法将其重定向。此处只有 LibreGet 自身的数据是便携的，详见 github.com/OpenSelena/libreget/issues/227。"
     },
     "dependencies": {
       "title": "依赖项",
@@ -4062,13 +4062,13 @@
       "title": "浏览器扩展",
       "intro": "通过私有的本地连接将 LibreGet 浏览器扩展与此应用配对。打开扩展的选项页面，粘贴下方的端点 URL 与令牌，然后点击保存。",
       "pair_label": "配对扩展",
-      "pair_hint": "在此点击一次，已安装的扩展会自动连接——无需复制粘贴。",
+      "pair_hint": "在此点击一次，已安装的扩展会自动连接，无需复制粘贴。",
       "pair": "配对扩展",
       "pair_waiting": "等待中…",
-      "pair_active": "窗口已开启——扩展将自动连接（剩余 {{secs}} 秒）。",
+      "pair_active": "窗口已开启，扩展将自动连接（剩余 {{secs}} 秒）。",
       "pair_unavailable": "请先启用浏览器桥接。",
-      "pair_success": "扩展已连接 — 一切就绪。",
-      "pair_expired": "配对窗口已过期 — 扩展是否已安装且浏览器已打开？",
+      "pair_success": "扩展已连接，一切就绪。",
+      "pair_expired": "配对窗口已过期，扩展是否已安装且浏览器已打开？",
       "endpoint_label": "端点 URL",
       "token_label": "配对令牌",
       "rotate_label": "重新生成令牌",
@@ -4156,7 +4156,7 @@
       "empty_body": "通过扩展获取或导入文件。",
       "status_fresh": "Cookie 较新",
       "status_aging": "Cookie 渐旧",
-      "status_stale": "Cookie 较旧——可能已过期",
+      "status_stale": "Cookie 较旧，可能已过期",
       "status_empty": "无 Cookie",
       "count_cookies": "{{count}} 个 cookies",
       "captured_from": "捕获自",
@@ -4187,7 +4187,7 @@
       "import_paste_hint": "在对话框中粘贴 cookie 内容",
       "import_success": "已导入：{{cookies}} 个 cookies，分布在 {{buckets}} 个平台",
       "paste_modal_title": "粘贴 Cookie",
-      "paste_modal_subtitle": "粘贴你的 Cookie 文件内容——支持 Netscape（yt-dlp）和 JSON（Edit-This-Cookie）格式。",
+      "paste_modal_subtitle": "粘贴你的 Cookie 文件内容，支持 Netscape（yt-dlp）和 JSON（Edit-This-Cookie）格式。",
       "paste_field_content": "内容",
       "paste_field_source": "来源 URL（可选）",
       "paste_field_alias": "名称（可选）",
@@ -4219,7 +4219,7 @@
       "confirm_clear_action": "清除",
       "cleared_toast": "Cookies 已移至回收站",
       "add_account_label": "添加其他账户",
-      "add_account_success": "账户 '{{slug}}' 已添加 — {{count}} cookies",
+      "add_account_success": "账户 '{{slug}}' 已添加，{{count}} cookies",
       "account_primary_tag": "默认",
       "bilibili": {
         "login_qr_title": "通过二维码登录 Bilibili",
@@ -4284,7 +4284,7 @@
     "batch_detected": "检测到 {{count}} 个链接",
     "batch_download_all": "全部下载",
     "batch_queued": "已添加 {{count}} 个下载到队列",
-    "preflight_stop": "{{total}} 个链接都无法下载 —— 其中没有受支持的网站。",
+    "preflight_stop": "{{total}} 个链接都无法下载，其中没有受支持的网站。",
     "media_changed": "这个链接自上次下载后有变化：{{summary}}",
     "rule_applied": "已应用规则“{{name}}”",
     "preflight_skips": "跳过 {{total}} 个中的 {{skipped}} 个：不支持或重复。",
@@ -4299,9 +4299,9 @@
     "quality_2160p": "4K (2160p)",
     "quality_1440p": "2K (1440p)",
     "quality_1080p": "全高清 (1080p)",
-    "quality_720p": "高清 (720p) — 较小",
-    "quality_480p": "中等 (480p) — 快速",
-    "quality_360p": "低清 (360p) — 极小",
+    "quality_720p": "高清 (720p)：较小",
+    "quality_480p": "中等 (480p)：快速",
+    "quality_360p": "低清 (360p)：极小",
     "quality_best_short": "最佳",
     "quality_audio": "音频",
     "quality_from_formats": "显示此视频可用的清晰度",
@@ -4339,7 +4339,7 @@
     "torrent_loading": "正在读取种子内容…",
     "torrent_none_selected": "请至少选择一个文件进行下载",
     "cookie_hint_stale": "该网站保存的 Cookie 正在变旧。",
-    "cookie_hint_expired": "该网站保存的 Cookie 已过期——下载可能失败。",
+    "cookie_hint_expired": "该网站保存的 Cookie 已过期，下载可能失败。",
     "cookie_hint_action": "更新",
     "external_url_ready": "已从 Chrome 扩展收到 URL",
     "content_type": {
@@ -4693,31 +4693,31 @@
       "api_code": "Bilibili 拒绝了请求",
       "not_logged_in": "请登录 Bilibili 继续",
       "geo_blocked": "您所在地区不可用",
-      "rate_limited": "Bilibili 限制请求 — 稍后再试",
+      "rate_limited": "Bilibili 限制请求，稍后再试",
       "premium_required": "需要大会员才能下载此画质",
       "content_unavailable": "内容不可用",
       "cookie_missing": "缺少 Bilibili Cookies",
       "cancelled": "已取消"
     },
-    "login_required": "需要登录 — 请使用浏览器 Cookie 或尝试其他链接",
-    "rate_limited": "请求过多 (429) — 请稍后再试",
-    "access_denied": "访问被拒绝 (403) — 视频可能是私密的或受地区限制",
-    "extraction_failed": "提取失败 — 请更新 yt-dlp 或重试",
+    "login_required": "需要登录，请使用浏览器 Cookie 或尝试其他链接",
+    "rate_limited": "请求过多 (429)，请稍后再试",
+    "access_denied": "访问被拒绝 (403)，视频可能是私密的或受地区限制",
+    "extraction_failed": "提取失败，请更新 yt-dlp 或重试",
     "format_unavailable": "所请求的格式不可用",
     "video_unavailable": "视频不可用或已删除",
     "video_private": "该视频是私密的",
     "copyright_blocked": "因版权被封锁",
     "geo_restricted": "在您所在地区不可用",
-    "connection_timeout": "连接超时 — 请检查网络",
-    "ffmpeg_missing": "未找到 FFmpeg — 请在设置中安装",
-    "unsupported_url": "不支持的 URL — 请检查链接",
-    "page_access_failed": "无法访问该页面 — 请检查链接和连接",
+    "connection_timeout": "连接超时，请检查网络",
+    "ffmpeg_missing": "未找到 FFmpeg，请在设置中安装",
+    "unsupported_url": "不支持的 URL，请检查链接",
+    "page_access_failed": "无法访问该页面，请检查链接和连接",
     "no_formats": "此链接未找到视频格式",
     "cookie_database": "浏览器 Cookie 访问失败。下载将在没有身份验证的情况下继续。",
     "tiktok_blocked": "TikTok 暂时屏蔽了请求。请几分钟后重试。",
     "download_timeout": "下载超时。请检查您的互联网连接。",
     "size_mismatch": "下载的文件大小不匹配。请重试。",
-    "disk_full": "写入错误 — 您的磁盘可能已满。",
+    "disk_full": "写入错误，您的磁盘可能已满。",
     "path_too_long": "下载文件夹路径过长 ({{current}}/{{limit}} 字符)。请选择更短的文件夹。",
     "console_encoding": "控制台编码问题（非 UTF-8 语言环境）。在「设置 → 依赖」中更新 yt-dlp，或在终端运行 \"chcp 65001\" 后重新打开应用。",
     "extractor_broken": "该网站的解析器已损坏。在「设置 → 依赖」中更新 yt-dlp，然后重试。",
@@ -4747,7 +4747,7 @@
   "p2p": {
     "send_file": "发送文件",
     "send_title": "通过 P2P 发送文件",
-    "send_description": "向另一位 LibreGet 用户发送文件。系统将生成一个共享码 — 接收方将其粘贴到输入框即可下载。",
+    "send_description": "向另一位 LibreGet 用户发送文件。系统将生成一个共享码，接收方将其粘贴到输入框即可下载。",
     "select_file": "选择文件",
     "share_code": "共享码",
     "click_to_copy": "点击复制",
@@ -4799,7 +4799,7 @@
     "otp_check_email": "请检查您的邮箱获取验证码。",
     "otp_code_label": "验证码",
     "verify_code": "验证",
-    "session_expired": "会话已过期——请重新登录",
+    "session_expired": "会话已过期，请重新登录",
     "not_reachable": "无法连接该平台",
     "not_reachable_hint": "检查你的网络连接或代理，然后重试。仍然可以登录。",
     "platform_hidden_hint": "已安装插件不支持的平台会被隐藏。在应用市场更新插件可查看更多。",
@@ -4844,14 +4844,14 @@
     "download_btn": "下载",
     "downloading": "下载中...",
     "downloaded": "已下载",
-    "download_retry": "出错 — 重试",
+    "download_retry": "出错：重试",
     "cancel_download": "取消",
     "unavailable": "不可用",
     "external_platform": "外部平台",
     "choose_folder": "选择下载文件夹",
     "refresh": "刷新",
     "unknown_error": "未知错误",
-    "captcha_detected": "检测到验证码 — 请在登录窗口中完成验证。",
+    "captcha_detected": "检测到验证码，请在登录窗口中完成验证。",
     "external_platform_hint": "这门课程在 Hotmart Club 之外提供，LibreGet 无法从这里下载。请在创作者的平台上打开它；如果该平台是 Udemy 或 Kiwify，请在「课程」中登录该平台。",
     "open_external": "在平台上打开"
   },
@@ -4879,7 +4879,7 @@
     "download_btn": "下载",
     "downloading": "下载中...",
     "downloaded": "已下载",
-    "download_retry": "出错 — 重试",
+    "download_retry": "出错：重试",
     "choose_folder": "选择下载文件夹",
     "refresh": "刷新",
     "unknown_error": "未知错误",
@@ -4926,7 +4926,7 @@
         "plugin_missing_title": "未找到 Telegram 插件",
         "plugin_missing_body": "请从插件市场安装 Telegram 插件，以便在此处访问您的聊天。",
         "connected_as": "已登录为 {{phone}}",
-        "coming_soon": "Telegram 浏览器即将推出 — 身份验证已准备就绪。",
+        "coming_soon": "Telegram 浏览器即将推出，身份验证已准备就绪。",
         "auth": {
           "title": "连接 Telegram",
           "subtitle": "登录以浏览您的聊天和媒体文件。",
@@ -5092,7 +5092,7 @@
         "kbd_prev": "上一项 (播放器)",
         "kbd_space": "播放 / 暂停",
         "title_edit_hint": "双击以编辑说明文字",
-        "player_book_hint": "PDF/EPUB — 下载后可在内置阅读器中查看。",
+        "player_book_hint": "PDF/EPUB：下载后可在内置阅读器中查看。",
         "load_more_chats": "加载更多聊天",
         "refreshing_in_background": "正在更新列表…",
         "create_folder": "新建文件夹",
@@ -5173,7 +5173,7 @@
       "copied": "编码已复制",
       "copy_failed": "无法复制",
       "refresh_failed": "无法刷新（{{error}}）",
-      "offline": "离线 — 已暂缓刷新",
+      "offline": "离线，已暂缓刷新",
       "refresh_done": "刷新完成",
       "package_removed": "包裹已删除",
       "archived": "包裹已归档",
@@ -5347,7 +5347,7 @@
     "desc_settings": "选择 Open Nami 将下载的媒体保存到哪里。",
     "view_log": "查看日志",
     "saved_profiles_aria": "已保存的资料",
-    "no_saved_profiles": "没有已保存的资料——",
+    "no_saved_profiles": "没有已保存的资料:",
     "add_one": "添加一个",
     "content_type_aria": "内容类型",
     "content_all": "全部",
@@ -5358,7 +5358,7 @@
     "instagram_only": "仅 Instagram",
     "missing_output_dir_prefix": "请先在",
     "missing_output_dir_suffix": "中设置输出目录，然后再下载。",
-    "cookies_required_prefix": "快拍和精选需要一个 cookies 文件——请在",
+    "cookies_required_prefix": "快拍和精选需要一个 cookies 文件，请在",
     "stories_instagram_only": "快拍和精选仅支持 Instagram。",
     "cancelling": "正在取消...",
     "stop_download": "停止下载",

@@ -116,7 +116,7 @@
     "subs_title": "擷取字幕",
     "subs_desc": "下載字幕，或將兩種語言合併為一個雙語檔案。",
     "subs_action": "列出字幕",
-    "subs_none": "— 無 —",
+    "subs_none": "(無)",
     "subs_primary": "主要",
     "subs_format": "格式",
     "subs_secondary": "第二語言",
@@ -241,7 +241,7 @@
       },
       "ctf": {
         "name": "CTF and analysis",
-        "desc": "Hash, file signatures, classic ciphers and frequency analysis — all offline."
+        "desc": "Hash, file signatures, classic ciphers and frequency analysis, all offline."
       },
       "twitch": {
         "name": "Twitch",
@@ -257,7 +257,7 @@
       },
       "bilibili": {
         "name": "Bilibili",
-        "desc": "Floating comments — pull them out or burn them in"
+        "desc": "Floating comments: pull them out or burn them in"
       },
       "games": {
         "name": "Games",
@@ -703,7 +703,7 @@
       },
       "video-compress": {
         "name": "Compress to a size",
-        "desc": "Hit an exact target — 10 MB for Discord, 25 MB for e-mail — with two-pass encoding."
+        "desc": "Hit an exact target (10 MB for Discord, 25 MB for e-mail) with two-pass encoding."
       },
       "pdf-repair": {
         "name": "Repair PDF",
@@ -711,7 +711,7 @@
       },
       "img-exif": {
         "name": "Metadata and GPS",
-        "desc": "See what a photo carries — location, camera, serial number — and strip it without touching the pixels."
+        "desc": "See what a photo carries (location, camera, serial number) and strip it without touching the pixels."
       },
       "img-icon": {
         "name": "Icon pack",
@@ -727,7 +727,7 @@
       },
       "video-subconvert": {
         "name": "Convert subtitles",
-        "desc": "SRT, VTT and ASS between each other — or burn one into the picture."
+        "desc": "SRT, VTT and ASS between each other, or burn one into the picture."
       },
       "video-subresync": {
         "name": "Resync subtitles",
@@ -751,7 +751,7 @@
       },
       "img-dupes": {
         "name": "Duplicate photos",
-        "desc": "Find the same picture saved twice — recompressed, resized or cropped — not just byte-identical copies."
+        "desc": "Find the same picture saved twice (recompressed, resized or cropped), not just byte-identical copies."
       },
       "pdf-redaction": {
         "name": "Check redaction",
@@ -763,7 +763,7 @@
       },
       "ctf-hash": {
         "name": "Hash and HMAC",
-        "desc": "MD5, SHA family, CRC-32 and HMAC of text or file — and a guess at what an unknown hash is."
+        "desc": "MD5, SHA family, CRC-32 and HMAC of text or file, plus a guess at what an unknown hash is."
       },
       "ctf-magic": {
         "name": "What is this file",
@@ -779,7 +779,7 @@
       },
       "ctf-encode": {
         "name": "Encodings",
-        "desc": "base64, base32, hex, URL, HTML entities, binary and morse — both directions, with detection."
+        "desc": "base64, base32, hex, URL, HTML entities, binary and morse in both directions, with detection."
       },
       "ctf-freq": {
         "name": "Frequency analysis",
@@ -795,7 +795,7 @@
       },
       "pdf-crop": {
         "name": "Crop margins",
-        "desc": "Cut the white border so the text fills an e-reader screen — found automatically or set by hand."
+        "desc": "Cut the white border so the text fills an e-reader screen (automatic or manual)."
       },
       "pdf-outline": {
         "name": "Table of contents",
@@ -803,11 +803,11 @@
       },
       "img-compress": {
         "name": "Compress to a size",
-        "desc": "Hit a target in KB by searching for the best quality that still fits — and say so when it cannot."
+        "desc": "Hit a target in KB by searching for the best quality that still fits, and say so when it cannot."
       },
       "tw-emotes": {
         "name": "Emote pack",
-        "desc": "Download every emote and badge of a channel — Twitch, BTTV, FFZ and 7TV — sorted by provider"
+        "desc": "Download every emote and badge of a channel (Twitch, BTTV, FFZ and 7TV), sorted by provider"
       },
       "tw-chat": {
         "name": "VOD chat",
@@ -875,7 +875,7 @@
       },
       "pdf-markdown": {
         "name": "PDF to Markdown",
-        "desc": "Clean Markdown with headings, lists and tables — ready to paste into an LLM"
+        "desc": "Clean Markdown with headings, lists and tables, ready to paste into an LLM"
       },
       "li-overview": {
         "name": "Data overview",
@@ -2189,7 +2189,7 @@
       "mode_rebuild": "Rebuild the xref only",
       "run": "Repair",
       "gs_found": "Ghostscript found",
-      "gs_missing": "Ghostscript not installed — the rebuild works alone, it just fixes less",
+      "gs_missing": "Ghostscript not installed. The rebuild works alone, it just fixes less",
       "opened_before": "opened before the repair",
       "broken_before": "did not open before",
       "objects": "objects",
@@ -2210,7 +2210,7 @@
       "software": "Software",
       "fields": "fields",
       "copy_coords": "Copy coordinates",
-      "lossless": "Stripping rewrites the container only — the image is not re-encoded.",
+      "lossless": "Stripping rewrites the container only. The image is not re-encoded.",
       "formats": "JPEG, PNG and WebP",
       "removed": "removed"
     },
@@ -2225,7 +2225,7 @@
       "padding": "Padding",
       "run": "Generate",
       "folder": "Folder",
-      "small_source": "The source is {size}px — the larger icons were upscaled.",
+      "small_source": "The source is {size}px; the larger icons were upscaled.",
       "square_note": "Non-square art is centred on a transparent square."
     },
     "gif": {
@@ -2293,7 +2293,7 @@
       "run_denoise": "Clean",
       "measured": "measured",
       "gain": "gain",
-      "two_pass": "Measured first, then applied — no pumping.",
+      "two_pass": "Measured first, then applied (no pumping).",
       "video_kept": "In a video file only the audio track is rewritten.",
       "no_model": "Without a .rnnn file it falls back to the spectral filter."
     },
@@ -2331,7 +2331,7 @@
       "kind_same": "same image",
       "kind_near": "looks alike",
       "distance": "distance",
-      "note": "Nothing is deleted here — the biggest copy of each group is marked to keep."
+      "note": "Nothing is deleted here. The biggest copy of each group is marked to keep."
     },
     "redaction": {
       "file": "PDF",
@@ -2353,7 +2353,7 @@
       "rename": "Rename before deleting",
       "dry_run": "Only list",
       "run": "Delete securely",
-      "ssd_warning": "On an SSD or APFS/Btrfs, overwriting does not guarantee the old block is gone — full-disk encryption is what protects you there.",
+      "ssd_warning": "On an SSD or APFS/Btrfs, overwriting does not guarantee the old block is gone. Full-disk encryption is what protects you there.",
       "danger": "There is no undo and nothing goes to the trash.",
       "erased": "erased",
       "listed": "would be deleted"
@@ -2459,7 +2459,7 @@
       "quality": "quality",
       "scaled": "resized",
       "missed": "could not reach the target",
-      "note": "Transparency is flattened and everything comes out as JPEG — that is what gets small.",
+      "note": "Transparency is flattened and everything comes out as JPEG so the file gets smaller.",
       "saved": "saved"
     },
     "twemotes": {
@@ -2754,7 +2754,7 @@
       "video": "Video",
       "ass": "Comment track",
       "clip": "Clip",
-      "clip_hint": "Start and length in seconds — 0 takes the whole video",
+      "clip_hint": "Start and length in seconds (0 takes the whole video)",
       "target": "Target size",
       "quality": "Quality",
       "max_height": "Resolution",
@@ -2798,7 +2798,7 @@
       "imported": "imported",
       "skipped": "skipped",
       "unknown": "unknown games",
-      "unknown_hint": "The folder keeps the code — rename it and the next import follows",
+      "unknown_hint": "The folder keeps the code. Rename it and the next import follows",
       "unknown_tag": "unknown",
       "games": "Games",
       "images": "screenshots",
@@ -2850,7 +2850,7 @@
     },
     "protondb": {
       "inputs": "Games",
-      "inputs_hint": "App ID, store link or name — one per line",
+      "inputs_hint": "App ID, store link or name (one per line)",
       "scan_library": "My whole Steam library",
       "scan_library_hint": "Reads the installed games from disk, no login",
       "steam_dirs": "Extra Steam libraries",
@@ -2898,7 +2898,7 @@
       "extra_hint": "Your own domains, one per space",
       "dry_run": "Preview only",
       "dry_run_hint": "Count everything without writing a byte",
-      "safety": "Only the LibreGet block changes — everything else stays byte for byte",
+      "safety": "Only the LibreGet block changes. Everything else stays byte for byte",
       "export": "Save to a file",
       "preview": "Preview",
       "run": "Apply",
@@ -2966,7 +2966,7 @@
       "images_dir": "Images folder",
       "two_columns": "Two columns",
       "needs_ocr": "Scanned pages",
-      "needs_ocr_sub": "No text on the page — run OCR first",
+      "needs_ocr_sub": "No text on the page. Run OCR first",
       "preview": "Preview"
     },
     "lidata": {
@@ -3087,7 +3087,7 @@
     "phase_downloading_audio": "正在下載音訊",
     "phase_postprocessing": "收尾中（中繼資料、封面）",
     "phase_finalizing": "正在完成檔案",
-    "phase_stalled": "已停滯 — 等待資料",
+    "phase_stalled": "已停滯：等待資料",
     "phase_queued_starting": "正在啟動…",
     "phase_waiting_rate_limit": "等待網站限速…",
     "phase_extracting_audio": "正在擷取音訊…",
@@ -3176,7 +3176,7 @@
       "autofix_none": "No issues to fix",
       "grammar": "AI grammar fix",
       "grammar_done": "Grammar fixed",
-      "grammar_mismatch": "Grammar fix didn't line up — try again",
+      "grammar_mismatch": "Grammar fix didn't line up. Try again",
       "grammar_style": "Style",
       "style_original": "Original",
       "style_formal": "Formal",
@@ -3194,7 +3194,7 @@
       "target_lang": "目標語言",
       "translate": "AI 翻譯",
       "translated": "字幕已翻譯",
-      "translate_mismatch": "翻譯未對齊 — 請重試",
+      "translate_mismatch": "翻譯未對齊，請重試",
       "not_configured": "請先在設定中設定 AI 提供者",
       "saved": "字幕已儲存",
       "split": "分割",
@@ -3208,7 +3208,7 @@
       "action_label": "AI 影片工具",
       "title": "AI 影片工具",
       "not_configured": "請先在設定中設定 AI 提供者",
-      "done": "完成 — 已儲存至：",
+      "done": "完成：已儲存至：",
       "quick_actions": "快速操作",
       "extract_audio": "擷取音訊",
       "mute": "移除音訊",
@@ -3218,7 +3218,7 @@
       "smart_speed_check": "測量靜音",
       "smart_speed": "剪掉靜音",
       "smart_speed_measuring": "正在測量靜音…",
-      "smart_speed_estimate": "約有 {{minutes}} 分鐘靜音——剪掉可縮短約 {{percent}}%",
+      "smart_speed_estimate": "約有 {{minutes}} 分鐘靜音，剪掉可縮短約 {{percent}}%",
       "smart_speed_no_gain": "這裡幾乎沒有可剪的靜音",
       "trim_start": "開始（hh:mm:ss）",
       "trim_end": "結束（hh:mm:ss）",
@@ -3275,14 +3275,14 @@
     "external_url_queued": "已从 Chrome 扩展添加下载",
     "hotkey_queued": "已從剪貼簿開始下載",
     "hotkey_already_queued": "該連結已在佇列中",
-    "hotkey_not_a_url": "請先複製一個連結——剪貼簿裡沒有網址",
+    "hotkey_not_a_url": "請先複製一個連結，剪貼簿裡沒有網址",
     "hotkey_unsupported": "沒有下載器支援該連結。請在首頁貼上以查看可用選項。",
     "hotkey_clipboard_error": "無法讀取剪貼簿。請重新複製連結後再按快速鍵。",
     "channel_new": "{{channel}}：{{count}} 個新影片",
     "channel_new_auto": "{{channel}}：正在下載 {{count}} 個新影片",
     "file_copied_to_clipboard": "檔案已複製到剪貼簿",
-    "drm_skipped": "已略過 {{count}} 部影片 — 受 DRM (FairPlay/SAMPLE-AES) 保護",
-    "generic_download_complete": "{{name}} — 下載完成！"
+    "drm_skipped": "已略過 {{count}} 部影片，受 DRM (FairPlay/SAMPLE-AES) 保護",
+    "generic_download_complete": "{{name}}：下載完成！"
   },
   "reencode": {
     "title": "重新編碼影片",
@@ -3447,8 +3447,8 @@
       "ago_min": "{{min}}分鐘前",
       "ago_hr": "{{hr}}小時前",
       "ago_day": "{{day}}天前",
-      "title_enabled": "每 {{min}} 分鐘自動同步 — 按一下立即強制同步",
-      "title_disabled": "同步已停用 — 按一下立即強制同步",
+      "title_enabled": "每 {{min}} 分鐘自動同步，按一下立即強制同步",
+      "title_disabled": "同步已停用，按一下立即強制同步",
       "updated_channels": "已更新 {{count}} 個頻道",
       "sync_error": "同步失敗"
     },
@@ -3589,14 +3589,14 @@
       "tab_sessions": "任務 {{count}}",
       "tab_new": "新增",
       "field_source": "來源",
-      "select_source_placeholder": "— 選擇頻道 —",
+      "select_source_placeholder": "選擇頻道",
       "field_dest": "目的地",
       "dest_create_new": "建立新頻道",
       "dest_create_new_desc": "自動建立，你將成為擁有者。",
       "dest_name_placeholder": "新頻道名稱（選填）",
       "dest_existing": "現有頻道",
       "dest_existing_desc": "使用你自己的頻道或群組。",
-      "dest_select_placeholder": "— 請選擇 —",
+      "dest_select_placeholder": "請選擇",
       "advanced_options": "進階選項",
       "delay_label": "批次間隔延遲 (毫秒)",
       "batch_size_label": "每批數量",
@@ -3696,7 +3696,7 @@
     },
     "download": {
       "default_output_dir": "預設資料夾",
-      "path_too_long": "此資料夾路徑過長（{{current}}/{{limit}} 個字元）。檔名較長時下載可能失敗 — 請選擇更短的資料夾。",
+      "path_too_long": "此資料夾路徑過長（{{current}}/{{limit}} 個字元）。檔名較長時下載可能失敗，請選擇更短的資料夾。",
       "choose_folder": "選擇",
       "always_ask_path": "每次都詢問儲存位置",
       "always_ask_path_desc": "Show a save dialog for every download.",
@@ -3879,8 +3879,8 @@
       "description": "同一個檔案放在兩處只佔一份空間，長時間的靜音也不必看完。",
       "dedupe_label": "去重下載檔案",
       "pick_files": "選擇檔案",
-      "dedupe_empty": "尚未儲存任何內容 —— 在你常下載的資料夾上試試。",
-      "dedupe_unmeasurable": "已儲存 {{objects}} 個檔案 —— 此平台無法測量節省量",
+      "dedupe_empty": "尚未儲存任何內容，在你常下載的資料夾上試試。",
+      "dedupe_unmeasurable": "已儲存 {{objects}} 個檔案，此平台無法測量節省量",
       "dedupe_stats": "已儲存 {{objects}} 個檔案，節省 {{saved}}",
       "dedupe_action": "去重…",
       "dedupe_running": "處理中…",
@@ -3894,10 +3894,10 @@
       "silence_running": "測量中…",
       "pick_media": "選擇一個媒體檔案",
       "silence_none": "這個檔案幾乎沒有靜音",
-      "silence_done": "發現 {{saved}} 的靜音 —— 播放時可以略過",
+      "silence_done": "發現 {{saved}} 的靜音，播放時可以略過",
       "portable_label": "Portable Mode",
       "portable_active": "Portable mode is active. LibreGet's data is stored in {{dir}}.",
-      "portable_macos_notice": "On macOS the WebView still stores its session data under ~/Library, and portable mode cannot redirect it. Only LibreGet's own data is portable here — see github.com/OpenSelena/libreget/issues/227."
+      "portable_macos_notice": "On macOS the WebView still stores its session data under ~/Library, and portable mode cannot redirect it. Only LibreGet's own data is portable here (see github.com/OpenSelena/libreget/issues/227)."
     },
     "dependencies": {
       "title": "相依元件",
@@ -4062,13 +4062,13 @@
       "title": "瀏覽器擴充功能",
       "intro": "透過私有的本機連線將 LibreGet 瀏覽器擴充功能與此應用程式配對。打開擴充功能的選項頁面，貼上下方的端點 URL 與權杖，然後按下儲存。",
       "pair_label": "配對擴充功能",
-      "pair_hint": "在此點一下，已安裝的擴充功能會自動連線——免複製貼上。",
+      "pair_hint": "在此點一下，已安裝的擴充功能會自動連線，免複製貼上。",
       "pair": "配對擴充功能",
       "pair_waiting": "等待中…",
-      "pair_active": "視窗已開啟——擴充功能將自動連線（剩餘 {{secs}} 秒）。",
+      "pair_active": "視窗已開啟，擴充功能將自動連線（剩餘 {{secs}} 秒）。",
       "pair_unavailable": "請先啟用瀏覽器橋接。",
-      "pair_success": "擴充功能已連線 — 一切就緒。",
-      "pair_expired": "配對視窗已過期 — 擴充功能是否已安裝且瀏覽器已開啟？",
+      "pair_success": "擴充功能已連線，一切就緒。",
+      "pair_expired": "配對視窗已過期，擴充功能是否已安裝且瀏覽器已開啟？",
       "endpoint_label": "端點 URL",
       "token_label": "配對權杖",
       "rotate_label": "重新產生權杖",
@@ -4156,7 +4156,7 @@
       "empty_body": "透過擴充功能擷取或匯入檔案。",
       "status_fresh": "Fresh cookies",
       "status_aging": "Aging cookies",
-      "status_stale": "Old cookies — possibly expired",
+      "status_stale": "Old cookies (possibly expired)",
       "status_empty": "No cookies",
       "count_cookies": "{{count}} cookies",
       "captured_from": "Captured from",
@@ -4187,7 +4187,7 @@
       "import_paste_hint": "Paste cookie contents in a modal",
       "import_success": "Imported: {{cookies}} cookies across {{buckets}} platform(s)",
       "paste_modal_title": "Paste cookies",
-      "paste_modal_subtitle": "Paste your cookie file contents — Netscape (yt-dlp) or JSON (Edit-This-Cookie) accepted.",
+      "paste_modal_subtitle": "Paste your cookie file contents (Netscape yt-dlp or JSON Edit-This-Cookie accepted).",
       "paste_field_content": "Content",
       "paste_field_source": "Source URL (optional)",
       "paste_field_alias": "Name (optional)",
@@ -4219,7 +4219,7 @@
       "confirm_clear_action": "Clear",
       "cleared_toast": "Cookies moved to trash",
       "add_account_label": "新增其他帳戶",
-      "add_account_success": "帳戶 '{{slug}}' 已新增 — {{count}} cookies",
+      "add_account_success": "帳戶 '{{slug}}' 已新增，{{count}} cookies",
       "account_primary_tag": "預設",
       "bilibili": {
         "login_qr_title": "用 QR Code 登入 Bilibili",
@@ -4284,7 +4284,7 @@
     "batch_detected": "偵測到 {{count}} 個 URL",
     "batch_download_all": "全部下載",
     "batch_queued": "已將 {{count}} 個下載加入佇列",
-    "preflight_stop": "{{total}} 個連結都無法下載 —— 其中沒有支援的網站。",
+    "preflight_stop": "{{total}} 個連結都無法下載，其中沒有支援的網站。",
     "media_changed": "這個連結自上次下載後有變化：{{summary}}",
     "rule_applied": "已套用規則「{{name}}」",
     "preflight_skips": "略過 {{total}} 個中的 {{skipped}} 個：不支援或重複。",
@@ -4339,7 +4339,7 @@
     "torrent_loading": "正在讀取種子內容…",
     "torrent_none_selected": "請至少選擇一個檔案進行下載",
     "cookie_hint_stale": "該網站儲存的 Cookie 正在變舊。",
-    "cookie_hint_expired": "該網站儲存的 Cookie 已過期——下載可能失敗。",
+    "cookie_hint_expired": "該網站儲存的 Cookie 已過期，下載可能失敗。",
     "cookie_hint_action": "更新",
     "external_url_ready": "已从 Chrome 扩展收到 URL",
     "content_type": {
@@ -4693,31 +4693,31 @@
       "api_code": "Bilibili 拒絕了請求",
       "not_logged_in": "請登入 Bilibili 以繼續",
       "geo_blocked": "您的地區無法使用",
-      "rate_limited": "Bilibili 限制請求 — 稍後再試",
+      "rate_limited": "Bilibili 限制請求，稍後再試",
       "premium_required": "需要大會員才能下載此畫質",
       "content_unavailable": "內容不可用",
       "cookie_missing": "缺少 Bilibili Cookies",
       "cancelled": "已取消"
     },
-    "login_required": "需要登入 — 請使用瀏覽器 Cookies 或嘗試其他 URL",
-    "rate_limited": "請求過於頻繁 (429) — 請稍後再試",
-    "access_denied": "存取遭拒 (403) — 影片可能為私人或受地區限制",
-    "extraction_failed": "擷取失敗 — 請更新 yt-dlp 或再試一次",
+    "login_required": "需要登入，請使用瀏覽器 Cookies 或嘗試其他 URL",
+    "rate_limited": "請求過於頻繁 (429)，請稍後再試",
+    "access_denied": "存取遭拒 (403)，影片可能為私人或受地區限制",
+    "extraction_failed": "擷取失敗，請更新 yt-dlp 或再試一次",
     "format_unavailable": "要求的格式不可用",
     "video_unavailable": "影片無法使用或已移除",
     "video_private": "此影片為私人影片",
     "copyright_blocked": "因著作權限制而遭封鎖",
     "geo_restricted": "此內容在您的地區無法使用",
-    "connection_timeout": "連線逾時 — 請檢查您的網路連線",
-    "ffmpeg_missing": "找不到 FFmpeg — 請在 [設定] 中安裝",
-    "unsupported_url": "不支援的 URL — 請檢查連結",
-    "page_access_failed": "無法存取頁面 — 請檢查連結與網路連線",
+    "connection_timeout": "連線逾時，請檢查您的網路連線",
+    "ffmpeg_missing": "找不到 FFmpeg，請在 [設定] 中安裝",
+    "unsupported_url": "不支援的 URL，請檢查連結",
+    "page_access_failed": "無法存取頁面，請檢查連結與網路連線",
     "no_formats": "此連結找不到可用的影片格式",
     "cookie_database": "浏览器 Cookie 访问失败。下载将在没有身份验证的情况下继续。",
     "tiktok_blocked": "TikTok 暂时屏蔽了请求。请几分钟后重试。",
     "download_timeout": "下载超时。请检查您的互联网连接。",
     "size_mismatch": "下载的文件大小不匹配。请重试。",
-    "disk_full": "写入错误 — 您的磁盘可能已满。",
+    "disk_full": "写入错误，您的磁盘可能已满。",
     "path_too_long": "下載資料夾路徑過長 ({{current}}/{{limit}} 字元)。請選擇更短的資料夾。",
     "console_encoding": "Console encoding issue (non-UTF-8 locale). Update yt-dlp in Settings → Dependencies, or run \"chcp 65001\" in a terminal and reopen the app.",
     "extractor_broken": "The site extractor is broken. Update yt-dlp in Settings → Dependencies, then retry.",
@@ -4747,7 +4747,7 @@
   "p2p": {
     "send_file": "傳送檔案",
     "send_title": "透過 P2P 傳送檔案",
-    "send_description": "將任何檔案傳送給另一位 LibreGet 使用者。系統會產生分享碼 — 接收者只需貼到輸入欄位即可下載。",
+    "send_description": "將任何檔案傳送給另一位 LibreGet 使用者。系統會產生分享碼，接收者只需貼到輸入欄位即可下載。",
     "select_file": "選取檔案",
     "share_code": "分享碼",
     "click_to_copy": "點選以複製",
@@ -4775,7 +4775,7 @@
     "search": "看看我找到了什么！|来看看吧！|看看这些！",
     "error": "哎呀，出了点问题。再试一次？|没成功，再来一次？|嗯，出了点故障...",
     "complete": "搞定了！|下载完成！|给你搞定了！",
-    "amazed": "Wow, your first download! 🎉|There it is — your first one!|Saved! Welcome aboard!",
+    "amazed": "Wow, your first download! 🎉|There it is, your first one!|Saved! Welcome aboard!",
     "downloading": "正在下载...|努力中！|正在获取文件...",
     "stalled": "嗯，有点慢...|稍等，还在下...|网速好像有点慢...",
     "queue": "排队等待中...|耐心点，快了...|马上就轮到你了！"
@@ -4799,7 +4799,7 @@
     "otp_check_email": "请检查您的邮箱获取验证码。",
     "otp_code_label": "验证码",
     "verify_code": "验证",
-    "session_expired": "Session expired — sign in again",
+    "session_expired": "Session expired. Sign in again",
     "not_reachable": "Could not reach the platform",
     "not_reachable_hint": "Check your connection or proxy, then try again. Signing in is still possible.",
     "platform_hidden_hint": "Platforms the installed plugin does not support are hidden. Update it in the Marketplace to see more.",
@@ -4844,14 +4844,14 @@
     "download_btn": "下載",
     "downloading": "下載中...",
     "downloaded": "已下載",
-    "download_retry": "發生錯誤 — 重新下載",
+    "download_retry": "發生錯誤：重新下載",
     "cancel_download": "取消",
     "unavailable": "無法使用",
     "external_platform": "外部平台",
     "choose_folder": "選擇下載資料夾",
     "refresh": "重新整理",
     "unknown_error": "未知錯誤",
-    "captcha_detected": "偵測到 Captcha — 請在登入視窗中完成驗證。",
+    "captcha_detected": "偵測到 Captcha，請在登入視窗中完成驗證。",
     "external_platform_hint": "This course is delivered outside Hotmart Club, so LibreGet cannot download it from here. Open it on the creator's platform; if that platform is Udemy or Kiwify, sign in to it in Courses.",
     "open_external": "Open on the platform"
   },
@@ -4879,7 +4879,7 @@
     "download_btn": "下載",
     "downloading": "下載中...",
     "downloaded": "已下載",
-    "download_retry": "發生錯誤 — 重新下載",
+    "download_retry": "發生錯誤：重新下載",
     "choose_folder": "選擇下載資料夾",
     "refresh": "重新整理",
     "unknown_error": "未知錯誤",
@@ -4926,7 +4926,7 @@
         "plugin_missing_title": "找不到 Telegram 外掛程式",
         "plugin_missing_body": "請從外掛程式市集安裝 Telegram 外掛程式，以在此處存取您的對話。",
         "connected_as": "已登入為 {{phone}}",
-        "coming_soon": "Telegram 瀏覽器即將推出 — 身份驗證已就緒。",
+        "coming_soon": "Telegram 瀏覽器即將推出，身份驗證已就緒。",
         "auth": {
           "title": "連接 Telegram",
           "subtitle": "登入以瀏覽您的對話與媒體檔案。",
@@ -5092,7 +5092,7 @@
         "kbd_prev": "上一項 (播放器)",
         "kbd_space": "播放 / 暫停",
         "title_edit_hint": "按兩下以編輯說明文字",
-        "player_book_hint": "PDF/EPUB — 下載後可在內建閱讀器中閱讀。",
+        "player_book_hint": "PDF/EPUB：下載後可在內建閱讀器中閱讀。",
         "load_more_chats": "載入更多對話",
         "refreshing_in_background": "正在更新清單…",
         "create_folder": "新增資料夾",
@@ -5173,7 +5173,7 @@
       "copied": "編碼已複製",
       "copy_failed": "無法複製",
       "refresh_failed": "無法更新（{{error}}）",
-      "offline": "離線 — 已延後更新",
+      "offline": "離線，已延後更新",
       "refresh_done": "更新完成",
       "package_removed": "包裹已移除",
       "archived": "包裹已封存",
@@ -5347,7 +5347,7 @@
     "desc_settings": "Choose where Nami saves downloaded media.",
     "view_log": "View log",
     "saved_profiles_aria": "Saved profiles",
-    "no_saved_profiles": "No saved profiles —",
+    "no_saved_profiles": "No saved profiles:",
     "add_one": "add one",
     "content_type_aria": "Content type",
     "content_all": "All",
@@ -5358,7 +5358,7 @@
     "instagram_only": "Instagram only",
     "missing_output_dir_prefix": "Set an output directory in",
     "missing_output_dir_suffix": "before downloading.",
-    "cookies_required_prefix": "Stories and Highlights need a cookies file — add one in",
+    "cookies_required_prefix": "Stories and Highlights need a cookies file. Add one in",
     "stories_instagram_only": "Stories and Highlights are only supported for Instagram.",
     "cancelling": "Cancelling...",
     "stop_download": "Stop Download",

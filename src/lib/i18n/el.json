@@ -116,7 +116,7 @@
     "subs_title": "Εξαγωγή υποτίτλων",
     "subs_desc": "Κατέβασε υπότιτλους ή συνένωσε δύο γλώσσες σε ένα δίγλωσσο αρχείο.",
     "subs_action": "Λίστα υποτίτλων",
-    "subs_none": "— κανένα —",
+    "subs_none": "(κανένα)",
     "subs_primary": "Κύρια",
     "subs_format": "Μορφή",
     "subs_secondary": "Δεύτερη γλώσσα",
@@ -241,7 +241,7 @@
       },
       "ctf": {
         "name": "CTF and analysis",
-        "desc": "Hash, file signatures, classic ciphers and frequency analysis — all offline."
+        "desc": "Hash, file signatures, classic ciphers and frequency analysis, all offline."
       },
       "twitch": {
         "name": "Twitch",
@@ -257,7 +257,7 @@
       },
       "bilibili": {
         "name": "Bilibili",
-        "desc": "Floating comments — pull them out or burn them in"
+        "desc": "Floating comments: pull them out or burn them in"
       },
       "games": {
         "name": "Games",
@@ -703,7 +703,7 @@
       },
       "video-compress": {
         "name": "Compress to a size",
-        "desc": "Hit an exact target — 10 MB for Discord, 25 MB for e-mail — with two-pass encoding."
+        "desc": "Hit an exact target (10 MB for Discord, 25 MB for e-mail) with two-pass encoding."
       },
       "pdf-repair": {
         "name": "Repair PDF",
@@ -711,7 +711,7 @@
       },
       "img-exif": {
         "name": "Metadata and GPS",
-        "desc": "See what a photo carries — location, camera, serial number — and strip it without touching the pixels."
+        "desc": "See what a photo carries (location, camera, serial number) and strip it without touching the pixels."
       },
       "img-icon": {
         "name": "Icon pack",
@@ -727,7 +727,7 @@
       },
       "video-subconvert": {
         "name": "Convert subtitles",
-        "desc": "SRT, VTT and ASS between each other — or burn one into the picture."
+        "desc": "SRT, VTT and ASS between each other, or burn one into the picture."
       },
       "video-subresync": {
         "name": "Resync subtitles",
@@ -751,7 +751,7 @@
       },
       "img-dupes": {
         "name": "Duplicate photos",
-        "desc": "Find the same picture saved twice — recompressed, resized or cropped — not just byte-identical copies."
+        "desc": "Find the same picture saved twice (recompressed, resized or cropped), not just byte-identical copies."
       },
       "pdf-redaction": {
         "name": "Check redaction",
@@ -763,7 +763,7 @@
       },
       "ctf-hash": {
         "name": "Hash and HMAC",
-        "desc": "MD5, SHA family, CRC-32 and HMAC of text or file — and a guess at what an unknown hash is."
+        "desc": "MD5, SHA family, CRC-32 and HMAC of text or file, plus a guess at what an unknown hash is."
       },
       "ctf-magic": {
         "name": "What is this file",
@@ -779,7 +779,7 @@
       },
       "ctf-encode": {
         "name": "Encodings",
-        "desc": "base64, base32, hex, URL, HTML entities, binary and morse — both directions, with detection."
+        "desc": "base64, base32, hex, URL, HTML entities, binary and morse in both directions, with detection."
       },
       "ctf-freq": {
         "name": "Frequency analysis",
@@ -795,7 +795,7 @@
       },
       "pdf-crop": {
         "name": "Crop margins",
-        "desc": "Cut the white border so the text fills an e-reader screen — found automatically or set by hand."
+        "desc": "Cut the white border so the text fills an e-reader screen (automatic or manual)."
       },
       "pdf-outline": {
         "name": "Table of contents",
@@ -803,11 +803,11 @@
       },
       "img-compress": {
         "name": "Compress to a size",
-        "desc": "Hit a target in KB by searching for the best quality that still fits — and say so when it cannot."
+        "desc": "Hit a target in KB by searching for the best quality that still fits, and say so when it cannot."
       },
       "tw-emotes": {
         "name": "Emote pack",
-        "desc": "Download every emote and badge of a channel — Twitch, BTTV, FFZ and 7TV — sorted by provider"
+        "desc": "Download every emote and badge of a channel (Twitch, BTTV, FFZ and 7TV), sorted by provider"
       },
       "tw-chat": {
         "name": "VOD chat",
@@ -875,7 +875,7 @@
       },
       "pdf-markdown": {
         "name": "PDF to Markdown",
-        "desc": "Clean Markdown with headings, lists and tables — ready to paste into an LLM"
+        "desc": "Clean Markdown with headings, lists and tables, ready to paste into an LLM"
       },
       "li-overview": {
         "name": "Data overview",
@@ -2189,7 +2189,7 @@
       "mode_rebuild": "Rebuild the xref only",
       "run": "Repair",
       "gs_found": "Ghostscript found",
-      "gs_missing": "Ghostscript not installed — the rebuild works alone, it just fixes less",
+      "gs_missing": "Ghostscript not installed. The rebuild works alone, it just fixes less",
       "opened_before": "opened before the repair",
       "broken_before": "did not open before",
       "objects": "objects",
@@ -2210,7 +2210,7 @@
       "software": "Software",
       "fields": "fields",
       "copy_coords": "Copy coordinates",
-      "lossless": "Stripping rewrites the container only — the image is not re-encoded.",
+      "lossless": "Stripping rewrites the container only. The image is not re-encoded.",
       "formats": "JPEG, PNG and WebP",
       "removed": "removed"
     },
@@ -2225,7 +2225,7 @@
       "padding": "Padding",
       "run": "Generate",
       "folder": "Folder",
-      "small_source": "The source is {size}px — the larger icons were upscaled.",
+      "small_source": "The source is {size}px; the larger icons were upscaled.",
       "square_note": "Non-square art is centred on a transparent square."
     },
     "gif": {
@@ -2293,7 +2293,7 @@
       "run_denoise": "Clean",
       "measured": "measured",
       "gain": "gain",
-      "two_pass": "Measured first, then applied — no pumping.",
+      "two_pass": "Measured first, then applied (no pumping).",
       "video_kept": "In a video file only the audio track is rewritten.",
       "no_model": "Without a .rnnn file it falls back to the spectral filter."
     },
@@ -2331,7 +2331,7 @@
       "kind_same": "same image",
       "kind_near": "looks alike",
       "distance": "distance",
-      "note": "Nothing is deleted here — the biggest copy of each group is marked to keep."
+      "note": "Nothing is deleted here. The biggest copy of each group is marked to keep."
     },
     "redaction": {
       "file": "PDF",
@@ -2353,7 +2353,7 @@
       "rename": "Rename before deleting",
       "dry_run": "Only list",
       "run": "Delete securely",
-      "ssd_warning": "On an SSD or APFS/Btrfs, overwriting does not guarantee the old block is gone — full-disk encryption is what protects you there.",
+      "ssd_warning": "On an SSD or APFS/Btrfs, overwriting does not guarantee the old block is gone. Full-disk encryption is what protects you there.",
       "danger": "There is no undo and nothing goes to the trash.",
       "erased": "erased",
       "listed": "would be deleted"
@@ -2459,7 +2459,7 @@
       "quality": "quality",
       "scaled": "resized",
       "missed": "could not reach the target",
-      "note": "Transparency is flattened and everything comes out as JPEG — that is what gets small.",
+      "note": "Transparency is flattened and everything comes out as JPEG so the file gets smaller.",
       "saved": "saved"
     },
     "twemotes": {
@@ -2754,7 +2754,7 @@
       "video": "Video",
       "ass": "Comment track",
       "clip": "Clip",
-      "clip_hint": "Start and length in seconds — 0 takes the whole video",
+      "clip_hint": "Start and length in seconds (0 takes the whole video)",
       "target": "Target size",
       "quality": "Quality",
       "max_height": "Resolution",
@@ -2798,7 +2798,7 @@
       "imported": "imported",
       "skipped": "skipped",
       "unknown": "unknown games",
-      "unknown_hint": "The folder keeps the code — rename it and the next import follows",
+      "unknown_hint": "The folder keeps the code. Rename it and the next import follows",
       "unknown_tag": "unknown",
       "games": "Games",
       "images": "screenshots",
@@ -2850,7 +2850,7 @@
     },
     "protondb": {
       "inputs": "Games",
-      "inputs_hint": "App ID, store link or name — one per line",
+      "inputs_hint": "App ID, store link or name (one per line)",
       "scan_library": "My whole Steam library",
       "scan_library_hint": "Reads the installed games from disk, no login",
       "steam_dirs": "Extra Steam libraries",
@@ -2898,7 +2898,7 @@
       "extra_hint": "Your own domains, one per space",
       "dry_run": "Preview only",
       "dry_run_hint": "Count everything without writing a byte",
-      "safety": "Only the LibreGet block changes — everything else stays byte for byte",
+      "safety": "Only the LibreGet block changes. Everything else stays byte for byte",
       "export": "Save to a file",
       "preview": "Preview",
       "run": "Apply",
@@ -2966,7 +2966,7 @@
       "images_dir": "Images folder",
       "two_columns": "Two columns",
       "needs_ocr": "Scanned pages",
-      "needs_ocr_sub": "No text on the page — run OCR first",
+      "needs_ocr_sub": "No text on the page. Run OCR first",
       "preview": "Preview"
     },
     "lidata": {
@@ -3087,7 +3087,7 @@
     "phase_downloading_audio": "Λήψη ήχου",
     "phase_postprocessing": "Ολοκλήρωση (μεταδεδομένα, εξώφυλλο)",
     "phase_finalizing": "Οριστικοποίηση αρχείου",
-    "phase_stalled": "Κόλλησε — αναμονή δεδομένων",
+    "phase_stalled": "Κόλλησε: αναμονή δεδομένων",
     "phase_queued_starting": "Εκκίνηση…",
     "phase_waiting_rate_limit": "Αναμονή ορίου του ιστότοπου…",
     "phase_extracting_audio": "Εξαγωγή ήχου…",
@@ -3176,7 +3176,7 @@
       "autofix_none": "No issues to fix",
       "grammar": "AI grammar fix",
       "grammar_done": "Grammar fixed",
-      "grammar_mismatch": "Grammar fix didn't line up — try again",
+      "grammar_mismatch": "Grammar fix didn't line up. Try again",
       "grammar_style": "Style",
       "style_original": "Original",
       "style_formal": "Formal",
@@ -3194,7 +3194,7 @@
       "target_lang": "Γλώσσα-στόχος",
       "translate": "Μετάφραση με AI",
       "translated": "Οι υπότιτλοι μεταφράστηκαν",
-      "translate_mismatch": "Η μετάφραση δεν ταίριαξε — δοκίμασε ξανά",
+      "translate_mismatch": "Η μετάφραση δεν ταίριαξε: δοκίμασε ξανά",
       "not_configured": "Ρύθμισε πρώτα έναν πάροχο AI στις Ρυθμίσεις",
       "saved": "Οι υπότιτλοι αποθηκεύτηκαν",
       "split": "Διαχωρισμός",
@@ -3208,7 +3208,7 @@
       "action_label": "Εργαλεία βίντεο AI",
       "title": "Εργαλεία βίντεο AI",
       "not_configured": "Ρύθμισε πρώτα έναν πάροχο AI στις Ρυθμίσεις",
-      "done": "Έτοιμο — αποθηκεύτηκε στο:",
+      "done": "Έτοιμο: αποθηκεύτηκε στο:",
       "quick_actions": "Γρήγορες ενέργειες",
       "extract_audio": "Εξαγωγή ήχου",
       "mute": "Αφαίρεση ήχου",
@@ -3218,7 +3218,7 @@
       "smart_speed_check": "Μέτρηση σιωπής",
       "smart_speed": "Κοπή σιωπής",
       "smart_speed_measuring": "Μέτρηση σιωπής…",
-      "smart_speed_estimate": "Περίπου {{minutes}} λεπτά σιωπής — η κοπή θα αφαιρούσε γύρω στο {{percent}}%",
+      "smart_speed_estimate": "Περίπου {{minutes}} λεπτά σιωπής: η κοπή θα αφαιρούσε γύρω στο {{percent}}%",
       "smart_speed_no_gain": "Δεν υπάρχει σχεδόν καθόλου σιωπή για κοπή εδώ",
       "trim_start": "Έναρξη (ωω:λλ:δδ)",
       "trim_end": "Λήξη (ωω:λλ:δδ)",
@@ -3275,14 +3275,14 @@
     "external_url_queued": "Η λήψη προστέθηκε από την επέκταση Chrome",
     "hotkey_queued": "Η λήψη ξεκίνησε από το πρόχειρο",
     "hotkey_already_queued": "Αυτός ο σύνδεσμος είναι ήδη στην ουρά",
-    "hotkey_not_a_url": "Αντιγράψτε πρώτα έναν σύνδεσμο — δεν υπάρχει διεύθυνση στο πρόχειρο",
+    "hotkey_not_a_url": "Αντιγράψτε πρώτα έναν σύνδεσμο: δεν υπάρχει διεύθυνση στο πρόχειρο",
     "hotkey_unsupported": "Κανένα πρόγραμμα λήψης δεν καλύπτει αυτόν τον σύνδεσμο. Επικολλήστε τον στην αρχική οθόνη για να δείτε τις επιλογές.",
     "hotkey_clipboard_error": "Δεν ήταν δυνατή η ανάγνωση του προχείρου. Αντιγράψτε ξανά τον σύνδεσμο και πατήστε τη συντόμευση.",
     "channel_new": "{{channel}}: {{count}} νέο/α βίντεο",
     "channel_new_auto": "{{channel}}: λήψη {{count}} νέου/ων βίντεο",
     "file_copied_to_clipboard": "Το αρχείο αντιγράφηκε στο πρόχειρο",
-    "drm_skipped": "{{count}} βίντεο παραλείφθηκαν — προστατευμένα DRM (FairPlay/SAMPLE-AES)",
-    "generic_download_complete": "{{name}} — η λήψη ολοκληρώθηκε!"
+    "drm_skipped": "{{count}} βίντεο παραλείφθηκαν: προστατευμένα DRM (FairPlay/SAMPLE-AES)",
+    "generic_download_complete": "{{name}}: η λήψη ολοκληρώθηκε!"
   },
   "reencode": {
     "title": "Επανακωδικοποίηση βίντεο",
@@ -3447,8 +3447,8 @@
       "ago_min": "πριν {{min}}λ",
       "ago_hr": "πριν {{hr}}ω",
       "ago_day": "πριν {{day}}ημ",
-      "title_enabled": "Αυτόματος συγχρονισμός κάθε {{min}} λεπτά — κάντε κλικ για άμεση εκτέλεση",
-      "title_disabled": "Ο συγχρονισμός είναι ανενεργός — κάντε κλικ για άμεση εκτέλεση",
+      "title_enabled": "Αυτόματος συγχρονισμός κάθε {{min}} λεπτά: κάντε κλικ για άμεση εκτέλεση",
+      "title_disabled": "Ο συγχρονισμός είναι ανενεργός: κάντε κλικ για άμεση εκτέλεση",
       "updated_channels": "Ενημερώθηκαν {{count}} κανάλια",
       "sync_error": "Αποτυχία συγχρονισμού"
     },
@@ -3589,14 +3589,14 @@
       "tab_sessions": "Συνεδρίες {{count}}",
       "tab_new": "Νέα",
       "field_source": "Πηγή",
-      "select_source_placeholder": "— Επιλέξτε κανάλι —",
+      "select_source_placeholder": "Επιλέξτε κανάλι",
       "field_dest": "Προορισμός",
       "dest_create_new": "Δημιουργία νέου καναλιού",
       "dest_create_new_desc": "Δημιουργείται αυτόματα. Είστε ο ιδιοκτήτης.",
       "dest_name_placeholder": "Όνομα νέου καναλιού (προαιρετικό)",
       "dest_existing": "Υπάρχον κανάλι",
       "dest_existing_desc": "Χρησιμοποιήστε ένα από τα κανάλια ή τις ομάδες σας.",
-      "dest_select_placeholder": "— Επιλέξτε —",
+      "dest_select_placeholder": "Επιλέξτε",
       "advanced_options": "Προχωρημένες επιλογές",
       "delay_label": "Καθυστέρηση μεταξύ παρτίδων (ms)",
       "batch_size_label": "Μέγεθος παρτίδας",
@@ -3696,7 +3696,7 @@
     },
     "download": {
       "default_output_dir": "Εξ'ορισμού φάκελος",
-      "path_too_long": "Η διαδρομή αυτού του φακέλου είναι μεγάλη ({{current}}/{{limit}} χαρακτήρες). Οι λήψεις με μεγάλα ονόματα μπορεί να αποτύχουν — διάλεξε έναν πιο σύντομο φάκελο.",
+      "path_too_long": "Η διαδρομή αυτού του φακέλου είναι μεγάλη ({{current}}/{{limit}} χαρακτήρες). Οι λήψεις με μεγάλα ονόματα μπορεί να αποτύχουν: διάλεξε έναν πιο σύντομο φάκελο.",
       "choose_folder": "Διάλεξε",
       "always_ask_path": "Πάντα ερώτηση πριν αποθήκευση",
       "always_ask_path_desc": "Show a save dialog for every download.",
@@ -3879,8 +3879,8 @@
       "description": "Το ίδιο αρχείο σε δύο σημεία πιάνει χώρο μία φορά, και οι μεγάλες σιωπές δεν χρειάζεται να παρακολουθηθούν.",
       "dedupe_label": "Αφαίρεση διπλότυπων",
       "pick_files": "Επιλογή αρχείων",
-      "dedupe_empty": "Δεν έχει αποθηκευτεί τίποτα ακόμη — δοκιμάστε σε φάκελο όπου κατεβάζετε συχνά.",
-      "dedupe_unmeasurable": "{{objects}} αρχεία αποθηκευμένα — η εξοικονόμηση δεν μετριέται σε αυτή την πλατφόρμα",
+      "dedupe_empty": "Δεν έχει αποθηκευτεί τίποτα ακόμη: δοκιμάστε σε φάκελο όπου κατεβάζετε συχνά.",
+      "dedupe_unmeasurable": "{{objects}} αρχεία αποθηκευμένα: η εξοικονόμηση δεν μετριέται σε αυτή την πλατφόρμα",
       "dedupe_stats": "{{objects}} αρχεία αποθηκευμένα, {{saved}} εξοικονόμηση",
       "dedupe_action": "Αφαίρεση διπλότυπων…",
       "dedupe_running": "Σε εξέλιξη…",
@@ -3894,10 +3894,10 @@
       "silence_running": "Μέτρηση…",
       "pick_media": "Επιλέξτε αρχείο πολυμέσων",
       "silence_none": "Σχεδόν καθόλου σιωπή σε αυτό το αρχείο",
-      "silence_done": "Βρέθηκε σιωπή {{saved}} — ο player μπορεί να την προσπερνά",
+      "silence_done": "Βρέθηκε σιωπή {{saved}}: ο player μπορεί να την προσπερνά",
       "portable_label": "Portable Mode",
       "portable_active": "Portable mode is active. LibreGet's data is stored in {{dir}}.",
-      "portable_macos_notice": "On macOS the WebView still stores its session data under ~/Library, and portable mode cannot redirect it. Only LibreGet's own data is portable here — see github.com/OpenSelena/libreget/issues/227."
+      "portable_macos_notice": "On macOS the WebView still stores its session data under ~/Library, and portable mode cannot redirect it. Only LibreGet's own data is portable here (see github.com/OpenSelena/libreget/issues/227)."
     },
     "dependencies": {
       "title": "Εξαρτήσεις",
@@ -4062,13 +4062,13 @@
       "title": "Browser extension",
       "intro": "Pair the LibreGet browser extension with this app over a private localhost connection. Open the extension's options page, paste the endpoint URL and token below, and click Save.",
       "pair_label": "Σύνδεση της επέκτασης",
-      "pair_hint": "Ένα κλικ εδώ και η εγκατεστημένη επέκταση συνδέεται μόνη της — χωρίς αντιγραφή-επικόλληση.",
+      "pair_hint": "Ένα κλικ εδώ και η εγκατεστημένη επέκταση συνδέεται μόνη της: χωρίς αντιγραφή-επικόλληση.",
       "pair": "Σύνδεση επέκτασης",
       "pair_waiting": "Αναμονή…",
-      "pair_active": "Παράθυρο ανοιχτό — η επέκταση θα συνδεθεί αυτόματα (απομένουν {{secs}}s).",
+      "pair_active": "Παράθυρο ανοιχτό: η επέκταση θα συνδεθεί αυτόματα (απομένουν {{secs}}s).",
       "pair_unavailable": "Ενεργοποίησε πρώτα τη γέφυρα του προγράμματος περιήγησης.",
-      "pair_success": "Η επέκταση συνδέθηκε — όλα έτοιμα.",
-      "pair_expired": "Το παράθυρο σύζευξης έληξε — είναι εγκατεστημένη η επέκταση και ανοιχτός ο περιηγητής;",
+      "pair_success": "Η επέκταση συνδέθηκε: όλα έτοιμα.",
+      "pair_expired": "Το παράθυρο σύζευξης έληξε: είναι εγκατεστημένη η επέκταση και ανοιχτός ο περιηγητής;",
       "endpoint_label": "Endpoint URL",
       "token_label": "Pairing token",
       "rotate_label": "Rotate token",
@@ -4156,7 +4156,7 @@
       "empty_body": "Λήψη από επέκταση ή εισαγωγή αρχείου.",
       "status_fresh": "Fresh cookies",
       "status_aging": "Aging cookies",
-      "status_stale": "Old cookies — possibly expired",
+      "status_stale": "Old cookies (possibly expired)",
       "status_empty": "No cookies",
       "count_cookies": "{{count}} cookies",
       "captured_from": "Captured from",
@@ -4187,7 +4187,7 @@
       "import_paste_hint": "Paste cookie contents in a modal",
       "import_success": "Imported: {{cookies}} cookies across {{buckets}} platform(s)",
       "paste_modal_title": "Paste cookies",
-      "paste_modal_subtitle": "Paste your cookie file contents — Netscape (yt-dlp) or JSON (Edit-This-Cookie) accepted.",
+      "paste_modal_subtitle": "Paste your cookie file contents (Netscape yt-dlp or JSON Edit-This-Cookie accepted).",
       "paste_field_content": "Content",
       "paste_field_source": "Source URL (optional)",
       "paste_field_alias": "Name (optional)",
@@ -4219,7 +4219,7 @@
       "confirm_clear_action": "Clear",
       "cleared_toast": "Cookies moved to trash",
       "add_account_label": "Πρόσθεσε άλλο λογαριασμό",
-      "add_account_success": "Λογαριασμός '{{slug}}' προστέθηκε — {{count}} cookies",
+      "add_account_success": "Λογαριασμός '{{slug}}' προστέθηκε: {{count}} cookies",
       "account_primary_tag": "προεπιλογή",
       "bilibili": {
         "login_qr_title": "Σύνδεση στο Bilibili με QR Code",
@@ -4284,7 +4284,7 @@
     "batch_detected": "Ανιχνεύθηκαν {{count}} URLs",
     "batch_download_all": "Λήψη όλων",
     "batch_queued": "{{count}} λήψεις προστέθηκαν στην ουρά",
-    "preflight_stop": "Κανένας από τους {{total}} συνδέσμους δεν μπορεί να ληφθεί — δεν υπάρχει υποστηριζόμενος ιστότοπος.",
+    "preflight_stop": "Κανένας από τους {{total}} συνδέσμους δεν μπορεί να ληφθεί: δεν υπάρχει υποστηριζόμενος ιστότοπος.",
     "media_changed": "Αυτός ο σύνδεσμος άλλαξε από την τελευταία λήψη: {{summary}}",
     "rule_applied": "Εφαρμόστηκε ο κανόνας «{{name}}»",
     "preflight_skips": "Παράλειψη {{skipped}} από {{total}}: χωρίς υποστήριξη ή διπλότυπα.",
@@ -4299,9 +4299,9 @@
     "quality_2160p": "4K (2160p)",
     "quality_1440p": "2K (1440p)",
     "quality_1080p": "Full HD (1080p)",
-    "quality_720p": "HD (720p) — ελαφρυτερο",
-    "quality_480p": "Μεσαιο (480p) — γρηγορο",
-    "quality_360p": "Χαμηλο (360p) — πολυ ελαφρυ",
+    "quality_720p": "HD (720p): ελαφρυτερο",
+    "quality_480p": "Μεσαιο (480p): γρηγορο",
+    "quality_360p": "Χαμηλο (360p): πολυ ελαφρυ",
     "quality_best_short": "Καλύτερο",
     "quality_audio": "Ήχος",
     "quality_from_formats": "Showing resolutions available for this video",
@@ -4339,7 +4339,7 @@
     "torrent_loading": "Ανάγνωση περιεχομένου torrent…",
     "torrent_none_selected": "Επίλεξε τουλάχιστον ένα αρχείο για λήψη",
     "cookie_hint_stale": "Το αποθηκευμένο cookie αυτού του ιστότοπου παλιώνει.",
-    "cookie_hint_expired": "Το αποθηκευμένο cookie αυτού του ιστότοπου έληξε — οι λήψεις μπορεί να αποτύχουν.",
+    "cookie_hint_expired": "Το αποθηκευμένο cookie αυτού του ιστότοπου έληξε: οι λήψεις μπορεί να αποτύχουν.",
     "cookie_hint_action": "Ενημέρωση",
     "external_url_ready": "Το URL λήφθηκε από την επέκταση Chrome",
     "content_type": {
@@ -4693,31 +4693,31 @@
       "api_code": "Το Bilibili απέρριψε το αίτημα",
       "not_logged_in": "Συνδέσου στο Bilibili για να συνεχίσεις",
       "geo_blocked": "Μη διαθέσιμο στην περιοχή σου",
-      "rate_limited": "Το Bilibili περιορίζει αιτήματα — δοκίμασε αργότερα",
+      "rate_limited": "Το Bilibili περιορίζει αιτήματα: δοκίμασε αργότερα",
       "premium_required": "Απαιτείται Premium (大会员) για αυτή την ποιότητα",
       "content_unavailable": "Το περιεχόμενο δεν είναι διαθέσιμο",
       "cookie_missing": "Λείπουν τα cookies του Bilibili",
       "cancelled": "Ακυρώθηκε"
     },
-    "login_required": "Απαιτείται σύνδεση — χρησιμοποιήστε τα cookies του browser ή δοκιμάστε άλλο URL",
-    "rate_limited": "Πολλά αιτήματα (429) — δοκιμάστε αργότερα",
-    "access_denied": "Πρόσβαση απορρίφθηκε (403) — το βίντεο μπορεί να είναι ιδιωτικό ή με γεωγραφικό αποκλεισμό",
-    "extraction_failed": "Αποτυχία εξαγωγής — ενημερώστε το yt-dlp ή δοκιμάστε ξανά",
+    "login_required": "Απαιτείται σύνδεση: χρησιμοποιήστε τα cookies του browser ή δοκιμάστε άλλο URL",
+    "rate_limited": "Πολλά αιτήματα (429): δοκιμάστε αργότερα",
+    "access_denied": "Πρόσβαση απορρίφθηκε (403): το βίντεο μπορεί να είναι ιδιωτικό ή με γεωγραφικό αποκλεισμό",
+    "extraction_failed": "Αποτυχία εξαγωγής: ενημερώστε το yt-dlp ή δοκιμάστε ξανά",
     "format_unavailable": "Η ζητούμενη μορφή δεν είναι διαθέσιμη",
     "video_unavailable": "Το βίντεο δεν είναι διαθέσιμο ή έχει αφαιρεθεί",
     "video_private": "Αυτό το βίντεο είναι ιδιωτικό",
     "copyright_blocked": "Αποκλεισμός λόγω πνευματικών δικαιωμάτων",
     "geo_restricted": "Δεν είναι διαθέσιμο στην περιοχή σας",
-    "connection_timeout": "Λήξη χρόνου σύνδεσης — ελέγξτε τη σύνδεσή σας",
-    "ffmpeg_missing": "Το FFmpeg δεν βρέθηκε — εγκαταστήστε το στις Ρυθμίσεις",
-    "unsupported_url": "Μη υποστηριζόμενο URL — ελέγξτε τον σύνδεσμο",
-    "page_access_failed": "Αδυναμία πρόσβασης στη σελίδα — ελέγξτε τον σύνδεσμο και τη σύνδεση",
+    "connection_timeout": "Λήξη χρόνου σύνδεσης: ελέγξτε τη σύνδεσή σας",
+    "ffmpeg_missing": "Το FFmpeg δεν βρέθηκε: εγκαταστήστε το στις Ρυθμίσεις",
+    "unsupported_url": "Μη υποστηριζόμενο URL: ελέγξτε τον σύνδεσμο",
+    "page_access_failed": "Αδυναμία πρόσβασης στη σελίδα: ελέγξτε τον σύνδεσμο και τη σύνδεση",
     "no_formats": "Δεν βρέθηκαν μορφές βίντεο για αυτόν τον σύνδεσμο",
     "cookie_database": "Απέτυχε η πρόσβαση στα cookies του προγράμματος περιήγησης. Η λήψη θα συνεχιστεί χωρίς ταυτοποίηση.",
     "tiktok_blocked": "Το TikTok μπλοκάρει προσωρινά τα αιτήματα. Δοκιμάστε ξανά σε λίγα λεπτά.",
     "download_timeout": "Η λήψη έληξε. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο.",
     "size_mismatch": "Το μέγεθος του αρχείου που λήφθηκε δεν ταιριάζει. Δοκιμάστε ξανά.",
-    "disk_full": "Σφάλμα εγγραφής — ο δίσκος σας μπορεί να είναι γεμάτος.",
+    "disk_full": "Σφάλμα εγγραφής: ο δίσκος σας μπορεί να είναι γεμάτος.",
     "path_too_long": "Η διαδρομή του φακέλου λήψης είναι πολύ μεγάλη ({{current}}/{{limit}} χαρακτήρες). Επιλέξτε συντομότερο φάκελο.",
     "console_encoding": "Console encoding issue (non-UTF-8 locale). Update yt-dlp in Settings → Dependencies, or run \"chcp 65001\" in a terminal and reopen the app.",
     "extractor_broken": "The site extractor is broken. Update yt-dlp in Settings → Dependencies, then retry.",
@@ -4747,7 +4747,7 @@
   "p2p": {
     "send_file": "Αποστολή αρχείου",
     "send_title": "Αποστολή αρχείου μέσω P2P",
-    "send_description": "Στείλτε ένα αρχείο σε άλλον χρήστη LibreGet. Θα δημιουργηθεί ένας κωδικός κοινής χρήσης — ο παραλήπτης τον επικολλά στο LibreBox για λήψη.",
+    "send_description": "Στείλτε ένα αρχείο σε άλλον χρήστη LibreGet. Θα δημιουργηθεί ένας κωδικός κοινής χρήσης: ο παραλήπτης τον επικολλά στο LibreBox για λήψη.",
     "select_file": "Επιλογή αρχείου",
     "share_code": "Κωδικός κοινής χρήσης",
     "click_to_copy": "Κλικ για αντιγραφή",
@@ -4775,7 +4775,7 @@
     "search": "Κοίτα τι βρήκα!|Ρίξε μια ματιά!|Δες αυτά!",
     "error": "Ωχ, κάτι πήγε στραβά. Δοκιμάζουμε ξανά;|Δεν λειτούργησε. Ξαναπροσπαθούμε;|Χμμ, κάτι χάλασε...",
     "complete": "Ολοκληρώθηκε!|Η λήψη ολοκληρώθηκε!|Ορίστε!",
-    "amazed": "Wow, your first download! 🎉|There it is — your first one!|Saved! Welcome aboard!",
+    "amazed": "Wow, your first download! 🎉|There it is, your first one!|Saved! Welcome aboard!",
     "downloading": "Λήψη σε εξέλιξη...|Δουλεύω πάνω σε αυτό!|Φέρνω τα αρχεία σας...",
     "stalled": "Χμμ, αργεί λίγο...|Κάνε υπομονή, ακόμα δουλεύει...|Η σύνδεση φαίνεται αργή...",
     "queue": "Αναμονή στη σειρά...|Υπομονή, σχεδόν...|Η σειρά σας έρχεται!"
@@ -4799,7 +4799,7 @@
     "otp_check_email": "Ελέγξτε το email σας για τον κωδικό επαλήθευσης.",
     "otp_code_label": "Κωδικός Επαλήθευσης",
     "verify_code": "Επαλήθευση",
-    "session_expired": "Session expired — sign in again",
+    "session_expired": "Session expired. Sign in again",
     "not_reachable": "Could not reach the platform",
     "not_reachable_hint": "Check your connection or proxy, then try again. Signing in is still possible.",
     "platform_hidden_hint": "Platforms the installed plugin does not support are hidden. Update it in the Marketplace to see more.",
@@ -4844,14 +4844,14 @@
     "download_btn": "Λήψη",
     "downloading": "Λήψη σε εξέλιξη",
     "downloaded": "Μεταφορτωμένα",
-    "download_retry": "Σφάλμα — Επανάληψη",
+    "download_retry": "Σφάλμα: Επανάληψη",
     "cancel_download": "Ακύρωση",
     "unavailable": "Μη διαθέσιμο",
     "external_platform": "Εξωτερική πλατφόρμα",
     "choose_folder": "Επιλογή φακέλου μεταφορτώσεων",
     "refresh": "Ανανέωση",
     "unknown_error": "Άγνωστο σφάλμα",
-    "captcha_detected": "Ανιχνεύθηκε captcha — Παρακαλώ επιλύστε το στην σελίδα εισόδου.",
+    "captcha_detected": "Ανιχνεύθηκε captcha: Παρακαλώ επιλύστε το στην σελίδα εισόδου.",
     "external_platform_hint": "This course is delivered outside Hotmart Club, so LibreGet cannot download it from here. Open it on the creator's platform; if that platform is Udemy or Kiwify, sign in to it in Courses.",
     "open_external": "Open on the platform"
   },
@@ -4879,7 +4879,7 @@
     "download_btn": "Λήψη",
     "downloading": "Μεταφόρτωση",
     "downloaded": "Ολοκληρωμένα",
-    "download_retry": "Σφάλμα — Επανάληψη",
+    "download_retry": "Σφάλμα: Επανάληψη",
     "choose_folder": "Επιλογή φακέλου μεταφορτώσεων",
     "refresh": "Ανανέωση",
     "unknown_error": "Άγνωστο σφάλμα",
@@ -4926,7 +4926,7 @@
         "plugin_missing_title": "Το πρόσθετο Telegram δεν βρέθηκε",
         "plugin_missing_body": "Εγκαταστήστε το πρόσθετο Telegram από το marketplace για να αποκτήσετε πρόσβαση στις συνομιλίες σας εδώ.",
         "connected_as": "Συνδεδεμένος ως {{phone}}",
-        "coming_soon": "Το πρόγραμμα περιήγησης Telegram έρχεται σύντομα — η ταυτοποίηση είναι έτοιμη.",
+        "coming_soon": "Το πρόγραμμα περιήγησης Telegram έρχεται σύντομα: η ταυτοποίηση είναι έτοιμη.",
         "auth": {
           "title": "Σύνδεση Telegram",
           "subtitle": "Συνδεθείτε για να περιηγηθείτε στις συνομιλίες και τα πολυμέσα σας.",
@@ -5092,7 +5092,7 @@
         "kbd_prev": "Προηγούμενο στοιχείο (αναπαραγωγή)",
         "kbd_space": "Αναπαραγωγή/παύση",
         "title_edit_hint": "Διπλό κλικ για επεξεργασία λεζάντας",
-        "player_book_hint": "PDF/EPUB — κατεβάστε για ανάγνωση στον ενσωματωμένο αναγνώστη.",
+        "player_book_hint": "PDF/EPUB: κατεβάστε για ανάγνωση στον ενσωματωμένο αναγνώστη.",
         "load_more_chats": "Φόρτωση περισσότερων συνομιλιών",
         "refreshing_in_background": "Ενημέρωση λίστας…",
         "create_folder": "Νέος φάκελος",
@@ -5173,7 +5173,7 @@
       "copied": "Κωδικός αντιγράφηκε",
       "copy_failed": "Δεν ήταν δυνατή η αντιγραφή",
       "refresh_failed": "Δεν ήταν δυνατή η ενημέρωση ({{error}})",
-      "offline": "Χωρίς σύνδεση — η ενημέρωση αναβλήθηκε",
+      "offline": "Χωρίς σύνδεση: η ενημέρωση αναβλήθηκε",
       "refresh_done": "Η ενημέρωση ολοκληρώθηκε",
       "package_removed": "Το δέμα αφαιρέθηκε",
       "archived": "Το δέμα αρχειοθετήθηκε",
@@ -5347,7 +5347,7 @@
     "desc_settings": "Choose where Nami saves downloaded media.",
     "view_log": "View log",
     "saved_profiles_aria": "Saved profiles",
-    "no_saved_profiles": "No saved profiles —",
+    "no_saved_profiles": "No saved profiles:",
     "add_one": "add one",
     "content_type_aria": "Content type",
     "content_all": "All",
@@ -5358,7 +5358,7 @@
     "instagram_only": "Instagram only",
     "missing_output_dir_prefix": "Set an output directory in",
     "missing_output_dir_suffix": "before downloading.",
-    "cookies_required_prefix": "Stories and Highlights need a cookies file — add one in",
+    "cookies_required_prefix": "Stories and Highlights need a cookies file. Add one in",
     "stories_instagram_only": "Stories and Highlights are only supported for Instagram.",
     "cancelling": "Cancelling...",
     "stop_download": "Stop Download",
