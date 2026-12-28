@@ -225,11 +225,9 @@
   }
 }
 
-/* Windows and Linux keep the native title bar: `titleBarStyle: Overlay` is
-   macOS-only in tauri-runtime-wry, so the OS draws its own bar with the
-   window controls *above* the webview. Nothing overlaps our toolbar there. */
+/* Align the top of the sidebar nav flush with `.mac-pane` on Windows/Linux. */
 [data-platform="other"] .mac-source-list-drag {
-  height: var(--space-3);
+  margin-bottom: 0;
 }
 
 /* ---------- Sidebar (source list) ---------- */
