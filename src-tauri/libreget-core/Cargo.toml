@@ -68,7 +68,7 @@ image = { version = "0.25", default-features = false, features = ["jpeg", "png",
 # Renderizado vectorial SVG (Google Slides / Calameo -> PDF 16:9) em Rust puro.
 resvg = "0.47"
 # Tags de audio (ID3/Vorbis/MP4) em Rust puro, sem binario externo.
-lofty = "0.25"
+lofty = "0.26"
 # HTML -> Markdown para exportar posts (Substack/Medium), mesmo padrao do pdf-to-markdown.
 htmd = "0.5"
 # Planilha .xlsx para a extracao de tabelas de PDF (o CSV nao depende disso).
