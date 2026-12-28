@@ -3,7 +3,6 @@
   import HomeMoreMenu from "$components/home/HomeMoreMenu.svelte";
   import type { MoreAction, HomeInputMode } from "$lib/home/librebox-controller";
   import { isUrl } from "$lib/home/librebox-controller";
-  import { shortcut } from "$lib/platform";
   import { showToast } from "$lib/stores/toast-store.svelte";
   import { t } from "$lib/i18n";
 
@@ -126,7 +125,6 @@
   {:else}
     <button type="button" class="paste" onclick={pasteFromClipboard}>
       <span>{$t("home.paste")}</span>
-      <kbd>{shortcut("V")}</kbd>
     </button>
   {/if}
   {#if busy}
@@ -233,9 +231,8 @@
   .paste {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
     height: 36px;
-    padding: 0 8px 0 14px;
+    padding: 0 14px;
     flex-shrink: 0;
     border: none;
     border-radius: 999px;
@@ -250,17 +247,6 @@
 
   .paste:hover {
     background: var(--fill-2);
-  }
-
-  .paste kbd {
-    font: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: var(--surface);
-    color: var(--text-dim);
-    box-shadow: inset 0 0 0 var(--hairline) var(--border);
   }
 
   .go:focus-visible,
