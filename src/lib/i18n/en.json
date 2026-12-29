@@ -4265,7 +4265,7 @@
     "hero_desc_advanced": "Hardware, logs, storage, and reset."
   },
   "librebox": {
-    "placeholder": "Grab a link",
+    "placeholder": "Grab a link, get the file",
     "searching": "Searching...",
     "search_empty": "No results found",
     "unsupported": "Platform not supported yet",
