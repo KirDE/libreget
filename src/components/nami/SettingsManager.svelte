@@ -108,14 +108,14 @@
 
 <div class="sm-page">
   <div class="section-header">
-    <span class="section-header-title">STORAGE & DESTINATION</span>
+    <span class="section-header-title">Storage</span>
   </div>
 
   <div class="surface-card sm-group">
     <div class="sm-row">
       <div class="sm-label-col">
-        <span class="sm-title">Output Directory</span>
-        <span class="sm-desc">Destination directory for all saved media and archives.</span>
+        <span class="sm-title">Output folder</span>
+        <span class="sm-desc">Where downloaded files are saved.</span>
       </div>
       <div class="sm-action-col">
         <span class="sm-path-text" title={outputDir || 'Not configured'}>
@@ -129,24 +129,24 @@
   </div>
 
   <div class="section-header" style="margin-top: var(--space-4);">
-    <span class="section-header-title">AUTOMATIC BROWSER COOKIE BRIDGE</span>
+    <span class="section-header-title">Browser cookies</span>
   </div>
 
   <div class="surface-card sm-group">
     <div class="sm-row">
       <div class="sm-label-col">
-        <span class="sm-title">Browser Session Bridge</span>
-        <span class="sm-desc">Automatically reads session credentials to download private posts, stories, and highlights without manual file exports.</span>
+        <span class="sm-title">Browser session</span>
+        <span class="sm-desc">Read cookies directly for private posts, stories, and highlights.</span>
       </div>
       <div class="sm-action-col">
         <select bind:value={browserCookies} class="sm-select">
-          <option value="auto">System Default (Automatic)</option>
+          <option value="auto">Auto (default browser)</option>
           {#each detectedBrowsers as browser (browser.id)}
             <option value={browser.id}>
               {browser.name} {browser.is_default ? '(Default)' : ''}
             </option>
           {/each}
-          <option value="none">Disabled (No Browser Cookies)</option>
+          <option value="none">Off</option>
         </select>
 
         <button
@@ -154,17 +154,17 @@
           class="btn btn-secondary"
           onclick={handleTestBridge}
           disabled={testingBridge || browserCookies === 'none'}
-          title="Verify session cookies can be reached"
+          title="Check that session cookies can be read"
         >
-          {testingBridge ? 'Testing...' : 'Test Bridge'}
+          {testingBridge ? 'Testing...' : 'Test'}
         </button>
       </div>
     </div>
 
     <div class="sm-row">
       <div class="sm-label-col">
-        <span class="sm-title">Manual Cookie Jar (Optional)</span>
-        <span class="sm-desc">Use a Netscape cookies.txt file instead of the automatic browser bridge.</span>
+        <span class="sm-title">Cookies file (optional)</span>
+        <span class="sm-desc">Use a Netscape cookies.txt file instead.</span>
       </div>
       <div class="sm-action-col">
         {#if cookiesFile}
@@ -172,7 +172,7 @@
           <button type="button" class="btn btn-ghost" onclick={clearCookies}>Clear</button>
         {/if}
         <button type="button" class="btn btn-secondary" onclick={browseCookiesFile}>
-          {cookiesFile ? 'Change...' : 'Select File...'}
+          {cookiesFile ? 'Change...' : 'Select file...'}
         </button>
       </div>
     </div>
@@ -186,7 +186,7 @@
       onclick={handleSave}
       disabled={saving || !isDirty}
     >
-      {saving ? 'Saving...' : 'Save Settings'}
+      {saving ? 'Saving...' : 'Save'}
     </button>
   </div>
 </div>

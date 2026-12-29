@@ -27,6 +27,9 @@
   ];
 
   let activePlatform = $state('instagram');
+  let activePlatformLabel = $derived(
+    platforms.find((p) => p.key === activePlatform)?.label ?? activePlatform,
+  );
   let profiles = $state<Profile[]>([]);
   let newUrl = $state('');
   let loading = $state(false);
@@ -190,7 +193,7 @@
   </div>
 
   <!-- Add Profile Row -->
-  <div class="surface-card pm-add-card">
+  <div class="pm-add-row">
     <input
       class="input input-lg"
       type="text"
@@ -206,7 +209,7 @@
       onclick={addProfile}
       disabled={!newUrl.trim() || loading}
     >
-      Add Profile
+      Add profile
     </button>
   </div>
 
@@ -226,10 +229,9 @@
 
   <!-- Header Bar -->
   <div class="pm-section-head">
-    <div class="pm-count-badge">
-      <span class="section-header-title">{activePlatform.toUpperCase()} PROFILES</span>
-      <span class="badge badge-neutral">{profiles.length}</span>
-    </div>
+    <span class="section-header-title">
+      {activePlatformLabel} profiles{#if profiles.length > 0} ({profiles.length}){/if}
+    </span>
 
     <button
       type="button"
@@ -250,7 +252,7 @@
       >
         <path d="M8 1.5v8.5M4.5 6.5l3.5 3.5 3.5-3.5M2 13.5h12" />
       </svg>
-      <span>{syncingAll ? 'Downloading...' : 'Download All'}</span>
+      <span>{syncingAll ? 'Downloading...' : 'Download all'}</span>
     </button>
   </div>
 
@@ -262,8 +264,8 @@
     </div>
   {:else if profiles.length === 0}
     <div class="empty-state surface-card">
-      <p class="empty-state-title">No profiles added for {activePlatform}</p>
-      <p class="empty-state-hint">Paste a username or profile URL above to track and download creator media.</p>
+      <p class="empty-state-title">No {activePlatformLabel} profiles yet</p>
+      <p class="empty-state-hint">Paste a username or profile URL above to track updates.</p>
     </div>
   {:else}
     <div class="surface-card">
@@ -354,13 +356,12 @@
     width: 100%;
   }
 
-  .pm-add-card {
+  .pm-add-row {
     display: flex;
     gap: var(--space-2);
-    padding: var(--space-2);
   }
 
-  .pm-add-card .input {
+  .pm-add-row .input {
     flex: 1;
   }
 
@@ -369,12 +370,6 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 var(--space-1);
-  }
-
-  .pm-count-badge {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
   }
 
   .pm-avatar-thumb {
@@ -393,30 +388,10 @@
     align-items: center;
     justify-content: center;
     font-size: 12px;
-    font-weight: 700;
-    color: var(--on-accent);
-    background: var(--accent);
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--fill-2);
     flex-shrink: 0;
-  }
-
-  .pm-initials-badge[data-platform="instagram"] {
-    background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-    color: #ffffff;
-  }
-
-  .pm-initials-badge[data-platform="tiktok"] {
-    background: #010101;
-    color: #00f2fe;
-  }
-
-  .pm-initials-badge[data-platform="x"] {
-    background: #000000;
-    color: #ffffff;
-  }
-
-  .pm-initials-badge[data-platform="facebook"] {
-    background: #1877f2;
-    color: #ffffff;
   }
 
   .spin {
