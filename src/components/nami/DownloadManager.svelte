@@ -416,7 +416,7 @@
   <div class="nami-mascot-wrapper">
     <div class="nami-mascot-glow"></div>
     <div class="nami-mascot-icon">
-      <img src="/icons/nav/nami.svg" alt="Nami" width="84" height="84" class="mascot-img" />
+      <img src="/icons/nav/nami-128.webp" srcset="/icons/nav/nami-128.webp 1x, /icons/nav/nami-256.webp 2x" alt="Nami" width="84" height="84" class="mascot-img" />
     </div>
   </div>
 

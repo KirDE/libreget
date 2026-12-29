@@ -329,7 +329,7 @@
 
   {#if !tool}
     <div class="tools-empty">
-      <img class="empty-state-art" src="/emoji/warning.svg" alt="" width="96" height="96" />
+      <img class="empty-state-art" src="/emoji/warning-128.webp" srcset="/emoji/warning-128.webp 1x, /emoji/warning-256.webp 2x" alt="" width="96" height="96" />
       <h2>{$t("tools.hub.empty_title")}</h2>
     </div>
   {:else}
@@ -367,7 +367,7 @@
       <Runner {...(RUNNER_PROPS[tool.id] ?? RUNNER_PROPS[tool.runner ?? ""] ?? {})} />
     {:else if tool.status === "soon"}
       <div class="tools-empty tool-soon">
-        <img class="empty-state-art" src="/emoji/hourglass_not_done.png" alt="" width="96" height="96" />
+        <img class="empty-state-art" src="/emoji/hourglass_not_done-128.webp" srcset="/emoji/hourglass_not_done-128.webp 1x, /emoji/hourglass_not_done-192.webp 2x" alt="" width="96" height="96" />
         <h2>{$t("tools.hub.soon_title")}</h2>
         <p>{$t("tools.hub.soon_desc")}</p>
       </div>

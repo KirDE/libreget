@@ -55,7 +55,7 @@
 
 <section class="tools-hub">
   <header class="tools-head">
-    <img src="/icons/explore.svg" alt="" class="tools-hero-icon" width="56" height="56" draggable="false" />
+    <img src="/icons/explore-64.webp" srcset="/icons/explore-64.webp 1x, /icons/explore-128.webp 2x" alt="" class="tools-hero-icon" width="56" height="56" draggable="false" />
     <div class="tools-identity">
       <h1>{$t("tools.hub.title")}</h1>
       <p class="tools-subtitle">{$t("tools.hub.subtitle")}</p>
@@ -108,7 +108,7 @@
     </div>
   {:else if groups.length === 0}
     <div class="tools-empty">
-      <img class="empty-state-art" src="/emoji/magnifying_glass_tilted_left.png" alt="" width="96" height="96" />
+      <img class="empty-state-art" src="/emoji/magnifying_glass_tilted_left-128.webp" srcset="/emoji/magnifying_glass_tilted_left-128.webp 1x, /emoji/magnifying_glass_tilted_left-192.webp 2x" alt="" width="96" height="96" />
       <h2>{$t("tools.hub.empty_title")}</h2>
       <p>{$t("tools.hub.empty_desc")}</p>
     </div>

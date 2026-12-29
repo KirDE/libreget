@@ -232,7 +232,7 @@
       </div>
     {:else if plugins.length === 0}
       <div class="empty">
-        <img class="empty-state-art" src="/emoji/electric_plug.png" alt="" width="72" height="72" draggable="false" />
+        <img class="empty-state-art" src="/emoji/electric_plug-128.webp" srcset="/emoji/electric_plug-128.webp 1x, /emoji/electric_plug-192.webp 2x" alt="" width="72" height="72" draggable="false" />
         <p>{$t("marketplace.no_plugins")}</p>
         <button class="btn btn-primary retry-btn" onclick={() => switchTab("browse")}>
           {$t("marketplace.browse")}
@@ -278,7 +278,7 @@
       </div>
     {:else if browseError}
       <div class="empty">
-        <img class="empty-state-art" src="/mascot/error.svg" alt="LibreGet error" width="72" height="72" draggable="false" />
+        <img class="empty-state-art" src="/mascot/error-128.webp" srcset="/mascot/error-128.webp 1x, /mascot/error-256.webp 2x" alt="LibreGet error" width="72" height="72" draggable="false" />
         <p>{$t("marketplace.browse_error")}</p>
         <p class="error-hint">{$t("marketplace.browse_error_hint")}</p>
         <button class="btn btn-secondary retry-btn" onclick={loadBrowse}>{$t("marketplace.browse_retry")}</button>

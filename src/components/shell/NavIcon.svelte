@@ -31,6 +31,14 @@
   let penguin = $derived(PENGUIN_ICONS[icon]);
   let tile = $derived(TILES[icon] ?? TILES.plugin);
   let glyphSize = $derived(Math.round(size * 0.64));
+  let penguinSrc = $derived(
+    size > 32 ? `/icons/nav/${penguin}-64.webp` : `/icons/nav/${penguin}-32.webp`,
+  );
+  let penguinSrcset = $derived(
+    size > 32
+      ? `/icons/nav/${penguin}-64.webp 1x, /icons/nav/${penguin}-128.webp 2x`
+      : `/icons/nav/${penguin}-32.webp 1x, /icons/nav/${penguin}-64.webp 2x`,
+  );
 </script>
 
 {#if penguin}
@@ -41,7 +49,8 @@
     aria-hidden="true"
   >
     <img
-      src="/icons/nav/{penguin}.svg"
+      src={penguinSrc}
+      srcset={penguinSrcset}
       alt=""
       width={size}
       height={size}

@@ -361,15 +361,15 @@
   });
 
   const SETTINGS_CATEGORY_ICONS: Record<SettingsCategory, string> = {
-    appearance: "/icons/settings/appearance.svg",
-    typography: "/icons/settings/typography.svg",
-    downloads: "/icons/settings/downloads.svg",
-    network: "/icons/settings/network-proxy.svg",
-    cookies: "/icons/settings/cookies-auth.svg",
-    channels: "/icons/settings/channels-feeds.svg",
-    ai: "/icons/settings/ai-integration.svg",
-    plugins: "/icons/settings/plugins-dependencies.svg",
-    advanced: "/icons/settings/advanced-system.svg",
+    appearance: "/icons/settings/appearance",
+    typography: "/icons/settings/typography",
+    downloads: "/icons/settings/downloads",
+    network: "/icons/settings/network-proxy",
+    cookies: "/icons/settings/cookies-auth",
+    channels: "/icons/settings/channels-feeds",
+    ai: "/icons/settings/ai-integration",
+    plugins: "/icons/settings/plugins-dependencies",
+    advanced: "/icons/settings/advanced-system",
   };
 
   const SETTINGS_CATEGORY_HERO: Record<
@@ -377,47 +377,47 @@
     { icon: string; titleKey: string; descKey: string }
   > = {
     appearance: {
-      icon: "/icons/settings/appearance.svg",
+      icon: "/icons/settings/appearance",
       titleKey: "settings.cat_appearance",
       descKey: "settings.hero_desc_appearance",
     },
     typography: {
-      icon: "/icons/settings/typography.svg",
+      icon: "/icons/settings/typography",
       titleKey: "settings.cat_typography",
       descKey: "settings.hero_desc_typography",
     },
     downloads: {
-      icon: "/icons/settings/downloads.svg",
+      icon: "/icons/settings/downloads",
       titleKey: "settings.cat_downloads",
       descKey: "settings.hero_desc_downloads",
     },
     network: {
-      icon: "/icons/settings/network-proxy.svg",
+      icon: "/icons/settings/network-proxy",
       titleKey: "settings.cat_network",
       descKey: "settings.hero_desc_network",
     },
     cookies: {
-      icon: "/icons/settings/cookies-auth.svg",
+      icon: "/icons/settings/cookies-auth",
       titleKey: "settings.cat_cookies",
       descKey: "settings.hero_desc_cookies",
     },
     channels: {
-      icon: "/icons/settings/channels-feeds.svg",
+      icon: "/icons/settings/channels-feeds",
       titleKey: "settings.cat_channels",
       descKey: "settings.hero_desc_channels",
     },
     ai: {
-      icon: "/icons/settings/ai-integration.svg",
+      icon: "/icons/settings/ai-integration",
       titleKey: "settings.cat_ai",
       descKey: "settings.hero_desc_ai",
     },
     plugins: {
-      icon: "/icons/settings/plugins-dependencies.svg",
+      icon: "/icons/settings/plugins-dependencies",
       titleKey: "settings.cat_plugins",
       descKey: "settings.hero_desc_plugins",
     },
     advanced: {
-      icon: "/icons/settings/advanced-system.svg",
+      icon: "/icons/settings/advanced-system",
       titleKey: "settings.cat_advanced",
       descKey: "settings.hero_desc_advanced",
     },
@@ -606,7 +606,8 @@
                   >
                     <span class="settings-mac-cat-icon" aria-hidden="true">
                       <img
-                        src={SETTINGS_CATEGORY_ICONS[cat]}
+                        src="{SETTINGS_CATEGORY_ICONS[cat]}-32.webp"
+                        srcset="{SETTINGS_CATEGORY_ICONS[cat]}-32.webp 1x, {SETTINGS_CATEGORY_ICONS[cat]}-64.webp 2x"
                         alt=""
                         width="24"
                         height="24"
@@ -630,7 +631,15 @@
         {#if !isSearching}
           {@const hero = SETTINGS_CATEGORY_HERO[activeCategory]}
           <header class="settings-hero">
-            <img src={hero.icon} alt="" class="settings-app-icon" width="56" height="56" draggable="false" />
+            <img
+              src="{hero.icon}-64.webp"
+              srcset="{hero.icon}-64.webp 1x, {hero.icon}-128.webp 2x"
+              alt=""
+              class="settings-app-icon"
+              width="52"
+              height="52"
+              draggable="false"
+            />
             <div class="settings-identity">
               <h1>{$t(hero.titleKey)}</h1>
               <p class="settings-subtitle">{$t(hero.descKey)}</p>

@@ -87,7 +87,7 @@
     {/if}
   {/each}
   {#if scanned && !items.length}
-    <div class="tools-empty"><img class="empty-state-art" src="/emoji/sparkles.png" alt="" width="72" height="72" /><h2>{$t("tools.winreg.clean")}</h2></div>
+    <div class="tools-empty"><img class="empty-state-art" src="/emoji/sparkles-128.webp" srcset="/emoji/sparkles-128.webp 1x, /emoji/sparkles-192.webp 2x" alt="" width="72" height="72" /><h2>{$t("tools.winreg.clean")}</h2></div>
   {/if}
 </div>
 
