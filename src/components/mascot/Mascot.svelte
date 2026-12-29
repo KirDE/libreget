@@ -135,6 +135,7 @@
       height var(--duration-base) var(--ease-out);
     pointer-events: none;
     user-select: none;
+    filter: var(--mascot-shadow, drop-shadow(0 4px 12px rgba(0, 0, 0, 0.14)));
   }
 
   .mascot.compact .mascot-img,

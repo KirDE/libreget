@@ -461,6 +461,7 @@
   --elev-glow:
     0 0 0 1px var(--accent),
     0 4px 16px var(--accent-glow);
+  --mascot-shadow: drop-shadow(0 8px 18px rgba(var(--shadow-ink), var(--elev-alpha-1)));
 }
 
 /* Non-macOS webviews render blur slowly and without vibrancy; use opaque chrome. */
