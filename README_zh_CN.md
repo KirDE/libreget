@@ -179,7 +179,7 @@ LibreGet 为最常用的平台写了原生提取器，其余的交给 [yt-dlp](h
 
 | 类别 | 网站与格式 |
 |---|---|
-| <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="18" height="18" align="center" alt="在线课程" /> 在线课程 | 通过 Courses 插件支持 Hotmart、Udemy、Kiwify 和 Skool。全部课时、章节选择、附件、从上次位置继续。 |
+| <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="18" height="18" align="center" alt="在线课程" /> 在线课程 | 通过 Courses 插件支持 Hotmart、Udemy、Kiwify 和 Skool。支持课时、附件和断点续传。 |
 | <img src="https://api.iconify.design/ph/film-slate.svg?color=%238E3FD8" width="18" height="18" align="center" alt="视频与音频" /> 视频与音频 | YouTube（视频、播放列表、频道、从头录直播、章节、SponsorBlock）、Instagram、TikTok、X/Twitter、Reddit、Twitch（录像、剪辑、直播）、Vimeo、Bluesky、Threads、Pinterest、抖音 |
 | <img src="https://cdn.simpleicons.org/bilibili/00A1D6" width="18" height="18" align="center" alt="哔哩哔哩" /> 哔哩哔哩，登录后 | 按你的会员等级提供 4K、HDR、杜比视界、Hi-Res 无损和杜比全景声。弹幕导出为 XML、ASS 或 JSON，为 Kodi 和 Jellyfin 生成 NFO，自定义命名模板，支持 11 种链接类型，包括番剧、课程、收藏夹、稍后再看和历史记录 |
 | <img src="https://api.iconify.design/ph/images.svg?color=%23E0A800" width="18" height="18" align="center" alt="图片画廊" /> 图片画廊 | 通过 gallery-dl 下载 250+ 网站的整个画廊和主页（DeviantArt、Pixiv、ArtStation、Flickr、Tumblr、Imgur、Kemono 等） |
@@ -197,7 +197,7 @@ LibreGet 为最常用的平台写了原生提取器，其余的交给 [yt-dlp](h
 
 ## 浏览器扩展，手把手安装
 
-扩展做两件事。在它认识的网站上（YouTube、Instagram、TikTok、X、Reddit、Twitch、Pinterest、Bluesky、Telegram、Vimeo、Udemy、Hotmart、Kiwify、Skool、哔哩哔哩、SoundCloud），点一下或按 **Alt+O** 就把当前页面发给 LibreGet。在其他任何网站上，它监听网络流量，发现 MP4、HLS、DASH、WebM 和音频流，并在弹窗里列出来。两种情况下它都会转发你的 Cookie 和 Referer，正是这一点让 LibreGet 能下载你已登录的私密内容，比如 Instagram 快拍、付费课程或会员专属视频。Cookie 按真实站点分组，所以 `.com.br` 这类域名有自己独立的条目，不会和其他所有 `.com.br` 站点混在一起。弹窗里还有一个针对 YouTube 的 **强制 H.264** 开关，给播放 VP9 和 AV1 会卡顿的电脑用。
+扩展做两件事。在它认识的网站上（YouTube、Instagram、TikTok、X、Reddit、Twitch、Pinterest、Bluesky、Telegram、Vimeo、Udemy、Hotmart、哔哩哔哩、SoundCloud），点一下或按 **Alt+O** 就把当前页面发给 LibreGet。在其他任何网站上，它监听网络流量，发现 MP4、HLS、DASH、WebM 和音频流，并在弹窗里列出来。两种情况下它都会转发你的 Cookie 和 Referer，正是这一点让 LibreGet 能下载你已登录的私密内容，比如 Instagram 快拍、付费课程或会员专属视频。Cookie 按真实站点分组，所以 `.com.br` 这类域名有自己独立的条目，不会和其他所有 `.com.br` 站点混在一起。弹窗里还有一个针对 YouTube 的 **强制 H.264** 开关，给播放 VP9 和 AV1 会卡顿的电脑用。
 
 按你的熟悉程度选一个级别。
 
@@ -425,7 +425,7 @@ Tools 是 LibreGet 里长到下载之外的那部分。每个方块是一项工�
 
 ### <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="20" height="20" align="center" alt="Courses" /> Courses
 
-通过应用内的浏览器窗口登录 **Hotmart**、**Udemy**、**Kiwify** 或 **Skool**，也可以使用扩展保存的 Cookie，或在平台允许时直接用邮箱和密码。LibreGet 列出你购买的课程，打开课程大纲让你勾选想要的章节（并告诉你有多少课时受 DRM 保护、会被跳过），然后下载全部课时和附件，需要的话可以连续编号。Hotmart 使用当前的 OIDC 登录流程，所以在 Hotmart 2026 年更换认证方式之后仍然可用，免费课程和在 Hotmart Club 之外交付的课程也会列出来。
+通过应用内的浏览器窗口登录 **Hotmart**、**Udemy**、**Kiwify** 或 **Skool**，也可以使用扩展保存的 Cookie，或在平台允许时直接用邮箱和密码。LibreGet 列出你购买的课程，并下载课时和附件，需要的话可以连续编号。受 DRM 保护的课时无法下载。
 
 ### <img src="https://cdn.simpleicons.org/telegram/2CA5E0" width="20" height="20" align="center" alt="Telegram" /> Telegram
 
@@ -470,7 +470,7 @@ LibreGet 只下载你自己已登录的会话本来就能打开的内容。它�
 一部分是。yt-dlp 负责长尾网站，LibreGet 把它打包、校验并自动更新。在此之上还有课程、Instagram、X、Pinterest、哔哩哔哩、Telegram 和种子的原生提取器，带续传和重试的队列，Tools 工具区，以及媒体转换功能。
 
 **能下载我买过的 Udemy 或 Hotmart 课程吗？**
-能。安装 Courses 插件（已预装），在应用里登录，选择课程和章节，下载。课时和附件按课程分文件夹保存。Kiwify 和 Skool 的用法相同。
+能。安装 Courses 插件（已预装），在应用里登录，选择课程，下载。课时和附件按课程分文件夹保存。Kiwify 和 Skool 的用法相同。
 
 **能下载 Instagram 快拍、密友快拍或精选吗？**
 能，使用扩展捕获的你自己的会话。下载快拍不会标记为已看。

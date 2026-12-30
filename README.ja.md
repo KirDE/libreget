@@ -202,7 +202,7 @@ LibreGet は、よく使われるプラットフォーム向けのネイティ�
 
 | カテゴリ | サイトと形式 |
 |---|---|
-| <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="18" height="18" align="center" alt="オンライン講座" /> オンライン講座 | 組み込みの Courses プラグインを通じて 4 つのプラットフォーム（Hotmart、Udemy、Kiwify、Skool）に対応しています。すべてのレッスン、セクションの選択、添付ファイル、中断したところからの再開に対応しています。 |
+| <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="18" height="18" align="center" alt="オンライン講座" /> オンライン講座 | 組み込みの Courses プラグインを通じて 4 つのプラットフォーム（Hotmart、Udemy、Kiwify、Skool）に対応しています。レッスン、添付ファイル、再開に対応しています。 |
 | <img src="https://api.iconify.design/ph/film-slate.svg?color=%238E3FD8" width="18" height="18" align="center" alt="動画と音声" /> 動画と音声 | YouTube（動画、プレイリスト、チャンネル、ライブの最初から、チャプター、SponsorBlock）、Instagram、TikTok、X/Twitter、Reddit、Twitch（VOD、クリップ、ライブ）、Vimeo、Bluesky、Threads、Pinterest、Douyin |
 | <img src="https://cdn.simpleicons.org/bilibili/00A1D6" width="18" height="18" align="center" alt="Bilibili" /> Bilibili（ログイン時） | ご利用のサブスクリプションに応じて 4K、HDR、Dolby Vision、Hi-Res ロスレス、Dolby Atmos に対応。弾幕コメントを XML、ASS、JSON で保存、Kodi や Jellyfin 向けの NFO ファイル、カスタムの命名テンプレート、番組、講座、お気に入り、後で見る、履歴を含む 11 種類の URL に対応 |
 | <img src="https://api.iconify.design/ph/images.svg?color=%23E0A800" width="18" height="18" align="center" alt="画像ギャラリー" /> 画像ギャラリー | gallery-dl を通じて 250 以上のサイト（DeviantArt、Pixiv、ArtStation、Flickr、Tumblr、Imgur、Kemono など）からギャラリーやプロフィールを丸ごと取得 |
@@ -220,7 +220,7 @@ LibreGet は、よく使われるプラットフォーム向けのネイティ�
 
 ## ブラウザ拡張機能の導入手順
 
-拡張機能には 2 つの役割があります。認識できるサイト（YouTube、Instagram、TikTok、X、Reddit、Twitch、Pinterest、Bluesky、Telegram、Vimeo、Udemy、Hotmart、Kiwify、Skool、Bilibili、SoundCloud）では、ワンクリックまたは **Alt+O** でページを LibreGet に送ります。それ以外のサイトでは、ネットワーク通信を監視して MP4、HLS、DASH、WebM、音声のストリームを見つけ、ポップアップに一覧表示します。どちらの場合も Cookie とリファラーを転送するので、Instagram のストーリーズ、有料の講座、メンバー限定の動画など、ログインしている非公開のコンテンツも LibreGet でダウンロードできます。Cookie は実際のサイトごとにまとめられるため、ブラジルの `.com.br` ドメインは、ほかのすべての `.com.br` サイトと 1 つのエントリーを共有するのではなく、独自のエントリーを持ちます。ポップアップには YouTube 用の **Force H.264** スイッチもあり、VP9 や AV1 でカクつくコンピューターに便利です。
+拡張機能には 2 つの役割があります。認識できるサイト（YouTube、Instagram、TikTok、X、Reddit、Twitch、Pinterest、Bluesky、Telegram、Vimeo、Udemy、Hotmart、Bilibili、SoundCloud）では、ワンクリックまたは **Alt+O** でページを LibreGet に送ります。それ以外のサイトでは、ネットワーク通信を監視して MP4、HLS、DASH、WebM、音声のストリームを見つけ、ポップアップに一覧表示します。どちらの場合も Cookie とリファラーを転送するので、Instagram のストーリーズ、有料の講座、メンバー限定の動画など、ログインしている非公開のコンテンツも LibreGet でダウンロードできます。Cookie は実際のサイトごとにまとめられるため、ブラジルの `.com.br` ドメインは、ほかのすべての `.com.br` サイトと 1 つのエントリーを共有するのではなく、独自のエントリーを持ちます。ポップアップには YouTube 用の **Force H.264** スイッチもあり、VP9 や AV1 でカクつくコンピューターに便利です。
 
 スニッファーが検出できないサイトのために、**Deep search** があります。これはポップアップにあるスイッチで、ページ自体の動画プレイヤーにフックし、ネットワークリクエストとして現れないプレイリストも捕捉します。初回にすべてのサイトへのアクセス許可を求め、それまではオフのままです。さらにスニッファーは、ダウンロード前に HLS ストリームのサイズを見積もり、サイトが別々に配信する動画トラックと音声トラックを組み合わせて 1 つのファイルにし、見つけたものの先頭のバイトをチェックして HTML のエラーページが動画として保存されないようにし、オプションページで取得ルールを編集できるようにします。同じオプションページでは、Chrome が Manifest V2 拡張機能のサポートを終了する前に、インストール済みの拡張機能の一覧をバックアップすることもできます。これにはオプションの「management」権限が必要で、使うときにだけ許可を求めます。
 
@@ -567,7 +567,7 @@ AI と通信するツールはすべて、**Settings → AI** で設定したプ
 
 ### <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="20" height="20" align="center" alt="Courses" /> Courses
 
-組み込みの Courses プラグインは、**Hotmart**、**Udemy**、**Kiwify**、**Skool** の 4 つの学習プラットフォームに対応しています。アプリ内の Web ビューからログインするか、拡張機能で保存した Cookie を使うか、利用可能な場合はアカウントの認証情報でログインします。LibreGet は購入済みの講座を一覧表示し、講座のアウトラインを開いて必要なセクションを選べるようにし（DRM で保護された講義はスキップされ、報告されます）、レッスンと添付ファイルを、必要に応じて通し番号を付けてダウンロードします。
+組み込みの Courses プラグインは、**Hotmart**、**Udemy**、**Kiwify**、**Skool** の 4 つの学習プラットフォームに対応しています。アプリ内の Web ビューからログインするか、拡張機能で保存した Cookie を使うか、利用可能な場合はアカウントの認証情報でログインします。LibreGet は購入済みの講座を一覧表示し、レッスンと添付ファイルを必要に応じて通し番号を付けてダウンロードします。DRM で保護された講義はダウンロードできません。
 
 ### <img src="https://cdn.simpleicons.org/telegram/2CA5E0" width="20" height="20" align="center" alt="Telegram" /> Telegram
 
@@ -626,7 +626,7 @@ Windows での無料のコード署名は [SignPath.io](https://about.signpath.i
 一部はそうです。yt-dlp が数多くのサイトへの対応を担い、LibreGet はそれを同梱し、検証し、更新します。その上に、講座、Instagram、X、Pinterest、Bilibili、Telegram、トレント向けのネイティブのエクストラクター、再開とリトライに対応したキュー、ツールセクション、メディア変換があります。
 
 **購入した Udemy や Hotmart の講座をダウンロードできますか？**
-はい。Courses プラグインはアプリに直接組み込まれています。アプリからログインし、講座とセクションを選んでダウンロードしてください。レッスンと添付ファイルは講座ごとに整理されたフォルダーに保存されます。Hotmart、Udemy、Kiwify、Skool の 4 つのプラットフォームに対応しています。
+はい。Courses プラグインはアプリに直接組み込まれています。アプリからログインし、講座を選んでダウンロードしてください。レッスンと添付ファイルは講座ごとに整理されたフォルダーに保存されます。Hotmart、Udemy、Kiwify、Skool の 4 つのプラットフォームに対応しています。
 
 **Instagram のストーリーズ、親しい友達、ハイライトをダウンロードできますか？**
 はい。ブラウザ拡張機能で取得したあなた自身のセッションを使います。ストーリーズは既読にならずにダウンロードされます。
