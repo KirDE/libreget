@@ -4435,7 +4435,7 @@
     "version": "バージョン",
     "features_title": "これまでに実装した機能",
     "feature_platforms": "10以上のネイティブ対応と1,000以上のyt-dlp対応サイト（YouTube, Instagram, TikTok, X, Reddit など）",
-    "feature_hotmart": "36のコースプラットフォーム（Hotmart, Udemy, Kiwify, Skool, Teachable, Kajabi など）",
+    "feature_hotmart": "4つのコースプラットフォーム（Hotmart, Udemy, Kiwify, Skool）",
     "feature_progress": "進捗・残り時間・速度のリアルタイム表示とキャンセル",
     "feature_mascot": "ダウンロードに反応するインタラクティブなペンギンマスコット",
     "feature_themes": "11テーマ: Dark, Light, Catppuccin, One Dark Pro, Dracula, NyxVamp",
