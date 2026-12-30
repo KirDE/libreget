@@ -348,6 +348,8 @@ mod migracao_tests {
             item.format_id = video.map(str::to_owned);
             item.audio_selection = Some(crate::models::media::AudioSelection {
                 format_id: Some("251-0".into()),
+                language: Some("es".into()),
+                kind: Some(crate::models::media::AudioTrackKind::Original),
                 output: output.map(str::to_owned),
             });
             let record = enqueued_record(&item, 0);

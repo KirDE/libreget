@@ -12,7 +12,7 @@ use tokio_util::sync::CancellationToken;
 use serde::Serialize;
 
 use crate::core::log_hook;
-use crate::models::media::{AudioSelection, DownloadResult, FormatInfo};
+use crate::models::media::{AudioSelection, AudioTrackKind, DownloadResult, FormatInfo};
 use crate::models::progress::{ProgressUpdate, StreamInfo};
 
 type ExtCookiePathFn = Box<dyn Fn() -> PathBuf + Send + Sync>;
@@ -3566,6 +3566,32 @@ impl<'a> From<Option<&'a str>> for AudioOptions<'a> {
     }
 }
 
+// Mirror trackKind in audio-track.ts. The language can already include
+// yt-dlp's role suffix, in which case a format note isn't required.
+fn audio_stream_selector(id: &str, selection: &AudioSelection) -> String {
+    let mut selector = format!("{id}[vcodec=none][acodec!=none]");
+    if let Some(language) = &selection.language {
+        selector.push_str(&format!("[language={language}]"));
+        let code = language.to_ascii_lowercase();
+        if code.ends_with("-desc")
+            || (code.ends_with("-orig") && selection.kind != Some(AudioTrackKind::Description))
+        {
+            return selector;
+        }
+    }
+    selector.push_str(match selection.kind {
+        Some(AudioTrackKind::Original) => r"[format_note~='(?i)\boriginal\b']",
+        Some(AudioTrackKind::Description) => {
+            r"[format_note~='(?i)\b(descriptive|audio description)\b']"
+        }
+        None if selection.language.is_some() => {
+            r"[format_note!~=?'(?i)\b(original|descriptive|audio description)\b']"
+        }
+        None => "",
+    });
+    selector
+}
+
 impl AudioOptions<'_> {
     fn selected_args(
         &self,
@@ -3585,12 +3611,12 @@ impl AudioOptions<'_> {
             "FFmpeg is required for the selected audio format"
         );
 
-        // The format list can change after the picker was opened. A reused
-        // itag must still denote an audio-only stream.
+        // Recheck identity on every attempt. A different client can reuse
+        // the same numbered itag for a different language.
         let audio = selection
             .format_id
             .as_deref()
-            .map(|id| format!("{id}[vcodec=none][acodec!=none]"));
+            .map(|id| audio_stream_selector(id, selection));
         let selector = if mode == "audio" {
             audio.unwrap_or_else(|| "ba/b".to_string())
         } else {
@@ -3623,8 +3649,14 @@ impl AudioOptions<'_> {
     }
 }
 
-fn track_template(mut template: String, audio_id: Option<&str>) -> String {
-    if let Some(id) = audio_id {
+fn track_template(mut template: String, selection: Option<&AudioSelection>) -> String {
+    if let Some(AudioSelection {
+        format_id: Some(id),
+        language,
+        kind,
+        ..
+    }) = selection
+    {
         // --trim-filenames can remove a suffix. Keep the track ID at the
         // beginning of the file name without changing template subdirectories.
         // Slashes inside a field (e.g. %(title|unknown/name)s) belong to
@@ -3646,7 +3678,18 @@ fn track_template(mut template: String, audio_id: Option<&str>) -> String {
                 _ => {}
             }
         }
-        template.insert_str(start, &format!("[audio-{id}] "));
+        // A later format list can reuse the ID. Keep those downloads distinct.
+        let mut tag = id.clone();
+        if let Some(language) = language {
+            tag.push('-');
+            tag.push_str(language);
+        }
+        match kind {
+            Some(AudioTrackKind::Original) => tag.push_str(".original"),
+            Some(AudioTrackKind::Description) => tag.push_str(".description"),
+            None => {}
+        }
+        template.insert_str(start, &format!("[audio-{tag}] "));
     }
     template
 }
@@ -3732,7 +3775,7 @@ pub async fn download_video<'a>(
         .map(|t| t.to_string())
         .unwrap_or_else(|| format!("%(title).{}s.%(ext)s", max_name));
     let output_template = output_dir
-        .join(track_template(template, audio_id))
+        .join(track_template(template, audio.selection))
         .to_string_lossy()
         .to_string();
 
@@ -4771,7 +4814,7 @@ pub async fn download_video<'a>(
 
     tracing::debug!("[perf] download_video took {:?}", _timer_start.elapsed());
     if audio_id.is_some() && requested_format_unavailable(&last_error.to_lowercase()) {
-        anyhow::bail!("Selected audio track unavailable. Refresh formats and choose again.");
+        anyhow::bail!(AudioSelection::UNAVAILABLE);
     }
     Err(translate_ytdlp_error(&last_error))
 }
@@ -6055,29 +6098,34 @@ mod tests {
 
     #[test]
     fn selected_audio_keeps_exact_stream_and_output() {
-        for (track, output, selector, target) in [
+        for (track, language, output, selector, target) in [
             (
                 Some("251-0"),
+                Some("en-orig"),
                 Some("mp3"),
-                "251-0[vcodec=none][acodec!=none]",
+                "251-0[vcodec=none][acodec!=none][language=en-orig]",
                 "mp3",
             ),
             (
                 Some("140-1"),
+                Some("ja-desc"),
                 Some("m4a"),
-                "140-1[vcodec=none][acodec!=none]",
+                "140-1[vcodec=none][acodec!=none][language=ja-desc]",
                 "m4a",
             ),
             (
                 Some("251-drc"),
                 None,
+                None,
                 "251-drc[vcodec=none][acodec!=none]",
                 "mp3",
             ),
-            (None, Some("m4a"), "ba/b", "m4a"),
+            (None, None, Some("m4a"), "ba/b", "m4a"),
         ] {
             let selection = AudioSelection {
                 format_id: track.map(str::to_owned),
+                language: language.map(str::to_owned),
+                kind: None,
                 output: output.map(str::to_owned),
             };
             let audio = AudioOptions {
@@ -6100,6 +6148,8 @@ mod tests {
     fn selected_audio_pairs_with_video_only_without_fallback() {
         let selection = AudioSelection {
             format_id: Some("251-1".into()),
+            language: Some("ja".into()),
+            kind: Some(AudioTrackKind::Original),
             output: None,
         };
         let audio = AudioOptions {
@@ -6121,7 +6171,10 @@ mod tests {
         ] {
             assert_eq!(
                 audio.selected_args("auto", video, height, true).unwrap(),
-                ["-f", selector]
+                [
+                    "-f",
+                    &format!(r"{selector}[language=ja][format_note~='(?i)\boriginal\b']")
+                ]
             );
         }
         assert!(audio.selected_args("auto", None, None, false).is_err());
@@ -6135,8 +6188,20 @@ mod tests {
     fn selected_audio_rejects_expressions_and_unknown_outputs() {
         let mut selection = AudioSelection {
             format_id: Some("251-0".into()),
+            language: None,
+            kind: None,
             output: None,
         };
+        assert_eq!(
+            selection.validate("audio", None),
+            Err(AudioSelection::UNAVAILABLE)
+        );
+        for invalid in ["", "es]/ba", "ja[ext=mp3", "en'", "es ES", "es+en"] {
+            selection.language = Some(invalid.into());
+            assert!(selection.validate("audio", None).is_err());
+        }
+        selection.language = Some("es".into());
+        assert!(selection.validate("audio", None).is_ok());
         for invalid in [
             "",
             "ba",
@@ -6162,9 +6227,15 @@ mod tests {
     fn track_names_are_distinct_even_if_the_title_is_trimmed() {
         let template = "%(uploader)s/%(title).200s.%(ext)s";
         assert_eq!(track_template(template.into(), None), template);
-        for track in ["251-0", "251-1"] {
-            let name = track_template(template.into(), Some(track));
-            assert!(name.starts_with(&format!("%(uploader)s/[audio-{track}] ")));
+        for id in ["251-0", "251-1"] {
+            let track = AudioSelection {
+                format_id: Some(id.into()),
+                language: Some("ja".into()),
+                kind: Some(AudioTrackKind::Original),
+                output: None,
+            };
+            let name = track_template(template.into(), Some(&track));
+            assert!(name.starts_with(&format!("%(uploader)s/[audio-{id}-ja.original] ")));
             for (dir, filename) in [
                 ("", "%(title|unknown/name)s.%(ext)s"),
                 ("%(uploader)s/", "%(title|unknown/name)s.%(ext)s"),
@@ -6172,8 +6243,8 @@ mod tests {
                 ("%%(date)/", "%(upload_date>%Y/%m/%d)s.%(ext)s"),
             ] {
                 assert_eq!(
-                    track_template(format!("{dir}{filename}"), Some(track)),
-                    format!("{dir}[audio-{track}] {filename}")
+                    track_template(format!("{dir}{filename}"), Some(&track)),
+                    format!("{dir}[audio-{id}-ja.original] {filename}")
                 );
             }
         }
@@ -6190,6 +6261,8 @@ mod tests {
 
         let selection = AudioSelection {
             format_id: Some("251-1".into()),
+            language: Some("ja".into()),
+            kind: Some(AudioTrackKind::Description),
             output: None,
         };
         let audio = AudioOptions {
@@ -6210,7 +6283,7 @@ mod tests {
         );
         assert!(args
             .windows(2)
-            .any(|pair| pair == ["-f", "bv[height<=720]+251-1[vcodec=none][acodec!=none]"]));
+            .any(|pair| pair == ["-f", r"bv[height<=720]+251-1[vcodec=none][acodec!=none][language=ja][format_note~='(?i)\b(descriptive|audio description)\b']"]));
 
         // A plain format miss retries the metadata clients, but never repeats
         // that same request or switches to the default audio track.
@@ -7464,6 +7537,74 @@ ERROR: [youtube] abc123: Requested format is not available";
 /// `LIBREGET_YTDLP=~/Library/Application\ Support/com.openselena.libreget/bin/yt-dlp cargo test -p libreget-core --features desktop -- --ignored e2e_download_reports_streams --nocapture`
 #[cfg(test)]
 mod e2e {
+    #[test]
+    #[ignore = "requires LIBREGET_YTDLP, runs offline"]
+    fn selected_audio_rejects_a_renumbered_language() {
+        use super::{AudioOptions, AudioSelection};
+        use serde_json::json;
+        use std::{
+            io::Write,
+            process::{Command, Stdio},
+        };
+
+        let selection = AudioSelection {
+            format_id: Some("251-1".into()),
+            language: Some("es".into()),
+            kind: None,
+            output: None,
+        };
+        let audio = AudioOptions {
+            default_format: None,
+            selection: Some(&selection),
+        };
+        let args = audio.selected_args("audio", None, None, true).unwrap();
+        let run = |languages: &[&str], selector: &str| {
+            let formats: Vec<_> = languages.iter().enumerate().map(|(i, language)| json!({
+                "format_id": "251", "language": language, "language_preference": i,
+                "vcodec": "none", "acodec": "opus", "url": "https://example.invalid/audio.webm"
+            })).collect();
+            let info = json!({
+                "id": "test", "title": "test", "formats": formats,
+                "extractor": "youtube", "extractor_key": "Youtube", "webpage_url": "https://example.invalid/test"
+            });
+            let mut child = Command::new(std::env::var("LIBREGET_YTDLP").unwrap())
+                .args([
+                    "--ignore-config",
+                    "--simulate",
+                    "--load-info-json",
+                    "-",
+                    "--print",
+                    "language",
+                    "-f",
+                    selector,
+                ])
+                .stdin(Stdio::piped())
+                .stdout(Stdio::piped())
+                .stderr(Stdio::piped())
+                .spawn()
+                .unwrap();
+            child
+                .stdin
+                .take()
+                .unwrap()
+                .write_all(info.to_string().as_bytes())
+                .unwrap();
+            child.wait_with_output().unwrap()
+        };
+        let discovery = run(&["de", "es", "en"], &args[1]);
+        assert_eq!(String::from_utf8_lossy(&discovery.stdout).trim(), "es");
+        let retry = ["es", "en"];
+        assert_eq!(
+            String::from_utf8_lossy(&run(&retry, "251-1").stdout).trim(),
+            "en"
+        );
+        let guarded = run(&retry, &args[1]);
+        assert!(!guarded.status.success());
+        assert!(super::requested_format_unavailable(
+            &String::from_utf8_lossy(&guarded.stderr).to_lowercase()
+        ));
+    }
+
     #[tokio::test]
     #[ignore]
     async fn e2e_download_reports_streams() {

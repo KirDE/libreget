@@ -81,7 +81,7 @@ describe("download_from_url format arguments", () => {
     mode: "auto",
     quality: "720p",
     formatId: null,
-    audioFormatId: null,
+    audioStream: null,
     audioFormat: null,
   } as const;
 
@@ -94,24 +94,41 @@ describe("download_from_url format arguments", () => {
   });
 
   it.each([null, "137"])("pairs an exact track with the selected video (%s) or quality", formatId => {
-    expect(downloadFormatArgs({ ...selection, formatId, audioFormatId: "251-0", audioFormat: "mp3" }))
-      .toEqual({ downloadMode: null, quality: "720p", formatId, audioFormatId: "251-0" });
+    const audioStream = stream("251-0", { format_note: "Japanese original" });
+    expect(downloadFormatArgs({ ...selection, formatId, audioStream, audioFormat: "mp3" }))
+      .toEqual({
+        downloadMode: null, quality: "720p", formatId,
+        audioFormatId: "251-0", audioLanguage: "ja", audioTrackKind: "original",
+      });
   });
 
   it.each(["mp3", "m4a"] as const)("extracts the selected audio alone as %s", audioFormat => {
-    expect(downloadFormatArgs({ ...selection, mode: "audio", formatId: "137", audioFormatId: "140-1", audioFormat }))
-      .toEqual({ downloadMode: "audio", quality: "720p", formatId: null, audioFormatId: "140-1", audioFormat });
+    const audioStream = stream("140-1", { audio_language: "ja-desc" });
+    expect(downloadFormatArgs({ ...selection, mode: "audio", formatId: "137", audioStream, audioFormat }))
+      .toEqual({
+        downloadMode: "audio", quality: "720p", formatId: null, audioFormat,
+        audioFormatId: "140-1", audioLanguage: "ja-desc", audioTrackKind: "description",
+      });
   });
 
   it("accepts independent source and output choices, including the Audio quality shortcut", () => {
-    expect(downloadFormatArgs({ ...selection, quality: "audio", audioFormatId: "251-1" }))
-      .toEqual({ downloadMode: "audio", quality: "best", formatId: null, audioFormatId: "251-1" });
+    expect(downloadFormatArgs({ ...selection, quality: "audio", audioStream: stream("251-1") }))
+      .toEqual({ downloadMode: "audio", quality: "best", formatId: null, audioFormatId: "251-1", audioLanguage: "ja" });
     expect(downloadFormatArgs({ ...selection, mode: "audio", audioFormat: "m4a" }))
       .toEqual({ downloadMode: "audio", quality: "720p", formatId: null, audioFormat: "m4a" });
   });
 
+  it("preserves note-only description tags and untagged streams", () => {
+    const described = stream("251-1", { format_note: "Japanese audio description" });
+    expect(downloadFormatArgs({ ...selection, audioStream: described }))
+      .toMatchObject({ audioFormatId: "251-1", audioLanguage: "ja", audioTrackKind: "description" });
+    const untagged = stream("140", { audio_language: null });
+    expect(downloadFormatArgs({ ...selection, audioStream: untagged }))
+      .toEqual({ downloadMode: null, quality: "720p", formatId: null, audioFormatId: "140" });
+  });
+
   it("ignores hidden audio choices when muted, downloading a playlist or using another platform", () => {
-    const chosen = { ...selection, audioFormatId: "251-1", audioFormat: "mp3" } as const;
+    const chosen = { ...selection, audioStream: stream("251-1"), audioFormat: "mp3" } as const;
     expect(downloadFormatArgs({ ...chosen, mode: "mute" }))
       .toEqual({ downloadMode: "mute", quality: "720p", formatId: null });
     expect(downloadFormatArgs({ ...chosen, singleYouTube: false, mode: "audio" }))

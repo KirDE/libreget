@@ -11,7 +11,9 @@ use crate::AppState;
 #[cfg(not(target_os = "android"))]
 use crate::core::ytdlp;
 #[cfg(not(target_os = "android"))]
-use crate::models::media::{AudioSelection, FormatInfo, MediaInfo, MediaType, VideoQuality};
+use crate::models::media::{
+    AudioSelection, AudioTrackKind, FormatInfo, MediaInfo, MediaType, VideoQuality,
+};
 
 #[derive(Clone, Serialize)]
 pub struct PlatformInfo {
@@ -949,6 +951,8 @@ pub async fn download_from_url(
     quality: Option<String>,
     format_id: Option<String>,
     audio_format_id: Option<String>,
+    audio_language: Option<String>,
+    audio_track_kind: Option<AudioTrackKind>,
     audio_format: Option<String>,
     referer: Option<String>,
     cookie_slug: Option<String>,
@@ -974,7 +978,11 @@ pub async fn download_from_url(
         return Err("Course platforms can't be downloaded from a URL. Open the Courses page (requires the Courses plugin and a logged-in account).".to_string());
     }
 
-    let audio_selection = if audio_format_id.is_some() || audio_format.is_some() {
+    let audio_selection = if audio_format_id.is_some()
+        || audio_format.is_some()
+        || audio_language.is_some()
+        || audio_track_kind.is_some()
+    {
         if !matches!(platform, Some(Platform::YouTube))
             || crate::platforms::YouTubeDownloader::is_playlist_url(&url)
             || playlist_items
@@ -985,6 +993,8 @@ pub async fn download_from_url(
         }
         let selection = AudioSelection {
             format_id: audio_format_id,
+            language: audio_language,
+            kind: audio_track_kind,
             output: audio_format,
         };
         let mode = download_mode
@@ -1596,6 +1606,10 @@ pub async fn restore_recovery(
             item.audio_selection
                 .as_ref()
                 .and_then(|a| a.format_id.clone()),
+            item.audio_selection
+                .as_ref()
+                .and_then(|a| a.language.clone()),
+            item.audio_selection.as_ref().and_then(|a| a.kind),
             item.audio_selection.as_ref().and_then(|a| a.output.clone()),
             item.referer.clone(),
             None,

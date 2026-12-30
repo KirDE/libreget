@@ -64,14 +64,26 @@ pub struct DownloadOptions {
     pub torrent_upnp: bool,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum AudioTrackKind {
+    Original,
+    Description,
+}
+
 /// Per-download overrides. An omitted output format uses the existing audio preference.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct AudioSelection {
     pub format_id: Option<String>,
+    pub language: Option<String>,
+    pub kind: Option<AudioTrackKind>,
     pub output: Option<String>,
 }
 
 impl AudioSelection {
+    pub const UNAVAILABLE: &'static str =
+        "Selected audio track unavailable. Refresh formats and choose again.";
+
     pub fn validate(&self, mode: &str, video_id: Option<&str>) -> Result<(), &'static str> {
         // YouTube itags can have suffixes such as "-0" and "-drc". Never accept a
         // selector, extension or yt-dlp keyword in place of a stream ID.
@@ -84,6 +96,29 @@ impl AudioSelection {
             {
                 return Err("Invalid YouTube format ID");
             }
+        }
+        if self.format_id.is_none() && (self.language.is_some() || self.kind.is_some()) {
+            return Err("Missing audio track");
+        }
+        if let Some(language) = &self.language {
+            if language.len() > 64
+                || !language.starts_with(|c: char| c.is_ascii_alphabetic())
+                || !language
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-'))
+            {
+                return Err("Invalid audio language");
+            }
+        } else if self
+            .format_id
+            .as_deref()
+            .and_then(|id| id.rsplit_once('-'))
+            .is_some_and(|(_, suffix)| {
+                !suffix.is_empty() && suffix.bytes().all(|b| b.is_ascii_digit())
+            })
+        {
+            // yt-dlp numbers duplicate itags after sorting each client's formats.
+            return Err(Self::UNAVAILABLE);
         }
         match mode {
             "audio"

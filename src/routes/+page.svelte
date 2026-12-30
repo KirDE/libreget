@@ -83,7 +83,8 @@
   let selectedTorrentFiles = $state<Set<number>>(new Set());
   let torrentLoading = $state(false);
   let selectedFormatId = $state<string | null>(null);
-  let audioFormatId = $state<string | null>(null);
+  let audioStream = $state<FormatInfo | null>(null);
+  let audioFormatId = $derived(audioStream?.format_id ?? null);
   let audioFormat = $state<AudioOutput>(null);
   let singleYouTube = $derived(
     libreState.kind === "detected" && libreState.info.platform === "youtube" &&
@@ -415,7 +416,7 @@
       downloadMode = savedMode === "audio" || savedMode === "mute" ? savedMode : "auto";
     }
     selectedFormatId = null;
-    audioFormatId = null;
+    audioStream = null;
     audioFormat = null;
     formats = [];
     loadingFormats = false;
@@ -659,7 +660,7 @@
     if (formats.length > 0) {
       formats = [];
       selectedFormatId = null;
-      audioFormatId = null;
+      audioStream = null;
       formatError = null;
       return;
     }
@@ -689,7 +690,13 @@
   }
 
   function chooseAudioTrack(id: string | null) {
-    audioFormatId = id;
+    // Keep the selected stream's metadata. A later yt-dlp client can reuse its ID.
+    const stream = id && formats.find(f => f.format_id === id && isAudioStream(f));
+    if (id && !stream) {
+      showToast("error", $t("errors.format_unavailable") as string);
+      return;
+    }
+    audioStream = stream || null;
     // A muxed format already contains audio and cannot be paired with another track.
     if (id && formats.find(f => f.format_id === selectedFormatId)?.has_audio) {
       selectedFormatId = null;
@@ -700,7 +707,7 @@
     selectedFormatId = null;
     if (!singleYouTube) return;
     if (selectedQuality === "audio") selectedQuality = "best";
-    if (downloadMode === "mute") audioFormatId = null;
+    if (downloadMode === "mute") audioStream = null;
   }
 
   function selectFormat(formatId: string) {
@@ -711,7 +718,7 @@
         if (downloadMode !== "mute") chooseAudioTrack(formatId);
         return;
       }
-      if (format.has_audio) audioFormatId = null;
+      if (format.has_audio) audioStream = null;
       if (format.has_video && audioOnly(downloadMode, selectedQuality)) {
         downloadMode = "auto";
         if (selectedQuality === "audio") selectedQuality = "best";
@@ -845,7 +852,7 @@
       mode: downloadMode,
       quality: ruleQuality,
       formatId: selectedFormatId,
-      audioFormatId,
+      audioStream,
       audioFormat,
     });
     libreState = { kind: "preparing", platform };

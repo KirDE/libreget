@@ -96,21 +96,27 @@ type FormatSelection = {
   mode: DownloadMode;
   quality: string;
   formatId: string | null;
-  audioFormatId: string | null;
+  audioStream: FormatInfo | null;
   audioFormat: AudioOutput;
 };
 
 export function downloadFormatArgs(selection: FormatSelection) {
-  const { singleYouTube, mode, quality, formatId, audioFormatId, audioFormat } = selection;
+  const { singleYouTube, mode, quality, formatId, audioStream, audioFormat } = selection;
   const defaults = { downloadMode: mode === "auto" ? null : mode, quality, formatId };
   if (!singleYouTube || mode === "mute") return defaults;
-  if (!audioOnly(mode, quality)) return audioFormatId ? { ...defaults, audioFormatId } : defaults;
-  if (!audioFormatId && !audioFormat) return defaults;
+  const kind = audioStream && trackKind(audioStream);
+  const track = audioStream && {
+    audioFormatId: audioStream.format_id,
+    ...(audioStream.audio_language && { audioLanguage: audioStream.audio_language }),
+    ...(kind && { audioTrackKind: kind }),
+  };
+  if (!audioOnly(mode, quality)) return { ...defaults, ...track };
+  if (!track && !audioFormat) return defaults;
   return {
     downloadMode: "audio",
     quality: quality === "audio" ? "best" : quality,
     formatId: null,
-    ...(audioFormatId && { audioFormatId }),
+    ...track,
     ...(audioFormat && { audioFormat }),
   };
 }
