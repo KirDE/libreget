@@ -34,11 +34,5 @@ pub async fn browser_extension_status() -> Result<Vec<BrowserExtensionStatus>, S
             store_url: Some(CHROME_RELEASE_URL.into()),
             action_kind: "download".into(),
         },
-        BrowserExtensionStatus {
-            browser: "safari".into(),
-            supported: false,
-            store_url: None,
-            action_kind: "unavailable".into(),
-        },
     ])
 }

@@ -1083,7 +1083,6 @@ export type TranslationKeys =
   | 'settings.browser_ext.extracting'
   | 'settings.browser_ext.hint_chrome'
   | 'settings.browser_ext.hint_firefox'
-  | 'settings.browser_ext.hint_safari'
   | 'settings.browser_ext.open_store'
   | 'settings.browser_ext.title'
   | 'settings.browser_ext.unavailable'

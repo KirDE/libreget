@@ -3844,8 +3844,7 @@
       "open_store": "開啟商店",
       "unavailable": "無法使用",
       "hint_chrome": "chrome://extensions → 開發人員模式 → 載入未封裝項目 → 選擇資料夾。",
-      "hint_firefox": "about:debugging#/runtime/this-firefox → 載入暫用附加元件 → manifest.json（重啟重置）。",
-      "hint_safari": "尚無 Safari 版本（需 Mac App Store）。"
+      "hint_firefox": "about:debugging#/runtime/this-firefox → 載入暫用附加元件 → manifest.json（重啟重置）。"
     },
     "rules": {
       "title": "規則",

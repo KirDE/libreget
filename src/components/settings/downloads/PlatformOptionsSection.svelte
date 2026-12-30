@@ -167,14 +167,6 @@
       <div class="divider"></div>
       <div class="setting-row">
         <div class="setting-col">
-          <span class="setting-label">{$t('settings.download.bilibili_nfo_label')}</span>
-          <span class="setting-path">{$t('settings.download.bilibili_nfo_desc')}</span>
-        </div>
-        <button class="toggle" class:on={settings.download.bilibili_nfo_enabled} onclick={() => toggleBool("download", "bilibili_nfo_enabled", settings.download.bilibili_nfo_enabled)} role="switch" aria-checked={settings.download.bilibili_nfo_enabled} aria-label={$t('settings.download.bilibili_nfo_label') as string}><span class="toggle-knob"></span></button>
-      </div>
-      <div class="divider"></div>
-      <div class="setting-row">
-        <div class="setting-col">
           <span class="setting-label">{$t('settings.download.bilibili_cover_sidecar_label')}</span>
           <span class="setting-path">{$t('settings.download.bilibili_cover_sidecar_desc')}</span>
         </div>

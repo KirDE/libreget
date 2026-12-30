@@ -3844,8 +3844,7 @@
       "open_store": "Άνοιγμα καταστήματος",
       "unavailable": "Μη διαθέσιμο",
       "hint_chrome": "chrome://extensions → Λειτουργία προγραμματιστή → Φόρτωση αποσυμπιεσμένου → επιλογή φακέλου.",
-      "hint_firefox": "about:debugging#/runtime/this-firefox → Φόρτωση προσωρινού πρόσθετου → manifest.json (μηδενίζεται στην επανεκκίνηση).",
-      "hint_safari": "Δεν υπάρχει έκδοση Safari ακόμα (απαιτείται Mac App Store)."
+      "hint_firefox": "about:debugging#/runtime/this-firefox → Φόρτωση προσωρινού πρόσθετου → manifest.json (μηδενίζεται στην επανεκκίνηση)."
     },
     "rules": {
       "title": "Κανόνες",

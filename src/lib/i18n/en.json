@@ -3818,7 +3818,7 @@
       "music_hotkey_enabled_desc": "Download clipboard URL as audio via hotkey.",
       "music_hotkey_binding": "Music hotkey shortcut",
       "music_audio_format": "Music download format",
-      "music_audio_format_desc": "Format for music hotkey and Music plugin.",
+      "music_audio_format_desc": "Format used by the music hotkey.",
       "copy_to_clipboard_on_hotkey": "Copy file to clipboard after hotkey download",
       "copy_to_clipboard_on_hotkey_desc": "Copy finished file to clipboard.",
       "filename_template": "Filename template",
@@ -3844,8 +3844,7 @@
       "open_store": "Open store",
       "unavailable": "Unavailable",
       "hint_chrome": "chrome://extensions → Developer mode → Load unpacked → select folder.",
-      "hint_firefox": "about:debugging#/runtime/this-firefox → Load Temporary Add-on → manifest.json (resets on restart).",
-      "hint_safari": "No Safari build yet (Mac App Store required)."
+      "hint_firefox": "about:debugging#/runtime/this-firefox → Load Temporary Add-on → manifest.json (resets on restart)."
     },
     "rules": {
       "title": "Rules",
@@ -3876,7 +3875,7 @@
     },
     "storage": {
       "title": "Storage",
-      "description": "Deduplicate files and measure silence.",
+      "description": "Deduplicate files on disk.",
       "dedupe_label": "Deduplicate downloads",
       "pick_files": "Pick files",
       "dedupe_empty": "Nothing stored yet. Run on a download folder.",
@@ -3954,7 +3953,7 @@
       "preview_desc": "Real-time. Active theme is honored.",
       "preset_libreget_default_name": "LibreGet default",
       "preset_libreget_default_desc": "Bricolage display, Inter body, and Plex Mono.",
-      "preset_notion_like_name": "Notion-like",
+      "preset_notion_like_name": "Clean sans",
       "preset_notion_like_desc": "Inter for display and body.",
       "preset_compact_name": "Compact",
       "preset_compact_desc": "DM Sans + Inter, 90% spacing.",

@@ -3844,8 +3844,7 @@
       "open_store": "Apri store",
       "unavailable": "Non disponibile",
       "hint_chrome": "chrome://extensions → Modalità sviluppatore → Carica estensione non pacchettizzata → scegli cartella.",
-      "hint_firefox": "about:debugging#/runtime/this-firefox → Carica componente aggiuntivo temporaneo → manifest.json (azzera al riavvio).",
-      "hint_safari": "Nessuna versione Safari (richiede Mac App Store)."
+      "hint_firefox": "about:debugging#/runtime/this-firefox → Carica componente aggiuntivo temporaneo → manifest.json (azzera al riavvio)."
     },
     "rules": {
       "title": "Regole",

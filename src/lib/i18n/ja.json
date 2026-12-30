@@ -3844,8 +3844,7 @@
       "open_store": "ストアを開く",
       "unavailable": "利用できません",
       "hint_chrome": "chrome://extensions → デベロッパーモード → パッケージ化されていない拡張機能を読み込む → フォルダ選択。",
-      "hint_firefox": "about:debugging#/runtime/this-firefox → 一時的なアドオンを読み込む → manifest.json（再起動で解除）。",
-      "hint_safari": "Safari版は未提供（Mac App Store必須）。"
+      "hint_firefox": "about:debugging#/runtime/this-firefox → 一時的なアドオンを読み込む → manifest.json（再起動で解除）。"
     },
     "rules": {
       "title": "ルール",

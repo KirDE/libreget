@@ -1,9 +1,6 @@
 <script lang="ts">
   import { t } from "$lib/i18n";
   import { showToast } from "$lib/stores/toast-store.svelte";
-  import RichPresencePanel from "./RichPresencePanel.svelte";
-  import SettingsDrillBack from "./SettingsDrillBack.svelte";
-  import SettingsDrillItem from "./SettingsDrillItem.svelte";
   import {
     getSettings,
     updateSettings,
@@ -14,19 +11,12 @@
     MORE_THEME_IDS,
   } from "./settings-helpers";
 
-  let { searchActive = false }: { searchActive?: boolean } = $props();
-
   let settings = $derived(getSettings());
   let selectedInMore = $derived(MORE_THEME_IDS.has(settings?.appearance?.theme ?? ""));
   let moreThemesOpen = $state(false);
-  let rpcDrillOpen = $state(false);
 
   $effect(() => {
     if (selectedInMore) moreThemesOpen = true;
-  });
-
-  $effect(() => {
-    if (searchActive) rpcDrillOpen = false;
   });
 </script>
 
@@ -37,7 +27,7 @@
       <div class="setting-row" data-search-keywords="language 语言 語言 idioma langue lingua sprache">
         <div class="setting-col">
           <span class="setting-label">{$t('settings.appearance.language')}</span>
-          <span class="setting-path">{$t('settings.appearance.lang_en')} · {$t('settings.appearance.lang_zh')} · {$t('settings.appearance.lang_pt')}</span>
+          <span class="setting-path">12 languages</span>
         </div>
         <select class="select" value={settings.appearance.language} onchange={changeLanguage} aria-label={$t('settings.appearance.language') as string}>
           <option value="en">{$t('settings.appearance.lang_en')}</option>
@@ -205,23 +195,4 @@
       </div>
     </div>
   </section>
-
-  {#if searchActive || rpcDrillOpen}
-    {#if rpcDrillOpen && !searchActive}
-      <SettingsDrillBack
-        title={$t('settings.rpc.title')}
-        hint={$t('settings.rpc.desc')}
-        onBack={() => { rpcDrillOpen = false; }}
-      />
-    {/if}
-    <RichPresencePanel />
-  {:else}
-    <nav class="settings-drill-list">
-      <SettingsDrillItem
-        title={$t('settings.rpc.title')}
-        hint={$t('settings.rpc.desc')}
-        onclick={() => { rpcDrillOpen = true; }}
-      />
-    </nav>
-  {/if}
 {/if}

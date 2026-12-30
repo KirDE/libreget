@@ -3844,8 +3844,7 @@
       "open_store": "Открыть магазин",
       "unavailable": "Недоступно",
       "hint_chrome": "chrome://extensions → Режим разработчика → Загрузить распакованное → выберите папку.",
-      "hint_firefox": "about:debugging#/runtime/this-firefox → Загрузить временное дополнение → manifest.json (сброс при перезапуске).",
-      "hint_safari": "Сборки для Safari пока нет (нужен Mac App Store)."
+      "hint_firefox": "about:debugging#/runtime/this-firefox → Загрузить временное дополнение → manifest.json (сброс при перезапуске)."
     },
     "rules": {
       "title": "Правила",

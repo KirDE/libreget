@@ -3844,8 +3844,7 @@
       "open_store": "打开商店",
       "unavailable": "不可用",
       "hint_chrome": "chrome://extensions → 开发者模式 → 加载已解压的扩展程序 → 选择文件夹。",
-      "hint_firefox": "about:debugging#/runtime/this-firefox → 临时载入附加组件 → manifest.json（重启失效）。",
-      "hint_safari": "暂无 Safari 版（需 Mac App Store）。"
+      "hint_firefox": "about:debugging#/runtime/this-firefox → 临时载入附加组件 → manifest.json（重启失效）。"
     },
     "rules": {
       "title": "规则",

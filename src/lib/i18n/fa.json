@@ -3844,8 +3844,7 @@
       "open_store": "Open store",
       "unavailable": "Unavailable",
       "hint_chrome": "chrome://extensions → حالت توسعه‌دهنده → بارگذاری بدون بسته‌بندی → انتخاب پوشه.",
-      "hint_firefox": "about:debugging#/runtime/this-firefox → بارگذاری افزونه موقت → manifest.json (با راه‌اندازی مجدد پاک می‌شود).",
-      "hint_safari": "هنوز نسخه Safari وجود ندارد (نیازمند Mac App Store)."
+      "hint_firefox": "about:debugging#/runtime/this-firefox → بارگذاری افزونه موقت → manifest.json (با راه‌اندازی مجدد پاک می‌شود)."
     },
     "rules": {
       "title": "Rules",

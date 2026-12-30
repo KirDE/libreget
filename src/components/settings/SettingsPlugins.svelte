@@ -18,7 +18,7 @@
     browser: string;
     supported: boolean;
     store_url: string | null;
-    action_kind: "store" | "download" | "unavailable";
+    action_kind: "store" | "download";
   };
 
   let extStatuses = $state<BrowserExtStatus[]>([]);
@@ -35,7 +35,6 @@
     if (b === "firefox") return "Firefox";
     if (b === "edge") return "Microsoft Edge";
     if (b === "chrome") return "Chrome / Brave";
-    if (b === "safari") return "Safari";
     return b;
   }
 
@@ -43,7 +42,6 @@
     if (b === "firefox") return "Official Mozilla Add-ons listing. Auto-updates.";
     if (b === "edge") return "Official Edge Add-ons listing. Auto-updates.";
     if (b === "chrome") return "No Chrome Web Store listing yet. Download the latest release zip.";
-    if (b === "safari") return $t("settings.browser_ext.hint_safari") as string;
     return "";
   }
 </script>
@@ -68,8 +66,6 @@
             <a class="button" href={ext.store_url} target="_blank" rel="noreferrer">
               Download latest
             </a>
-          {:else}
-            <span class="muted small">{$t("settings.browser_ext.unavailable")}</span>
           {/if}
         </div>
       {/each}
@@ -127,7 +123,6 @@
 
 <style>
   .muted { color: var(--text-dim); font-size: 12px; line-height: 1.4; margin: 0 0 8px; }
-  .small { font-size: 11px; }
   .button.primary {
     background: var(--accent);
     color: var(--on-accent);

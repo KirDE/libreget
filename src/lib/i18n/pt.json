@@ -3844,8 +3844,7 @@
       "open_store": "Abrir loja",
       "unavailable": "Indisponível",
       "hint_chrome": "chrome://extensions → Modo do desenvolvedor → Carregar sem compactação → selecione a pasta.",
-      "hint_firefox": "about:debugging#/runtime/this-firefox → Carregar extensão temporária → manifest.json (reseta ao reiniciar).",
-      "hint_safari": "Sem versão Safari ainda (exige Mac App Store)."
+      "hint_firefox": "about:debugging#/runtime/this-firefox → Carregar extensão temporária → manifest.json (reseta ao reiniciar)."
     },
     "rules": {
       "title": "Regras",

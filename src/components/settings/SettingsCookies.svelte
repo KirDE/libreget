@@ -521,12 +521,6 @@
         onImportPaste={() => pasteOpen = true}
       />
     </div>
-    {#if cookiesDir}
-      <p class="dir-hint" title={cookiesDir}>
-        <span>{$t("settings.cookies.dir_label")}</span>
-        <code>{cookiesDir}</code>
-      </p>
-    {/if}
 
     <div class="managed-toggle">
       <div class="managed-toggle-text">
@@ -627,7 +621,7 @@
   <div class="add-generic">
     {#if !genericFormOpen}
       <div class="add-generic-copy">
-        <span class="add-generic-title">{$t("settings.cookies.add_generic_title")}</span>
+        <span class="add-generic-title">Other sites</span>
         <p class="add-hint">{$t("settings.cookies.add_generic_hint")}</p>
       </div>
       <button type="button" class="button" onclick={() => genericFormOpen = true}>
@@ -725,24 +719,6 @@
   .section-head { display: flex; flex-direction: column; gap: 8px; }
   .section-intro { margin: 0; color: var(--secondary); font-size: 13px; line-height: 1.5; }
   .head-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
-  .dir-hint {
-    margin: 6px 0 0;
-    font-size: 11px;
-    color: var(--tertiary);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .dir-hint code {
-    font-family: ui-monospace, "Cascadia Code", monospace;
-    background: color-mix(in oklab, var(--button) 50%, transparent);
-    padding: 2px 8px;
-    border-radius: 4px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
-  }
   .managed-toggle {
     display: flex;
     gap: 12px;

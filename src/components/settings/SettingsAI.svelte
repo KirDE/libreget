@@ -265,13 +265,15 @@
       </div>
     {/if}
 
-    <div class="divider"></div>
-    <div class="actions-row">
-      <button class="primary-btn" onclick={save}>{$t('settings.ai.save')}</button>
-      {#if kind !== "none"}
-        <button class="ghost-btn" disabled={testing} onclick={runTest}>{$t('settings.ai.test')}</button>
-      {/if}
-    </div>
+    {#if kind !== "none" || savedKind !== "none"}
+      <div class="divider"></div>
+      <div class="actions-row">
+        <button class="primary-btn" onclick={save}>{$t('settings.ai.save')}</button>
+        {#if kind !== "none"}
+          <button class="ghost-btn" disabled={testing} onclick={runTest}>{$t('settings.ai.test')}</button>
+        {/if}
+      </div>
+    {/if}
   </div>
 
   {#if kind !== "none"}

@@ -3844,8 +3844,7 @@
       "open_store": "Ouvrir le store",
       "unavailable": "Indisponible",
       "hint_chrome": "chrome://extensions → Mode développeur → Charger l'extension non empaquetée → sélectionnez le dossier.",
-      "hint_firefox": "about:debugging#/runtime/this-firefox → Charger un module temporaire → manifest.json (réinitialisé au redémarrage).",
-      "hint_safari": "Pas de version Safari encore (Mac App Store requis)."
+      "hint_firefox": "about:debugging#/runtime/this-firefox → Charger un module temporaire → manifest.json (réinitialisé au redémarrage)."
     },
     "rules": {
       "title": "Règles",

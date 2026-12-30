@@ -3844,8 +3844,7 @@
       "open_store": "ເປີດສະໂຕ",
       "unavailable": "ບໍ່ພ້ອມໃຊ້ງານ",
       "hint_chrome": "chrome://extensions → ໂໝດນັກພັດທະນາ → ໂຫຼດແບບແຕກໄຟລ໌ → ເລືອກໂຟລເດີ.",
-      "hint_firefox": "about:debugging#/runtime/this-firefox → ໂຫຼດສ່ວນຂະຫຍາຍຊົ່ວຄາວ → manifest.json (ຣີເຊັດເມື່ອເປີດໃໝ່).",
-      "hint_safari": "ຍັງບໍ່ມີເວີຊັນ Safari (ຕ້ອງໃຊ້ Mac App Store)."
+      "hint_firefox": "about:debugging#/runtime/this-firefox → ໂຫຼດສ່ວນຂະຫຍາຍຊົ່ວຄາວ → manifest.json (ຣີເຊັດເມື່ອເປີດໃໝ່)."
     },
     "rules": {
       "title": "ກົດ",

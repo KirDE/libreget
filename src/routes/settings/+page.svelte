@@ -649,7 +649,7 @@
 
     {#if isSearching || visitedCategories.appearance}
       <div class="settings-panel" class:is-hidden={!isSearching && activeCategory !== "appearance"} data-settings-cat="appearance">
-        <SettingsAppearance searchActive={isSearching} />
+        <SettingsAppearance />
       </div>
     {/if}
 

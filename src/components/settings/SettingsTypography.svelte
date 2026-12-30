@@ -357,23 +357,17 @@
         </div>
       </div>
       <div class="preview-pane">
-        <h1 class="preview-h1">Lesson 3 · Heart anatomy</h1>
-        <h2 class="preview-h2">Key concepts</h2>
+        <h1 class="preview-h1">Weekly download summary</h1>
+        <h2 class="preview-h2">Queue details</h2>
         <p class="preview-body">
-          The heart has <a class="preview-link">[[four chambers]]</a>
-          divided into atria and ventricles. The left ventricle is thicker
-          because it pumps blood against systemic resistance.
+          Saved four video clips and one audio track into your Downloads folder
+          with subtitles and thumbnails included.
         </p>
         <ul class="preview-list">
-          <li>The right atrium receives venous blood from the vena cava.</li>
-          <li>The left ventricle pumps blood into the aorta.</li>
+          <li>Best available video quality with embedded chapters.</li>
+          <li>Original filenames cleaned automatically for your system.</li>
         </ul>
-        <pre class="preview-code"><code>{`def max_heart_rate(age: int) -> int:
-    return 220 - age`}</code></pre>
-        <p class="preview-props">
-          <span class="prop">status:: <strong>TODO</strong></span>
-          <span class="prop">deadline:: 2026-05-12</span>
-        </p>
+        <pre class="preview-code"><code>{`libreget download https://example.com/video --quality 1080p`}</code></pre>
       </div>
     </div>
   </section>
@@ -382,7 +376,7 @@
 <style>
   .presets-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
     gap: 8px;
     margin-top: 8px;
     padding-bottom: 10px;
@@ -553,11 +547,6 @@
     font-family: var(--font-body);
     font-size: 14px;
   }
-  .preview-link {
-    color: var(--accent);
-    text-decoration: underline;
-    text-decoration-color: color-mix(in oklab, var(--accent) 40%, transparent);
-  }
   .preview-list {
     margin: 0 0 8px;
     padding-left: 20px;
@@ -576,17 +565,5 @@
     font-size: 12px;
     line-height: 1.5;
     overflow-x: auto;
-  }
-  .preview-props {
-    margin: 8px 0 0;
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: color-mix(in oklab, currentColor 65%, transparent);
-  }
-  .prop strong {
-    color: var(--accent);
   }
 </style>

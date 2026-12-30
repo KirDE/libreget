@@ -3844,8 +3844,7 @@
       "open_store": "Abrir tienda",
       "unavailable": "No disponible",
       "hint_chrome": "chrome://extensions → Modo desarrollador → Cargar descomprimida → elige carpeta.",
-      "hint_firefox": "about:debugging#/runtime/this-firefox → Cargar complemento temporal → manifest.json (se borra al reiniciar).",
-      "hint_safari": "Sin versión Safari aún (requiere Mac App Store)."
+      "hint_firefox": "about:debugging#/runtime/this-firefox → Cargar complemento temporal → manifest.json (se borra al reiniciar)."
     },
     "rules": {
       "title": "Reglas",
