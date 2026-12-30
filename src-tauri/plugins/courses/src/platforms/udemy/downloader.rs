@@ -118,28 +118,63 @@ pub struct UdemyDownloader {
     course_locale: Option<String>,
 }
 
-#[cfg_attr(not(test), allow(dead_code))]
-fn caption_lang(track: &serde_json::Value) -> String {
-    for key in ["locale_id", "language", "srclang", "label"] {
-        if let Some(raw) = track.get(key).and_then(|v| v.as_str()) {
-            let trimmed = raw.trim();
-            if !trimmed.is_empty() {
-                let cleaned = safe_filename(trimmed);
-                if !cleaned.is_empty() {
-                    return cleaned;
-                }
-            }
-        }
-    }
-    "unknown".to_string()
-}
-
 struct CaptionTrack {
     url: String,
     locale_id: String,
     locale_prefix: String,
     display_lang: String,
     auto_generated: bool,
+}
+
+fn first_non_empty_trimmed(track: &serde_json::Value, keys: &[&str]) -> String {
+    for key in keys {
+        if let Some(trimmed) = track
+            .get(*key)
+            .and_then(|v| v.as_str())
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+        {
+            return trimmed.to_string();
+        }
+    }
+    String::new()
+}
+
+fn parse_caption_track(track: &serde_json::Value) -> Option<CaptionTrack> {
+    let class = track.get("_class").and_then(|v| v.as_str()).unwrap_or("");
+    if class != "caption" {
+        return None;
+    }
+    let url = track.get("url").and_then(|v| v.as_str())?.to_string();
+
+    let locale_id = first_non_empty_trimmed(track, &["locale_id", "localeId"]);
+    let locale_prefix = locale_id
+        .to_lowercase()
+        .split('_')
+        .next()
+        .unwrap_or("")
+        .to_string();
+    let display_lang = first_non_empty_trimmed(track, &["language", "srclang", "label"]);
+
+    let auto_generated = track
+        .get("source")
+        .and_then(|v| v.as_str())
+        .map(|s| s.eq_ignore_ascii_case("auto"))
+        .unwrap_or(false)
+        || track
+            .get("video_label")
+            .or_else(|| track.get("title"))
+            .and_then(|v| v.as_str())
+            .map(|s| s.to_lowercase().contains("auto"))
+            .unwrap_or(false);
+
+    Some(CaptionTrack {
+        url,
+        locale_id,
+        locale_prefix,
+        display_lang,
+        auto_generated,
+    })
 }
 
 impl CaptionTrack {
@@ -597,55 +632,9 @@ impl UdemyDownloader {
         let mut candidates: Vec<CaptionTrack> = Vec::new();
 
         for track in tracks {
-            let class = track.get("_class").and_then(|v| v.as_str()).unwrap_or("");
-            if class != "caption" {
-                continue;
+            if let Some(parsed) = parse_caption_track(track) {
+                candidates.push(parsed);
             }
-            let url = match track.get("url").and_then(|v| v.as_str()) {
-                Some(u) => u.to_string(),
-                None => continue,
-            };
-
-            let locale_id = track
-                .get("locale_id")
-                .or_else(|| track.get("localeId"))
-                .and_then(|v| v.as_str())
-                .unwrap_or("")
-                .to_string();
-            let locale_prefix = locale_id
-                .to_lowercase()
-                .split('_')
-                .next()
-                .unwrap_or("")
-                .to_string();
-
-            let display_lang = track
-                .get("language")
-                .or_else(|| track.get("srclang"))
-                .or_else(|| track.get("label"))
-                .and_then(|v| v.as_str())
-                .unwrap_or("")
-                .to_string();
-
-            let auto_generated = track
-                .get("source")
-                .and_then(|v| v.as_str())
-                .map(|s| s.eq_ignore_ascii_case("auto"))
-                .unwrap_or(false)
-                || track
-                    .get("video_label")
-                    .or_else(|| track.get("title"))
-                    .and_then(|v| v.as_str())
-                    .map(|s| s.to_lowercase().contains("auto"))
-                    .unwrap_or(false);
-
-            candidates.push(CaptionTrack {
-                url,
-                locale_id,
-                locale_prefix,
-                display_lang,
-                auto_generated,
-            });
         }
 
         if candidates.is_empty() {
@@ -1689,37 +1678,77 @@ mod tests {
     }
 
     #[test]
-    fn caption_lang_prefers_locale_id() {
+    fn caption_track_prefers_trimmed_locale_id() {
         let track = json!({
-            "locale_id": "en_US",
+            "_class": "caption",
+            "url": "https://cdn.example/en.vtt",
+            "locale_id": " en_US ",
             "language": "en",
             "srclang": "en-US",
             "label": "English",
             "video_label": "English [Auto]"
         });
-        assert_eq!(caption_lang(&track), "en_US");
+        let parsed = parse_caption_track(&track).unwrap();
+        assert_eq!(parsed.canonical(), "en_US");
+        assert_eq!(parsed.locale_prefix, "en");
+        assert!(parsed.auto_generated);
     }
 
     #[test]
-    fn caption_lang_falls_back_past_empty_fields() {
+    fn caption_track_falls_back_past_blank_fields() {
         let track = json!({
+            "_class": "caption",
+            "url": "https://cdn.example/pt.vtt",
             "locale_id": "  ",
-            "language": "",
+            "localeId": "\t",
+            "language": " ",
             "srclang": "pt_BR",
             "label": "Portuguese"
         });
-        assert_eq!(caption_lang(&track), "pt_BR");
-        assert_eq!(caption_lang(&json!({ "label": "English" })), "English");
-        assert_eq!(caption_lang(&json!({})), "unknown");
+        assert_eq!(parse_caption_track(&track).unwrap().canonical(), "pt_BR");
+        assert_eq!(
+            parse_caption_track(&json!({
+                "_class": "caption",
+                "url": "https://cdn.example/en.vtt",
+                "label": " English "
+            }))
+            .unwrap()
+            .canonical(),
+            "English"
+        );
+        assert_eq!(
+            parse_caption_track(&json!({
+                "_class": "caption",
+                "url": "https://cdn.example/u.vtt"
+            }))
+            .unwrap()
+            .canonical(),
+            "unknown"
+        );
     }
 
     #[test]
-    fn caption_lang_sanitizes_path_chars_and_separates_tracks() {
-        let a = caption_lang(&json!({ "locale_id": "en_US" }));
-        let b = caption_lang(&json!({ "locale_id": "es_ES" }));
-        assert_ne!(a, b);
-        let sanitized = caption_lang(&json!({ "locale_id": "en/US" }));
-        assert!(!sanitized.contains('/'));
+    fn caption_track_filename_sanitizes_and_separates_tracks() {
+        let a = parse_caption_track(&json!({
+            "_class": "caption",
+            "url": "https://cdn.example/en.vtt",
+            "locale_id": "en_US"
+        }))
+        .unwrap();
+        let b = parse_caption_track(&json!({
+            "_class": "caption",
+            "url": "https://cdn.example/es.vtt",
+            "locale_id": "es_ES"
+        }))
+        .unwrap();
+        assert_ne!(safe_filename(a.canonical()), safe_filename(b.canonical()));
+        let slashed = parse_caption_track(&json!({
+            "_class": "caption",
+            "url": "https://cdn.example/en.vtt",
+            "locale_id": "en/US"
+        }))
+        .unwrap();
+        assert!(!safe_filename(slashed.canonical()).contains('/'));
     }
 
     #[test]
