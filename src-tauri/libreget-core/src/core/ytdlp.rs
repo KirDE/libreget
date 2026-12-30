@@ -2791,6 +2791,8 @@ fn extract_error_message(stderr: &str) -> String {
     stderr.trim().to_string()
 }
 
+const YOUTUBE_INFO_FALLBACK: &str = "youtube:player_client=default,web_safari,mweb";
+
 pub async fn get_video_info(
     ytdlp: &Path,
     url: &str,
@@ -2807,7 +2809,7 @@ pub async fn get_video_info(
     let attempts: &[(Option<&str>, bool)] = if is_yt {
         &[
             (None, true),
-            (Some("youtube:player_client=default,web_safari,mweb"), true),
+            (Some(YOUTUBE_INFO_FALLBACK), true),
             (None, false),
         ]
     } else {
@@ -3625,10 +3627,41 @@ fn track_template(mut template: String, audio_id: Option<&str>) -> String {
     if let Some(id) = audio_id {
         // --trim-filenames can remove a suffix. Keep the track ID at the
         // beginning of the file name without changing template subdirectories.
-        let start = template.rfind(['/', '\\']).map_or(0, |i| i + 1);
+        // Slashes inside a field (e.g. %(title|unknown/name)s) belong to
+        // yt-dlp, not the directory path. A doubled percent is literal.
+        let mut start = 0;
+        let mut chars = template.char_indices().peekable();
+        while let Some((i, ch)) = chars.next() {
+            match ch {
+                '/' | '\\' => start = i + 1,
+                '%' => match chars.peek() {
+                    Some((_, '%')) => {
+                        chars.next();
+                    }
+                    Some((_, '(')) => {
+                        chars.find(|&(_, c)| c == ')');
+                    }
+                    _ => {}
+                },
+                _ => {}
+            }
+        }
         template.insert_str(start, &format!("[audio-{id}] "));
     }
     template
+}
+
+fn requested_format_unavailable(stderr_lower: &str) -> bool {
+    stderr_lower.contains("requested format") && stderr_lower.contains("not available")
+}
+
+fn retry_selected_format(yt_args: &mut YoutubeExtractorArgs, failed_client: Option<&str>) -> bool {
+    // Keep an existing recovery choice (e.g. SABR). Otherwise try the same
+    // clients used for format discovery once, without relaxing the selector.
+    if yt_args.player_client.as_deref() == failed_client {
+        yt_args.set_client_from_flag(YOUTUBE_INFO_FALLBACK);
+    }
+    yt_args.player_client.as_deref() != failed_client
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -4455,13 +4488,6 @@ pub async fn download_video<'a>(
         last_error = stderr_content;
         let stderr_lower = last_error.to_lowercase();
 
-        if audio_id.is_some()
-            && stderr_lower.contains("requested format")
-            && stderr_lower.contains("not available")
-        {
-            anyhow::bail!("Selected audio track unavailable. Refresh formats and choose again.");
-        }
-
         if is_terminal_ytdlp_error(&stderr_lower) {
             let last_line = last_error.lines().last().unwrap_or("unknown error").trim();
             tracing::warn!(
@@ -4478,6 +4504,7 @@ pub async fn download_video<'a>(
         }
 
         if attempt < max_attempts - 1 {
+            let failed_client = yt_args.player_client.clone();
             if use_aria2c
                 && (stderr_lower.contains("aria2") || stderr_lower.contains("external downloader"))
             {
@@ -4698,11 +4725,18 @@ pub async fn download_video<'a>(
                 tracing::warn!("[yt-dlp] login required. Install the browser extension and visit the site while logged in.");
             }
 
-            if stderr_lower.contains("requested format") && stderr_lower.contains("not available")
+            let format_unavailable = requested_format_unavailable(&stderr_lower);
+            if format_unavailable
                 || stderr_lower.contains("ffmpeg") && stderr_lower.contains("not found")
                 || stderr_lower.contains("postprocessing")
             {
                 if audio.selection.is_some() {
+                    if format_unavailable
+                        && is_youtube
+                        && retry_selected_format(&mut yt_args, failed_client.as_deref())
+                    {
+                        continue;
+                    }
                     break;
                 }
                 if format_already_simplified {
@@ -4736,6 +4770,9 @@ pub async fn download_video<'a>(
     }
 
     tracing::debug!("[perf] download_video took {:?}", _timer_start.elapsed());
+    if audio_id.is_some() && requested_format_unavailable(&last_error.to_lowercase()) {
+        anyhow::bail!("Selected audio track unavailable. Refresh formats and choose again.");
+    }
     Err(translate_ytdlp_error(&last_error))
 }
 
@@ -5441,7 +5478,7 @@ fn translate_ytdlp_error(stderr: &str) -> anyhow::Error {
             "yt-dlp extractor is broken for this site. Update yt-dlp in Settings → Dependencies, then retry."
         );
     }
-    if lower.contains("requested format") && lower.contains("not available") {
+    if requested_format_unavailable(&lower) {
         return anyhow!(
             "Requested format is not available. The download will retry with a compatible format."
         );
@@ -6128,7 +6165,62 @@ mod tests {
         for track in ["251-0", "251-1"] {
             let name = track_template(template.into(), Some(track));
             assert!(name.starts_with(&format!("%(uploader)s/[audio-{track}] ")));
+            for (dir, filename) in [
+                ("", "%(title|unknown/name)s.%(ext)s"),
+                ("%(uploader)s/", "%(title|unknown/name)s.%(ext)s"),
+                ("動画\\", "%(title|unknown\\name)s.%(ext)s"),
+                ("%%(date)/", "%(upload_date>%Y/%m/%d)s.%(ext)s"),
+            ] {
+                assert_eq!(
+                    track_template(format!("{dir}{filename}"), Some(track)),
+                    format!("{dir}[audio-{track}] {filename}")
+                );
+            }
         }
+    }
+
+    #[test]
+    fn selected_audio_retries_with_the_same_stream_after_a_client_failure() {
+        let stderr = SABR_STDERR.to_lowercase();
+        assert!(requested_format_unavailable(&stderr));
+        let mut yt = YoutubeExtractorArgs::default();
+        yt.set_client_from_flag(&sabr_fallback_client(&stderr, 0).unwrap());
+        assert!(retry_selected_format(&mut yt, Some("default")));
+        assert_eq!(yt.player_client.as_deref(), Some("tv_downgraded"));
+
+        let selection = AudioSelection {
+            format_id: Some("251-1".into()),
+            output: None,
+        };
+        let audio = AudioOptions {
+            default_format: None,
+            selection: Some(&selection),
+        };
+        let selected = audio.selected_args("auto", None, Some(720), true).unwrap();
+        let args = build_attempt_args(
+            &[],
+            true,
+            &yt,
+            &[],
+            None,
+            None,
+            &[],
+            &selected,
+            "https://youtu.be/example",
+        );
+        assert!(args
+            .windows(2)
+            .any(|pair| pair == ["-f", "bv[height<=720]+251-1[vcodec=none][acodec!=none]"]));
+
+        // A plain format miss retries the metadata clients, but never repeats
+        // that same request or switches to the default audio track.
+        assert!(retry_selected_format(&mut yt, Some("tv_downgraded")));
+        assert!(yt
+            .to_flags()
+            .iter()
+            .any(|flag| flag == YOUTUBE_INFO_FALLBACK));
+        let failed = yt.player_client.clone();
+        assert!(!retry_selected_format(&mut yt, failed.as_deref()));
     }
 
     #[test]
