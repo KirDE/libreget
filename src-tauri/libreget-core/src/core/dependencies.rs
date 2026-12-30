@@ -30,7 +30,7 @@ pub mod integrity {
             .collect()
     }
 
-    fn is_sha256(candidate: &str) -> bool {
+    pub(super) fn is_sha256(candidate: &str) -> bool {
         candidate.len() == 64 && candidate.bytes().all(|b| b.is_ascii_hexdigit())
     }
 
@@ -1097,20 +1097,312 @@ pub async fn update_gallerydl() -> anyhow::Result<PathBuf> {
     download_gallerydl().await
 }
 
+pub const GALLERYDL_VENV_DIR: &str = "gallery-dl-venv";
+
+#[cfg_attr(
+    not(all(target_os = "macos", target_arch = "x86_64")),
+    allow(dead_code)
+)]
+const GALLERYDL_PYPI_JSON_URL: &str = "https://pypi.org/pypi/gallery-dl/json";
+
+#[derive(Debug, PartialEq, Eq)]
+enum GalleryDlInstallStrategy {
+    Binary(&'static str),
+    PythonVenv,
+    Unsupported,
+}
+
+fn gallerydl_install_strategy(target_os: &str, target_arch: &str) -> GalleryDlInstallStrategy {
+    match (target_os, target_arch) {
+        ("windows", _) => GalleryDlInstallStrategy::Binary(
+            "https://github.com/gdl-org/builds/releases/latest/download/gallery-dl_windows.exe",
+        ),
+        ("linux", _) => GalleryDlInstallStrategy::Binary(
+            "https://github.com/gdl-org/builds/releases/latest/download/gallery-dl_linux",
+        ),
+        ("macos", "aarch64") => GalleryDlInstallStrategy::Binary(
+            "https://github.com/gdl-org/builds/releases/latest/download/gallery-dl_macos",
+        ),
+        // gdl-org/builds publishes an arm64-only macOS binary even on Intel targets.
+        ("macos", "x86_64") => GalleryDlInstallStrategy::PythonVenv,
+        _ => GalleryDlInstallStrategy::Unsupported,
+    }
+}
+
+#[cfg_attr(
+    not(all(target_os = "macos", target_arch = "x86_64")),
+    allow(dead_code)
+)]
+fn gallery_dl_wheel_from_pypi_json(
+    json: &serde_json::Value,
+) -> anyhow::Result<(String, String, String)> {
+    let urls = json
+        .get("urls")
+        .and_then(|v| v.as_array())
+        .ok_or_else(|| anyhow!("PyPI response for gallery-dl is missing urls"))?;
+    for entry in urls {
+        let packagetype = entry.get("packagetype").and_then(|v| v.as_str());
+        if packagetype != Some("bdist_wheel") {
+            continue;
+        }
+        let Some(filename) = entry.get("filename").and_then(|v| v.as_str()) else {
+            continue;
+        };
+        if !filename.ends_with("-py3-none-any.whl")
+            || filename.contains('/')
+            || filename.contains('\\')
+            || filename.contains("..")
+        {
+            continue;
+        }
+        let Some(url) = entry.get("url").and_then(|v| v.as_str()) else {
+            continue;
+        };
+        if !url.starts_with("https://") {
+            continue;
+        }
+        let Some(sha256) = entry
+            .get("digests")
+            .and_then(|d| d.get("sha256"))
+            .and_then(|v| v.as_str())
+            .filter(|h| integrity::is_sha256(h))
+        else {
+            return Err(anyhow!(
+                "PyPI wheel {filename} is missing a valid sha256 digest"
+            ));
+        };
+        return Ok((filename.to_string(), url.to_string(), sha256.to_lowercase()));
+    }
+    Err(anyhow!("No pure-Python wheel found on PyPI for gallery-dl"))
+}
+
+#[cfg_attr(
+    not(all(target_os = "macos", target_arch = "x86_64")),
+    allow(dead_code)
+)]
+fn gallerydl_wrapper_script() -> &'static str {
+    "#!/bin/sh\nexec \"$(dirname \"$0\")/gallery-dl-venv/bin/python\" -m gallery_dl \"$@\"\n"
+}
+
+#[cfg(unix)]
+#[cfg_attr(
+    not(all(target_os = "macos", target_arch = "x86_64")),
+    allow(dead_code)
+)]
+fn swap_gallerydl_venv(
+    bin_dir: &std::path::Path,
+    staged_venv: &std::path::Path,
+    target_venv: &std::path::Path,
+    wrapper_target: &std::path::Path,
+) -> anyhow::Result<()> {
+    use std::os::unix::fs::PermissionsExt;
+
+    let backup_venv = bin_dir.join(format!("{GALLERYDL_VENV_DIR}.old"));
+    let staged_wrapper = staged_path(bin_dir, "gallery-dl");
+
+    let write_wrapper = (|| -> std::io::Result<()> {
+        let _ = std::fs::remove_file(&staged_wrapper);
+        std::fs::write(&staged_wrapper, gallerydl_wrapper_script())?;
+        std::fs::set_permissions(&staged_wrapper, std::fs::Permissions::from_mode(0o755))
+    })();
+    if let Err(e) = write_wrapper {
+        let _ = std::fs::remove_file(&staged_wrapper);
+        let _ = std::fs::remove_dir_all(staged_venv);
+        return Err(anyhow!("Failed to stage gallery-dl launcher: {e}"));
+    }
+
+    let had_backup = target_venv.exists();
+    if had_backup {
+        let _ = std::fs::remove_dir_all(&backup_venv);
+        if let Err(e) = std::fs::rename(target_venv, &backup_venv) {
+            let _ = std::fs::remove_file(&staged_wrapper);
+            let _ = std::fs::remove_dir_all(staged_venv);
+            return Err(anyhow!("Failed to back up existing gallery-dl venv: {e}"));
+        }
+    }
+
+    if let Err(e) = std::fs::rename(staged_venv, target_venv) {
+        if had_backup {
+            let _ = std::fs::rename(&backup_venv, target_venv);
+        }
+        let _ = std::fs::remove_file(&staged_wrapper);
+        let _ = std::fs::remove_dir_all(staged_venv);
+        return Err(anyhow!("Failed to activate gallery-dl venv: {e}"));
+    }
+
+    if let Err(e) = std::fs::rename(&staged_wrapper, wrapper_target) {
+        let _ = std::fs::remove_file(&staged_wrapper);
+        let _ = std::fs::remove_dir_all(target_venv);
+        if had_backup {
+            let _ = std::fs::rename(&backup_venv, target_venv);
+        }
+        return Err(anyhow!("Failed to install gallery-dl launcher: {e}"));
+    }
+
+    if had_backup {
+        let _ = std::fs::remove_dir_all(&backup_venv);
+    }
+    Ok(())
+}
+
+#[cfg(all(target_os = "macos", target_arch = "x86_64"))]
+async fn install_gallerydl_via_python(
+    bin_dir: &std::path::Path,
+    target: &std::path::Path,
+) -> anyhow::Result<PathBuf> {
+    let python = crate::core::ytdlp::find_python().await.ok_or_else(|| {
+        anyhow!(
+            "gallery-dl does not publish an Intel macOS binary, and Python 3.10+ was not found. Install it with Homebrew (`brew install gallery-dl`) or install Python 3.10+ and retry."
+        )
+    })?;
+
+    let staged_venv = bin_dir.join(format!("{GALLERYDL_VENV_DIR}.new"));
+    let target_venv = bin_dir.join(GALLERYDL_VENV_DIR);
+    let _ = std::fs::remove_dir_all(&staged_venv);
+
+    let client = crate::core::http_client::apply_global_proxy(reqwest::Client::builder())
+        .timeout(std::time::Duration::from_secs(120))
+        .build()?;
+    let pypi_json: serde_json::Value = client
+        .get(GALLERYDL_PYPI_JSON_URL)
+        .send()
+        .await
+        .map_err(|e| anyhow!("Failed to query PyPI for gallery-dl: {e}"))?
+        .error_for_status()
+        .map_err(|e| anyhow!("PyPI returned an error for gallery-dl: {e}"))?
+        .json()
+        .await
+        .map_err(|e| anyhow!("Invalid PyPI metadata for gallery-dl: {e}"))?;
+    let (wheel_name, wheel_url, expected_sha256) = gallery_dl_wheel_from_pypi_json(&pypi_json)?;
+
+    let wheel_bytes = client
+        .get(&wheel_url)
+        .send()
+        .await
+        .map_err(|e| anyhow!("Failed to download gallery-dl wheel: {e}"))?
+        .error_for_status()
+        .map_err(|e| anyhow!("Failed to download gallery-dl wheel: {e}"))?
+        .bytes()
+        .await
+        .map_err(|e| anyhow!("Failed reading gallery-dl wheel bytes: {e}"))?;
+    integrity::verify_sha256(&wheel_bytes, &expected_sha256, "gallery-dl")?;
+
+    let venv_out = tokio::time::timeout(
+        std::time::Duration::from_secs(120),
+        crate::core::process::command(&python)
+            .args(["-m", "venv"])
+            .arg(&staged_venv)
+            .kill_on_drop(true)
+            .output(),
+    )
+    .await
+    .map_err(|_| anyhow!("Timed out creating gallery-dl Python environment"))?
+    .map_err(|e| anyhow!("Failed to create gallery-dl Python environment: {e}"))?;
+    if !venv_out.status.success() {
+        let _ = std::fs::remove_dir_all(&staged_venv);
+        let stderr = String::from_utf8_lossy(&venv_out.stderr);
+        let detail: String = stderr.trim().chars().take(300).collect();
+        return Err(anyhow!(
+            "Failed to create gallery-dl Python environment: {detail}"
+        ));
+    }
+
+    let wheel_path = staged_venv.join(&wheel_name);
+    if let Err(e) = std::fs::write(&wheel_path, &wheel_bytes) {
+        let _ = std::fs::remove_dir_all(&staged_venv);
+        return Err(anyhow!("Failed to save gallery-dl wheel: {e}"));
+    }
+
+    let venv_python = staged_venv.join("bin").join("python");
+    let pip_out = tokio::time::timeout(
+        std::time::Duration::from_secs(180),
+        crate::core::process::command(&venv_python)
+            .args([
+                "-m",
+                "pip",
+                "install",
+                "--disable-pip-version-check",
+                "--no-input",
+                "--no-cache-dir",
+                "--only-binary",
+                ":all:",
+            ])
+            .arg(&wheel_path)
+            .kill_on_drop(true)
+            .output(),
+    )
+    .await;
+    let _ = std::fs::remove_file(&wheel_path);
+    let pip_out = match pip_out {
+        Ok(Ok(out)) => out,
+        Ok(Err(e)) => {
+            let _ = std::fs::remove_dir_all(&staged_venv);
+            return Err(anyhow!("Failed to run pip for gallery-dl: {e}"));
+        }
+        Err(_) => {
+            let _ = std::fs::remove_dir_all(&staged_venv);
+            return Err(anyhow!("Timed out installing gallery-dl with pip"));
+        }
+    };
+    if !pip_out.status.success() {
+        let _ = std::fs::remove_dir_all(&staged_venv);
+        let stderr = String::from_utf8_lossy(&pip_out.stderr);
+        let detail: String = stderr.trim().chars().take(300).collect();
+        return Err(anyhow!("pip failed to install gallery-dl: {detail}"));
+    }
+
+    let check_out = tokio::time::timeout(
+        std::time::Duration::from_secs(15),
+        crate::core::process::command(&venv_python)
+            .args(["-m", "gallery_dl", "--version"])
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .kill_on_drop(true)
+            .status(),
+    )
+    .await;
+    match check_out {
+        Ok(Ok(status)) if status.success() => {}
+        _ => {
+            let _ = std::fs::remove_dir_all(&staged_venv);
+            return Err(anyhow!(
+                "gallery-dl installed into Python venv but failed its --version check"
+            ));
+        }
+    }
+
+    swap_gallerydl_venv(bin_dir, &staged_venv, &target_venv, target)?;
+    tracing::info!(
+        "gallery-dl installed via Python venv to {}",
+        target.display()
+    );
+    Ok(target.to_path_buf())
+}
+
 pub async fn download_gallerydl() -> anyhow::Result<PathBuf> {
     let bin_dir = managed_bin_dir().ok_or_else(|| anyhow!("Could not determine data directory"))?;
     std::fs::create_dir_all(&bin_dir)?;
 
     let target = bin_dir.join(bin_name("gallery-dl"));
 
-    #[cfg(target_os = "windows")]
-    let url = "https://github.com/gdl-org/builds/releases/latest/download/gallery-dl_windows.exe";
-    #[cfg(target_os = "linux")]
-    let url = "https://github.com/gdl-org/builds/releases/latest/download/gallery-dl_linux";
-    #[cfg(target_os = "macos")]
-    let url = "https://github.com/gdl-org/builds/releases/latest/download/gallery-dl_macos";
-    #[cfg(not(any(target_os = "windows", target_os = "linux", target_os = "macos")))]
-    return Err(anyhow!("gallery-dl nao tem binario para este sistema"));
+    let url = match gallerydl_install_strategy(std::env::consts::OS, std::env::consts::ARCH) {
+        GalleryDlInstallStrategy::Binary(url) => url,
+        GalleryDlInstallStrategy::PythonVenv => {
+            #[cfg(all(target_os = "macos", target_arch = "x86_64"))]
+            {
+                return install_gallerydl_via_python(&bin_dir, &target).await;
+            }
+            #[cfg(not(all(target_os = "macos", target_arch = "x86_64")))]
+            {
+                return Err(anyhow!(
+                    "gallery-dl Python venv install is only used on Intel macOS"
+                ));
+            }
+        }
+        GalleryDlInstallStrategy::Unsupported => {
+            return Err(anyhow!("gallery-dl nao tem binario para este sistema"));
+        }
+    };
 
     // Fail-closed: the release API's SHA-256 digest must be present and
     // match (`allow_unverified = false` inside `download_github_release_asset`).
@@ -1611,5 +1903,160 @@ mod integrity_tests {
             .contains("echo tool"));
         assert!(!staged.exists());
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn gallerydl_strategy_uses_python_venv_only_on_intel_macos() {
+        use super::*;
+        assert_eq!(
+            gallerydl_install_strategy("windows", "x86_64"),
+            GalleryDlInstallStrategy::Binary(
+                "https://github.com/gdl-org/builds/releases/latest/download/gallery-dl_windows.exe"
+            )
+        );
+        assert_eq!(
+            gallerydl_install_strategy("linux", "x86_64"),
+            GalleryDlInstallStrategy::Binary(
+                "https://github.com/gdl-org/builds/releases/latest/download/gallery-dl_linux"
+            )
+        );
+        assert_eq!(
+            gallerydl_install_strategy("macos", "aarch64"),
+            GalleryDlInstallStrategy::Binary(
+                "https://github.com/gdl-org/builds/releases/latest/download/gallery-dl_macos"
+            )
+        );
+        assert_eq!(
+            gallerydl_install_strategy("macos", "x86_64"),
+            GalleryDlInstallStrategy::PythonVenv
+        );
+        assert_eq!(
+            gallerydl_install_strategy("freebsd", "x86_64"),
+            GalleryDlInstallStrategy::Unsupported
+        );
+    }
+
+    #[test]
+    fn pypi_wheel_parser_picks_verified_pure_python_wheel_only() {
+        use super::*;
+        let valid_sha = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+        let payload = serde_json::json!({
+            "urls": [
+                {
+                    "packagetype": "sdist",
+                    "filename": "gallery_dl-1.32.23.tar.gz",
+                    "url": "https://files.pythonhosted.org/gallery_dl-1.32.23.tar.gz",
+                    "digests": { "sha256": valid_sha }
+                },
+                {
+                    "packagetype": "bdist_wheel",
+                    "filename": "../evil-py3-none-any.whl",
+                    "url": "https://files.pythonhosted.org/evil.whl",
+                    "digests": { "sha256": valid_sha }
+                },
+                {
+                    "packagetype": "bdist_wheel",
+                    "filename": "gallery_dl-1.32.23-py3-none-any.whl",
+                    "url": "https://files.pythonhosted.org/gallery_dl-1.32.23-py3-none-any.whl",
+                    "digests": { "sha256": valid_sha.to_uppercase() }
+                }
+            ]
+        });
+        assert_eq!(
+            gallery_dl_wheel_from_pypi_json(&payload).unwrap(),
+            (
+                "gallery_dl-1.32.23-py3-none-any.whl".to_string(),
+                "https://files.pythonhosted.org/gallery_dl-1.32.23-py3-none-any.whl".to_string(),
+                valid_sha.to_string(),
+            )
+        );
+
+        let missing_digest = serde_json::json!({
+            "urls": [{
+                "packagetype": "bdist_wheel",
+                "filename": "gallery_dl-1.32.23-py3-none-any.whl",
+                "url": "https://files.pythonhosted.org/gallery_dl-1.32.23-py3-none-any.whl",
+                "digests": { "sha256": "short" }
+            }]
+        });
+        assert!(gallery_dl_wheel_from_pypi_json(&missing_digest).is_err());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn gallerydl_venv_swap_replaces_old_and_wrapper_survives_rename_and_spaces() {
+        use super::*;
+        let root = temp_test_dir("gdl-venv with spaces");
+        let staged = root.join(format!("{GALLERYDL_VENV_DIR}.new"));
+        let target_venv = root.join(GALLERYDL_VENV_DIR);
+        let wrapper = root.join("gallery-dl");
+
+        std::fs::create_dir_all(&target_venv).unwrap();
+        std::fs::write(target_venv.join("marker"), b"old").unwrap();
+        std::fs::write(&wrapper, b"broken-arm64-binary").unwrap();
+
+        let py = ["python3", "/usr/bin/python3"]
+            .into_iter()
+            .find(|c| {
+                std::process::Command::new(c)
+                    .args(["-c", "import venv"])
+                    .stdout(Stdio::null())
+                    .stderr(Stdio::null())
+                    .status()
+                    .map(|s| s.success())
+                    .unwrap_or(false)
+            })
+            .expect("python3 with venv module required for gallery-dl wrapper test");
+
+        let venv_status = std::process::Command::new(py)
+            .args(["-m", "venv", "--without-pip"])
+            .arg(&staged)
+            .status()
+            .unwrap();
+        assert!(venv_status.success());
+
+        let sp_out = std::process::Command::new(staged.join("bin").join("python"))
+            .args(["-c", "import site; print(site.getsitepackages()[0])"])
+            .output()
+            .unwrap();
+        assert!(sp_out.status.success());
+        let staged_canon = std::fs::canonicalize(&staged).unwrap();
+        let site_canon =
+            std::fs::canonicalize(String::from_utf8_lossy(&sp_out.stdout).trim()).unwrap();
+        let rel_site = site_canon
+            .strip_prefix(&staged_canon)
+            .unwrap()
+            .to_path_buf();
+        let pkg_dir = staged.join(&rel_site).join("gallery_dl");
+        std::fs::create_dir_all(&pkg_dir).unwrap();
+        std::fs::write(
+            pkg_dir.join("__main__.py"),
+            "import sys; print(sys.prefix); print(' '.join(sys.argv[1:]))\n",
+        )
+        .unwrap();
+
+        swap_gallerydl_venv(&root, &staged, &target_venv, &wrapper).unwrap();
+        assert!(!staged.exists());
+        assert!(!root.join(format!("{GALLERYDL_VENV_DIR}.old")).exists());
+        assert!(!target_venv.join("marker").exists());
+
+        let out = std::process::Command::new(&wrapper)
+            .arg("--version")
+            .output()
+            .unwrap();
+        assert!(
+            out.status.success(),
+            "stderr: {}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        let stdout = String::from_utf8_lossy(&out.stdout);
+        let lines: Vec<&str> = stdout.lines().collect();
+        assert_eq!(
+            std::fs::canonicalize(lines[0]).unwrap(),
+            std::fs::canonicalize(&target_venv).unwrap()
+        );
+        assert_eq!(lines[1], "--version");
+
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

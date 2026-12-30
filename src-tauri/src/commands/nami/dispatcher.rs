@@ -5,7 +5,7 @@ use super::args::{
     build_gallery_dl_args, build_yt_dlp_args, GalleryDlArgsOptions, YtDlpArgsOptions,
 };
 use super::cookies::{resolve_active_cookies, SafeCookieSandbox};
-use super::fetcher::{ensure_latest_gallery_dl, resolve_gallery_dl, resolve_yt_dlp};
+use super::fetcher::resolve_yt_dlp;
 use super::NamiDownloadOptions;
 use libreget_nami::downloader::{run_tier1, Tier1Hooks};
 use libreget_nami::filters::{parse_date_boundary, Boundary};
@@ -657,7 +657,7 @@ pub async fn execute_download_workflow_with_options(
     failures.clear();
 
     // Tier 2 external engine failover (or browser-only Stories/Highlights)
-    let gallery_bin = match resolve_gallery_dl(&app_data_dir) {
+    let gallery_bin = match libreget_core::core::dependencies::find_tool("gallery-dl").await {
         Some(p) => p,
         None => {
             let _ = app.emit(
@@ -670,7 +670,9 @@ pub async fn execute_download_workflow_with_options(
                     stage_total: Some(1),
                 },
             );
-            ensure_latest_gallery_dl(&app_data_dir).await?
+            libreget_core::core::dependencies::download_gallerydl()
+                .await
+                .map_err(|e| e.to_string())?
         }
     };
 
