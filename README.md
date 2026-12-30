@@ -189,6 +189,8 @@ Create an empty file named `portable.txt` (or `.portable`) next to the Windows `
 2. Copy any link: a YouTube video, an Instagram reel, an X post, a Pinterest board, a magnet, a direct file URL.
 3. Paste it in the box on the home screen. LibreGet detects the site and shows the title, thumbnail and available qualities. Pick one and press Enter.
 
+For a single YouTube video, open **Quality and more** → **Audio · View formats**. Choose a language and, if needed, a specific stream by bitrate or ID. Download the video with that track or switch to **Audio** to save it as MP3 or M4A.
+
 The Downloads page shows speed, phase and ETA read straight from the downloader, so a stalled download looks stalled instead of frozen at "3 seconds left". Interrupted downloads resume where they stopped. Rate-limited sites get retried with backoff, and connections per site adapt on their own, so YouTube gets up to 16 parallel fragments while a site that answers 429 gets fewer. When a Python 3.10 or newer is present, yt-dlp runs as a zipapp on it and starts in under a second instead of unpacking the bundled binary on every launch.
 
 <p align="center">
