@@ -179,7 +179,7 @@ LibreGet 为最常用的平台写了原生提取器，其余的交给 [yt-dlp](h
 
 | 类别 | 网站与格式 |
 |---|---|
-| <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="18" height="18" align="center" alt="在线课程" /> 在线课程 | 通过 Courses 插件支持 Hotmart、Udemy、Kiwify 和 Skool。支持课时、附件和断点续传。 |
+| <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="18" height="18" align="center" alt="在线课程" /> 在线课程 | 通过 Courses 插件支持 Hotmart、Udemy、Kiwify 和 Skool。支持 Hotmart OIDC 登录、Udemy 章节选择、附件和断点续传。 |
 | <img src="https://api.iconify.design/ph/film-slate.svg?color=%238E3FD8" width="18" height="18" align="center" alt="视频与音频" /> 视频与音频 | YouTube（视频、播放列表、频道、从头录直播、章节、SponsorBlock）、Instagram、TikTok、X/Twitter、Reddit、Twitch（录像、剪辑、直播）、Vimeo、Bluesky、Threads、Pinterest、抖音 |
 | <img src="https://cdn.simpleicons.org/bilibili/00A1D6" width="18" height="18" align="center" alt="哔哩哔哩" /> 哔哩哔哩，登录后 | 按你的会员等级提供 4K、HDR、杜比视界、Hi-Res 无损和杜比全景声。弹幕导出为 XML、ASS 或 JSON，为 Kodi 和 Jellyfin 生成 NFO，自定义命名模板，支持 11 种链接类型，包括番剧、课程、收藏夹、稍后再看和历史记录 |
 | <img src="https://api.iconify.design/ph/images.svg?color=%23E0A800" width="18" height="18" align="center" alt="图片画廊" /> 图片画廊 | 通过 gallery-dl 下载 250+ 网站的整个画廊和主页（DeviantArt、Pixiv、ArtStation、Flickr、Tumblr、Imgur、Kemono 等） |
@@ -425,7 +425,7 @@ Tools 是 LibreGet 里长到下载之外的那部分。每个方块是一项工�
 
 ### <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="20" height="20" align="center" alt="Courses" /> Courses
 
-通过应用内的浏览器窗口登录 **Hotmart**、**Udemy**、**Kiwify** 或 **Skool**，也可以使用扩展保存的 Cookie，或在平台允许时直接用邮箱和密码。LibreGet 列出你购买的课程，并下载课时和附件，需要的话可以连续编号。受 DRM 保护的课时无法下载。
+通过应用内的浏览器窗口登录 **Hotmart**、**Udemy**、**Kiwify** 或 **Skool**，也可以使用扩展保存的 Cookie，或在平台允许时直接用邮箱和密码。Hotmart 使用当前的 OIDC 登录流程（保留 `check_token` 回退），并列出免费课程、Club 专享访问和外部平台链接。Udemy 在开始前打开课程大纲以选择章节并查看受 DRM 保护的课时数量，支持将 VTT 字幕转换为 SRT、检查 HLS 更高分辨率、续传前裁剪末尾零字节以及下载课程资源。受 DRM 保护的课时会被跳过并告知。
 
 ### <img src="https://cdn.simpleicons.org/telegram/2CA5E0" width="20" height="20" align="center" alt="Telegram" /> Telegram
 
@@ -470,7 +470,7 @@ LibreGet 只下载你自己已登录的会话本来就能打开的内容。它�
 一部分是。yt-dlp 负责长尾网站，LibreGet 把它打包、校验并自动更新。在此之上还有课程、Instagram、X、Pinterest、哔哩哔哩、Telegram 和种子的原生提取器，带续传和重试的队列，Tools 工具区，以及媒体转换功能。
 
 **能下载我买过的 Udemy 或 Hotmart 课程吗？**
-能。安装 Courses 插件（已预装），在应用里登录，选择课程，下载。课时和附件按课程分文件夹保存。Kiwify 和 Skool 的用法相同。
+能。安装 Courses 插件（已预装），在应用里登录，选择课程（Udemy 可选章节），下载。课时和附件按课程分文件夹保存。Kiwify 和 Skool 的用法相同。
 
 **能下载 Instagram 快拍、密友快拍或精选吗？**
 能，使用扩展捕获的你自己的会话。下载快拍不会标记为已看。

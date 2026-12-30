@@ -202,7 +202,7 @@ LibreGet は、よく使われるプラットフォーム向けのネイティ�
 
 | カテゴリ | サイトと形式 |
 |---|---|
-| <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="18" height="18" align="center" alt="オンライン講座" /> オンライン講座 | 組み込みの Courses プラグインを通じて 4 つのプラットフォーム（Hotmart、Udemy、Kiwify、Skool）に対応しています。レッスン、添付ファイル、再開に対応しています。 |
+| <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="18" height="18" align="center" alt="オンライン講座" /> オンライン講座 | 組み込みの Courses プラグインを通じて 4 つのプラットフォーム（Hotmart、Udemy、Kiwify、Skool）に対応しています。Hotmart の OIDC ログイン、Udemy のセクション選択、添付ファイル、再開に対応しています。 |
 | <img src="https://api.iconify.design/ph/film-slate.svg?color=%238E3FD8" width="18" height="18" align="center" alt="動画と音声" /> 動画と音声 | YouTube（動画、プレイリスト、チャンネル、ライブの最初から、チャプター、SponsorBlock）、Instagram、TikTok、X/Twitter、Reddit、Twitch（VOD、クリップ、ライブ）、Vimeo、Bluesky、Threads、Pinterest、Douyin |
 | <img src="https://cdn.simpleicons.org/bilibili/00A1D6" width="18" height="18" align="center" alt="Bilibili" /> Bilibili（ログイン時） | ご利用のサブスクリプションに応じて 4K、HDR、Dolby Vision、Hi-Res ロスレス、Dolby Atmos に対応。弾幕コメントを XML、ASS、JSON で保存、Kodi や Jellyfin 向けの NFO ファイル、カスタムの命名テンプレート、番組、講座、お気に入り、後で見る、履歴を含む 11 種類の URL に対応 |
 | <img src="https://api.iconify.design/ph/images.svg?color=%23E0A800" width="18" height="18" align="center" alt="画像ギャラリー" /> 画像ギャラリー | gallery-dl を通じて 250 以上のサイト（DeviantArt、Pixiv、ArtStation、Flickr、Tumblr、Imgur、Kemono など）からギャラリーやプロフィールを丸ごと取得 |
@@ -567,7 +567,7 @@ AI と通信するツールはすべて、**Settings → AI** で設定したプ
 
 ### <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="20" height="20" align="center" alt="Courses" /> Courses
 
-組み込みの Courses プラグインは、**Hotmart**、**Udemy**、**Kiwify**、**Skool** の 4 つの学習プラットフォームに対応しています。アプリ内の Web ビューからログインするか、拡張機能で保存した Cookie を使うか、利用可能な場合はアカウントの認証情報でログインします。LibreGet は購入済みの講座を一覧表示し、レッスンと添付ファイルを必要に応じて通し番号を付けてダウンロードします。DRM で保護された講義はダウンロードできません。
+組み込みの Courses プラグインは、**Hotmart**、**Udemy**、**Kiwify**、**Skool** の 4 つの学習プラットフォームに対応しています。アプリ内の Web ビューからログインするか、拡張機能で保存した Cookie を使うか、利用可能な場合はアカウントの認証情報でログインします。Hotmart は現在の OIDC ログイン（従来の `check_token` フォールバック付き）に対応し、無料講座、クラブ限定アクセス、外部プラットフォームのリンクも一覧表示します。Udemy では開始前にアウトラインを開いてセクション選択と DRM 保護講義数の確認ができ、VTT から SRT への変換、HLS の高解像度確認、中断ファイルの末尾ゼロ削除後の再開、コースリソースのダウンロードに対応しています。DRM で保護された講義はスキップされ、報告されます。
 
 ### <img src="https://cdn.simpleicons.org/telegram/2CA5E0" width="20" height="20" align="center" alt="Telegram" /> Telegram
 
@@ -626,7 +626,7 @@ Windows での無料のコード署名は [SignPath.io](https://about.signpath.i
 一部はそうです。yt-dlp が数多くのサイトへの対応を担い、LibreGet はそれを同梱し、検証し、更新します。その上に、講座、Instagram、X、Pinterest、Bilibili、Telegram、トレント向けのネイティブのエクストラクター、再開とリトライに対応したキュー、ツールセクション、メディア変換があります。
 
 **購入した Udemy や Hotmart の講座をダウンロードできますか？**
-はい。Courses プラグインはアプリに直接組み込まれています。アプリからログインし、講座を選んでダウンロードしてください。レッスンと添付ファイルは講座ごとに整理されたフォルダーに保存されます。Hotmart、Udemy、Kiwify、Skool の 4 つのプラットフォームに対応しています。
+はい。Courses プラグインはアプリに直接組み込まれています。アプリからログインし、講座（Udemy ではセクションも）を選んでダウンロードしてください。レッスンと添付ファイルは講座ごとに整理されたフォルダーに保存されます。Hotmart、Udemy、Kiwify、Skool の 4 つのプラットフォームに対応しています。
 
 **Instagram のストーリーズ、親しい友達、ハイライトをダウンロードできますか？**
 はい。ブラウザ拡張機能で取得したあなた自身のセッションを使います。ストーリーズは既読にならずにダウンロードされます。

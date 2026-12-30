@@ -179,7 +179,7 @@ O LibreGet tem extratores nativos para as plataformas que as pessoas mais usam e
 
 | Categoria | Sites e formatos |
 |---|---|
-| <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="18" height="18" align="center" alt="Cursos online" /> Cursos online | Hotmart, Udemy, Kiwify e Skool pelo plugin Courses. Aulas, anexos e continuar de onde parou. |
+| <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="18" height="18" align="center" alt="Cursos online" /> Cursos online | Hotmart, Udemy, Kiwify e Skool pelo plugin Courses. Login OIDC da Hotmart, seleção de seções na Udemy, anexos e continuar de onde parou. |
 | <img src="https://api.iconify.design/ph/film-slate.svg?color=%238E3FD8" width="18" height="18" align="center" alt="Vídeo e áudio" /> Vídeo e áudio | YouTube (vídeos, playlists, canais, live desde o início, capítulos, SponsorBlock), Instagram, TikTok, X/Twitter, Reddit, Twitch (VODs, clipes, ao vivo), Vimeo, Bluesky, Threads, Pinterest, Douyin |
 | <img src="https://cdn.simpleicons.org/bilibili/00A1D6" width="18" height="18" align="center" alt="Bilibili" /> Bilibili, logado | 4K, HDR, Dolby Vision, Hi-Res sem perdas e Dolby Atmos conforme sua assinatura. Danmaku em XML, ASS ou JSON, arquivos NFO para Kodi e Jellyfin, modelos de nome, 11 tipos de URL incluindo bangumi, cursos, favoritos, assistir depois e histórico |
 | <img src="https://api.iconify.design/ph/images.svg?color=%23E0A800" width="18" height="18" align="center" alt="Galerias de imagens" /> Galerias de imagens | Galerias e perfis inteiros de mais de 250 sites via gallery-dl (DeviantArt, Pixiv, ArtStation, Flickr, Tumblr, Imgur, Kemono e outros) |
@@ -425,7 +425,7 @@ Plugins são bibliotecas Rust separadas, carregadas na inicialização. O LibreG
 
 ### <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="20" height="20" align="center" alt="Courses" /> Courses
 
-Entre na **Hotmart**, **Udemy**, **Kiwify** ou **Skool** por uma janela de navegador dentro do app, com cookies salvos pela extensão, ou com e-mail e senha onde a plataforma permite. O LibreGet lista suas compras e baixa aulas e anexos, com numeração contínua se quiser. Aulas com DRM não podem ser baixadas.
+Entre na **Hotmart**, **Udemy**, **Kiwify** ou **Skool** por uma janela de navegador dentro do app, com cookies salvos pela extensão, ou com e-mail e senha onde a plataforma permite. A Hotmart usa o fluxo atual de login OIDC (com fallback para `check_token`) e lista cursos gratuitos, acessos só do Club e links de plataformas externas. A Udemy abre o sumário para escolher seções e ver a contagem de aulas com DRM antes de começar, converte legendas VTT para SRT, consulta HLS para resoluções maiores, apara bytes zerados no fim antes de retomar downloads parciais e baixa recursos do curso. Aulas com DRM são puladas e informadas.
 
 ### <img src="https://cdn.simpleicons.org/telegram/2CA5E0" width="20" height="20" align="center" alt="Telegram" /> Telegram
 
@@ -470,7 +470,7 @@ Sim. GPL-3.0, sem plano pago, sem anúncios, sem conta.
 Em parte. O yt-dlp cuida da cauda longa de sites e o LibreGet o embute, verifica e atualiza. Em cima disso ficam extratores nativos para cursos, Instagram, X, Pinterest, Bilibili, Telegram e torrents, uma fila com retomada e repetição, a seção Tools e ferramentas de conversão.
 
 **Dá para baixar um curso da Udemy ou da Hotmart que eu comprei?**
-Sim. Instale o plugin Courses (já vem instalado), entre pelo app, escolha o curso e baixe. Aulas e anexos caem numa pasta organizada por curso. Kiwify e Skool funcionam do mesmo jeito.
+Sim. Instale o plugin Courses (já vem instalado), entre pelo app, escolha o curso (e as seções na Udemy) e baixe. Aulas e anexos caem numa pasta organizada por curso. Kiwify e Skool funcionam do mesmo jeito.
 
 **Dá para baixar stories, melhores amigos ou destaques do Instagram?**
 Sim, usando a sua própria sessão capturada pela extensão. Stories são baixados sem marcar como vistos.

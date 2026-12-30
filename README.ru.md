@@ -202,7 +202,7 @@ sudo pacman -S gst-plugins-good gst-plugins-bad gst-libav   # Arch
 
 | Категория | Сайты и форматы |
 |---|---|
-| <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="18" height="18" align="center" alt="Онлайн-курсы" /> Онлайн-курсы | Hotmart, Udemy, Kiwify и Skool через плагин Courses. Уроки, вложения и продолжение с места остановки. |
+| <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="18" height="18" align="center" alt="Онлайн-курсы" /> Онлайн-курсы | Hotmart, Udemy, Kiwify и Skool через плагин Courses. Вход Hotmart по OIDC, выбор разделов на Udemy, вложения и продолжение с места остановки. |
 | <img src="https://api.iconify.design/ph/film-slate.svg?color=%238E3FD8" width="18" height="18" align="center" alt="Видео и аудио" /> Видео и аудио | YouTube (видео, плейлисты, каналы, трансляции с начала, главы, SponsorBlock), Instagram, TikTok, X/Twitter, Reddit, Twitch (VOD, клипы, трансляции), Vimeo, Bluesky, Threads, Pinterest, Douyin |
 | <img src="https://cdn.simpleicons.org/bilibili/00A1D6" width="18" height="18" align="center" alt="Bilibili" /> Bilibili, с входом в аккаунт | 4K, HDR, Dolby Vision, Hi-Res без потерь и Dolby Atmos в соответствии с вашей подпиской. Комментарии данмаку в виде XML, ASS или JSON, файлы NFO для Kodi и Jellyfin, свои шаблоны имён, 11 типов URL, включая bangumi, курсы, избранное, «посмотреть позже» и историю |
 | <img src="https://api.iconify.design/ph/images.svg?color=%23E0A800" width="18" height="18" align="center" alt="Галереи изображений" /> Галереи изображений | Целые галереи и профили с 250+ сайтов через gallery-dl (DeviantArt, Pixiv, ArtStation, Flickr, Tumblr, Imgur, Kemono и другие) |
@@ -567,7 +567,7 @@ Firefox: **Настройки → Плагины → Расширение для
 
 ### <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="20" height="20" align="center" alt="Courses" /> Courses
 
-Войдите в **Hotmart**, **Udemy**, **Kiwify** или **Skool** через окно браузера внутри приложения, с cookies, сохранёнными расширением, или по email и паролю там, где платформа это позволяет. LibreGet покажет ваши покупки и скачает уроки и вложения, при желании со сквозной нумерацией. Уроки с DRM-защитой не скачиваются.
+Войдите в **Hotmart**, **Udemy**, **Kiwify** или **Skool** через окно браузера внутри приложения, с cookies, сохранёнными расширением, или по email и паролю там, где платформа это позволяет. Hotmart использует текущий вход по OIDC (с резервной проверкой `check_token`) и показывает бесплатные курсы, доступ только через Club и ссылки на внешние платформы. Udemy открывает программу курса для выбора разделов и просмотра числа лекций с DRM до старта, конвертирует субтитры VTT в SRT, проверяет более высокое разрешение в HLS, обрезает нулевой хвост перед докачкой и скачивает ресурсы курса. Уроки с DRM-защитой пропускаются с уведомлением.
 
 ### <img src="https://cdn.simpleicons.org/telegram/2CA5E0" width="20" height="20" align="center" alt="Telegram" /> Telegram
 
@@ -616,7 +616,7 @@ LibreGet скачивает то, что уже может открыть ваш
 Частично. yt-dlp закрывает длинный хвост сайтов, а LibreGet встраивает его, проверяет и обновляет. Поверх этого: собственные экстракторы для курсов, Instagram, X, Pinterest, Bilibili, Telegram и торрентов, очередь с докачкой и повторами, раздел «Инструменты» и конвертация медиа.
 
 **Можно скачать купленный курс с Udemy или Hotmart?**
-Да. Установите плагин Courses (он идёт предустановленным), войдите через приложение, выберите курс и скачивайте. Уроки и вложения попадут в организованную папку курса. Kiwify и Skool работают так же.
+Да. Установите плагин Courses (он идёт предустановленным), войдите через приложение, выберите курс (на Udemy также разделы) и скачивайте. Уроки и вложения попадут в организованную папку курса. Kiwify и Skool работают так же.
 
 **Можно скачать сторис, близких друзей или актуальное из Instagram?**
 Да, через вашу собственную сессию, захваченную расширением для браузера. Истории скачиваются без отметки о просмотре.
