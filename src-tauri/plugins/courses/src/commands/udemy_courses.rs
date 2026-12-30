@@ -39,6 +39,7 @@ fn parse_courses_from_results(results: &[serde_json::Value]) -> Vec<UdemyCourse>
                 .get("num_published_lectures")
                 .and_then(|v| v.as_u64())
                 .map(|n| n as u32);
+            let locale = crate::platforms::udemy::api::extract_course_locale(item);
 
             Some(UdemyCourse {
                 id,
@@ -47,6 +48,7 @@ fn parse_courses_from_results(results: &[serde_json::Value]) -> Vec<UdemyCourse>
                 url,
                 image_url,
                 num_published_lectures,
+                locale,
             })
         })
         .collect()
@@ -55,73 +57,20 @@ fn parse_courses_from_results(results: &[serde_json::Value]) -> Vec<UdemyCourse>
 pub async fn fetch_courses_via_api(
     state: &tauri::State<'_, CoursesState>,
 ) -> Result<Vec<UdemyCourse>, String> {
-    let (client, portal) = {
+    let session = {
         let guard = state.udemy_session.lock().await;
-        let session = guard.as_ref().ok_or("not_authenticated")?;
-        (session.client.clone(), session.portal_name.clone())
+        guard.clone().ok_or("not_authenticated")?
     };
-
-    let url = format!(
-        "https://{}.udemy.com/api-2.0/users/me/subscribed-courses?fields[course]=id,url,title,published_title,image_240x135,num_published_lectures&ordering=-last_accessed,-access_time&page=1&page_size=10000",
-        portal
-    );
 
     tracing::info!(
-        "[udemy-api] fetching courses via direct API for portal={}",
-        portal
+        "[udemy-api] fetching courses: portal={}, token_len={}",
+        session.portal_name,
+        session.access_token.len()
     );
 
-    let resp = client
-        .get(&url)
-        .send()
+    let courses = crate::platforms::udemy::api::list_all_courses(&session, &session.portal_name)
         .await
-        .map_err(|e| format!("API request failed: {}", e))?;
-
-    if !resp.status().is_success() {
-        return Err(format!("API returned status {}", resp.status()));
-    }
-
-    let body = resp
-        .text()
-        .await
-        .map_err(|e| format!("Read body failed: {}", e))?;
-    let data: serde_json::Value =
-        serde_json::from_str(&body).map_err(|e| format!("JSON parse error: {}", e))?;
-
-    let results = match data.get("results").and_then(|r| r.as_array()) {
-        Some(arr) => arr,
-        None => {
-            if let Some(detail) = data.get("detail").and_then(|d| d.as_str()) {
-                return Err(format!("Udemy API authorization error: {}", detail));
-            }
-            return Err("Invalid API response: missing 'results' array".to_string());
-        }
-    };
-
-    let mut courses = parse_courses_from_results(results);
-
-    let sub_url = format!(
-        "https://{}.udemy.com/api-2.0/users/me/subscription-course-enrollments?fields[course]=id,title,published_title,image_240x135,num_published_lectures&page=1&page_size=50",
-        portal
-    );
-
-    if let Ok(sub_resp) = client.get(&sub_url).send().await {
-        if sub_resp.status().is_success() {
-            if let Ok(sub_body) = sub_resp.text().await {
-                if let Ok(sub_data) = serde_json::from_str::<serde_json::Value>(&sub_body) {
-                    if let Some(sub_results) = sub_data.get("results").and_then(|r| r.as_array()) {
-                        let existing_ids: std::collections::HashSet<u64> =
-                            courses.iter().map(|c| c.id).collect();
-                        for c in parse_courses_from_results(sub_results) {
-                            if !existing_ids.contains(&c.id) {
-                                courses.push(c);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+        .map_err(|e| e.to_string())?;
 
     tracing::info!(
         "[udemy-api] found {} total courses via direct API",
@@ -292,6 +241,7 @@ mod tests {
             url: Some("/course/rust".into()),
             image_url: None,
             num_published_lectures: Some(10),
+            locale: None,
         }]);
         assert!(!should_fallback_to_webview(&courses_ok));
     }

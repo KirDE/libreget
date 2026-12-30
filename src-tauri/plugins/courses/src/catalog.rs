@@ -106,6 +106,15 @@ fn cookies_method(cmd: &str) -> LoginMethodConfig {
     }
 }
 
+fn hidden_field(key: &str, label: &str, placeholder: &str) -> ExtraFieldConfig {
+    ExtraFieldConfig {
+        key: key.to_string(),
+        label: label.to_string(),
+        placeholder: placeholder.to_string(),
+        field_type: "hidden".to_string(),
+    }
+}
+
 pub fn all_platforms() -> Vec<PlatformConfig> {
     vec![
         PlatformConfig {
@@ -114,7 +123,29 @@ pub fn all_platforms() -> Vec<PlatformConfig> {
             color: "#F04E23".to_string(),
             icon: "hotmart".to_string(),
             login_methods: vec![
-                creds_method("hotmart_login"),
+                LoginMethodConfig {
+                    method_type: "browser".to_string(),
+                    command: "hotmart_set_cookies".to_string(),
+                    extra_fields: vec![
+                        hidden_field("url", "Login URL", "https://consumer.hotmart.com/"),
+                        hidden_field(
+                            "cookie_domains",
+                            "Cookie Domains",
+                            ".hotmart.com,.sso.hotmart.com,.consumer.hotmart.com",
+                        ),
+                        hidden_field("success_url", "Success URL", "consumer.hotmart.com"),
+                        hidden_field(
+                            "wait_for_cookie",
+                            "Wait For Cookie",
+                            "oidc.user:*|hmVlcIntegration",
+                        ),
+                    ],
+                },
+                LoginMethodConfig {
+                    method_type: "cookies".to_string(),
+                    command: "hotmart_set_cookies".to_string(),
+                    extra_fields: vec![],
+                },
                 token_method("hotmart_login_token"),
             ],
             commands: PlatformCommandsConfig {
@@ -128,6 +159,7 @@ pub fn all_platforms() -> Vec<PlatformConfig> {
                 curriculum: None,
             },
             features: PlatformFeaturesConfig {
+                captcha_event: Some("hotmart-auth-captcha".to_string()),
                 item_subtitle_field: Some("price".to_string()),
                 ..Default::default()
             },
@@ -146,7 +178,7 @@ pub fn all_platforms() -> Vec<PlatformConfig> {
                 download: "start_udemy_course_download".to_string(),
                 cancel: Some("cancel_udemy_course_download".to_string()),
                 search: None,
-                curriculum: None,
+                curriculum: Some("udemy_get_curriculum".to_string()),
             },
             features: PlatformFeaturesConfig {
                 item_subtitle_field: Some("num_published_lectures".to_string()),

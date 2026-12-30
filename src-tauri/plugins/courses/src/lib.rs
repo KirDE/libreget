@@ -313,7 +313,50 @@ impl LibregetPlugin for CoursesPlugin {
                     dispatch_download!(commands::downloads::start_course_download)
                 }
                 "start_udemy_course_download" => {
-                    dispatch_download!(commands::udemy_downloads::start_udemy_course_download)
+                    let course_json = extract_payload(&args)?;
+                    let output_dir = extract_output_dir(&args);
+                    let chapter_filter: Option<String> = args
+                        .get("chapterFilter")
+                        .or_else(|| args.get("chapter_filter"))
+                        .and_then(|v| v.as_str())
+                        .map(|s| s.to_string());
+                    let section_ids: Option<Vec<u64>> =
+                        match args.get("sectionIds").or_else(|| args.get("section_ids")) {
+                            Some(v) if !v.is_null() => Some(
+                                serde_json::from_value(v.clone())
+                                    .map_err(|e| format!("invalid 'sectionIds': {}", e))?,
+                            ),
+                            _ => None,
+                        };
+                    let app_handle = app.ok_or_else(|| {
+                        "Tauri AppHandle not available on CoursesPlugin".to_string()
+                    })?;
+                    let res = commands::udemy_downloads::start_udemy_course_download(
+                        app_handle,
+                        wrap_state(&state),
+                        course_json,
+                        output_dir,
+                        chapter_filter,
+                        section_ids,
+                    )
+                    .await?;
+                    serde_json::to_value(res).map_err(|e| e.to_string())
+                }
+                "udemy_get_curriculum" => {
+                    let course_id: u64 = serde_json::from_value(
+                        args.get("course_id")
+                            .or(args.get("courseId"))
+                            .cloned()
+                            .ok_or_else(|| "missing 'course_id'".to_string())?,
+                    )
+                    .map_err(|e| e.to_string())?;
+                    let res = commands::udemy_downloads::udemy_get_curriculum(
+                        app,
+                        wrap_state(&state),
+                        course_id,
+                    )
+                    .await?;
+                    serde_json::to_value(res).map_err(|e| e.to_string())
                 }
                 "start_kiwify_course_download" => {
                     dispatch_download!(commands::kiwify::start_kiwify_course_download)
@@ -396,6 +439,17 @@ impl LibregetPlugin for CoursesPlugin {
                         commands::auth::hotmart_login_token(wrap_state(&state), token).await?;
                     serde_json::to_value(res).map_err(|e| e.to_string())
                 }
+                "hotmart_set_cookies" => {
+                    let cookies_val = args.get("cookies").ok_or("missing 'cookies'")?;
+                    let cookies_json = match cookies_val {
+                        serde_json::Value::String(s) => s.clone(),
+                        other => serde_json::to_string(other).map_err(|e| e.to_string())?,
+                    };
+                    let res =
+                        commands::auth::hotmart_set_cookies(wrap_state(&state), cookies_json)
+                            .await?;
+                    serde_json::to_value(res).map_err(|e| e.to_string())
+                }
 
                 _ => Err(format!("Unknown command: {}", command)),
             }
@@ -416,6 +470,7 @@ impl LibregetPlugin for CoursesPlugin {
             "hotmart_login_token".into(),
             "hotmart_logout".into(),
             "hotmart_refresh_courses".into(),
+            "hotmart_set_cookies".into(),
             "kiwify_check_session".into(),
             "kiwify_list_courses".into(),
             "kiwify_login".into(),
@@ -433,6 +488,7 @@ impl LibregetPlugin for CoursesPlugin {
             "start_skool_course_download".into(),
             "start_udemy_course_download".into(),
             "udemy_check_session".into(),
+            "udemy_get_curriculum".into(),
             "udemy_get_portal".into(),
             "udemy_list_courses".into(),
             "udemy_login".into(),
