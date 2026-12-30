@@ -3716,7 +3716,7 @@
       "section_clipboard_hotkeys": "Clipboard & hotkeys",
       "section_clipboard_hotkeys_desc": "Paste detection and global shortcuts.",
       "section_per_platform": "Per-platform options",
-      "section_per_platform_desc": "YouTube, courses, and Bilibili-specific settings.",
+      "section_per_platform_desc": "YouTube and Bilibili settings.",
       "download_attachments": "Download attachments",
       "download_attachments_desc": "Save course attachments alongside the downloaded lessons.",
       "download_descriptions": "Save descriptions",
@@ -3750,7 +3750,7 @@
       "bilibili_section": "Bilibili",
       "bilibili_container_label": "Output container",
       "bilibili_container_desc": "MKV for Hi-Res/Atmos; MP4 for compatibility.",
-      "bilibili_danmaku_label": "Download danmaku (弹幕)",
+      "bilibili_danmaku_label": "Download danmaku",
       "bilibili_danmaku_desc": "Save floating comments. Needs Bilibili login in Cookies.",
       "bilibili_danmaku_format_label": "Danmaku format",
       "bilibili_danmaku_format_desc": "XML: legacy. ASS: video overlay. JSON: raw.",
@@ -3953,7 +3953,7 @@
       "preview_title": "Preview",
       "preview_desc": "Real-time. Active theme is honored.",
       "preset_libreget_default_name": "LibreGet default",
-      "preset_libreget_default_desc": "Bricolage display, Inter body, Plex Mono. House standard.",
+      "preset_libreget_default_desc": "Bricolage display, Inter body, and Plex Mono.",
       "preset_notion_like_name": "Notion-like",
       "preset_notion_like_desc": "Inter for display and body.",
       "preset_compact_name": "Compact",
@@ -3961,7 +3961,7 @@
       "preset_reading_name": "Reading mode",
       "preset_reading_desc": "Bricolage + DM Sans, 1.7 line-height, 110% spacing.",
       "preset_tech_minimal_name": "Tech minimal",
-      "preset_tech_minimal_desc": "Plex Mono everywhere. Divisive. For devs who like it."
+      "preset_tech_minimal_desc": "Plex Mono across display, body, and code."
     },
     "proxy": {
       "title": "Proxy",
@@ -4060,7 +4060,7 @@
     },
     "bridge": {
       "title": "Browser extension",
-      "intro": "Pair the extension via localhost: paste endpoint and token, then Save.",
+      "intro": "Auto-pair with one click, or copy the endpoint and token into the extension.",
       "pair_label": "Pair the extension",
       "pair_hint": "One click auto-pairs the extension.",
       "pair": "Pair extension",

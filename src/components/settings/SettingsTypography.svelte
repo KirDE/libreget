@@ -186,8 +186,6 @@
 
 {#if settings}
   <section class="section">
-    <h5 class="section-title">{$t("settings.typography.section_title")}</h5>
-
     <div class="card">
       <div class="setting-row">
         <div class="setting-col">
@@ -242,7 +240,7 @@
       <div class="font-row">
         <label class="font-field">
           <span class="font-label">{$t("settings.typography.display_label")}</span>
-          <select value={typo.font_display} onchange={changeDisplay}>
+          <select class="select font-select" value={typo.font_display} onchange={changeDisplay}>
             {#each FONT_OPTIONS.filter((f) => f.family === "display" || f.family === "any") as opt (opt.value)}
               <option value={opt.value}>{opt.label}{opt.bundled ? "" : ` (${$t("settings.dependencies.system_font_suffix")})`}</option>
             {/each}
@@ -259,7 +257,7 @@
       <div class="font-row">
         <label class="font-field">
           <span class="font-label">{$t("settings.typography.body_label")}</span>
-          <select value={typo.font_body} onchange={changeBody}>
+          <select class="select font-select" value={typo.font_body} onchange={changeBody}>
             {#each FONT_OPTIONS.filter((f) => f.family !== "mono") as opt (opt.value)}
               <option value={opt.value}>{opt.label}{opt.bundled ? "" : ` (${$t("settings.dependencies.system_font_suffix")})`}</option>
             {/each}
@@ -276,7 +274,7 @@
       <div class="font-row">
         <label class="font-field">
           <span class="font-label">{$t("settings.typography.mono_label")}</span>
-          <select value={typo.font_mono} onchange={changeMono}>
+          <select class="select font-select" value={typo.font_mono} onchange={changeMono}>
             {#each FONT_OPTIONS as opt (opt.value)}
               <option value={opt.value}>{opt.label}{opt.bundled ? "" : ` (${$t("settings.dependencies.system_font_suffix")})`}</option>
             {/each}
@@ -359,19 +357,19 @@
         </div>
       </div>
       <div class="preview-pane">
-        <h1 class="preview-h1">Aula 03 · Anatomia do coração</h1>
-        <h2 class="preview-h2">Conceitos chave</h2>
+        <h1 class="preview-h1">Lesson 3 · Heart anatomy</h1>
+        <h2 class="preview-h2">Key concepts</h2>
         <p class="preview-body">
-          O coração tem <a class="preview-link">[[câmaras cardíacas]]</a>
-          divididas em átrios e ventrículos. O ventrículo esquerdo é mais musculoso
-          porque bombeia sangue contra a resistência sistêmica.
+          The heart has <a class="preview-link">[[four chambers]]</a>
+          divided into atria and ventricles. The left ventricle is thicker
+          because it pumps blood against systemic resistance.
         </p>
         <ul class="preview-list">
-          <li>Átrio direito recebe sangue venoso da veia cava.</li>
-          <li>Ventrículo esquerdo bombeia para a aorta.</li>
+          <li>The right atrium receives venous blood from the vena cava.</li>
+          <li>The left ventricle pumps blood into the aorta.</li>
         </ul>
-        <pre class="preview-code"><code>{`def calcular_fc_max(idade: int) -> int:
-    return 220 - idade`}</code></pre>
+        <pre class="preview-code"><code>{`def max_heart_rate(age: int) -> int:
+    return 220 - age`}</code></pre>
         <p class="preview-props">
           <span class="prop">status:: <strong>TODO</strong></span>
           <span class="prop">deadline:: 2026-05-12</span>
@@ -384,9 +382,15 @@
 <style>
   .presets-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 8px;
     margin-top: 8px;
+    padding-bottom: 10px;
+  }
+  @media (max-width: 780px) {
+    .presets-grid {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
   }
   .preset-card {
     display: flex;
@@ -438,12 +442,11 @@
     display: grid;
     grid-template-columns: 240px 1fr;
     gap: 16px;
-    align-items: center;
-    padding: 10px 0;
-    border-top: none;
+    align-items: end;
+    padding: 8px 0;
   }
-  .font-row:first-of-type {
-    border-top: 0;
+  .font-row:last-of-type {
+    padding-bottom: 12px;
   }
   .font-field {
     display: flex;
@@ -451,23 +454,17 @@
     gap: 4px;
   }
   .font-label {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: color-mix(in oklab, currentColor 60%, transparent);
-    font-weight: 600;
+    font-size: 12px;
+    color: var(--text-dim);
+    font-weight: 500;
   }
-  .font-field select {
-    padding: 6px 8px;
-    border: none;
-    border-radius: 6px;
-    background: var(--bg);
-    color: inherit;
-    font: inherit;
-    font-size: 13px;
+  .font-field .font-select {
+    width: 100%;
+    max-width: 100%;
   }
   .font-sample {
     font-size: 15px;
+    line-height: var(--control-h);
     color: color-mix(in oklab, currentColor 85%, transparent);
     overflow: hidden;
     text-overflow: ellipsis;

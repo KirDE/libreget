@@ -123,7 +123,7 @@
       <div class="setting-row">
         <div class="setting-col">
           <span class="setting-label">Official repository</span>
-          <span class="setting-path">v0.4.5 releases, source code, and standalone install zips.</span>
+          <span class="setting-path">v0.4.7 releases, source code, and standalone install zips.</span>
         </div>
         <a
           class="button"
@@ -139,9 +139,7 @@
 
   {#if deps.length > 0}
     <section class="section">
-      <div class="settings-section-head section-title">
-        <h5 class="section-title">{$t('settings.dependencies.title')}</h5>
-      </div>
+      <h5 class="section-title">{$t('settings.dependencies.title')}</h5>
       <div class="deps-table-wrap">
         <table class="deps-table">
           <thead>
@@ -177,21 +175,21 @@
   <div class="overlay" role="presentation" onclick={(e) => { if (e.target === e.currentTarget) closeInstall(); }}>
     <div class="dialog" role="dialog" aria-modal="true">
       <header class="head">
-        <h3>Instalar / Atualizar extensão — {browserLabel(installModal.browser)}</h3>
-        <button class="close" onclick={closeInstall} aria-label="fechar">×</button>
+        <h3>{$t("settings.browser_ext.update_install")}: {browserLabel(installModal.browser)}</h3>
+        <button class="close" onclick={closeInstall} aria-label={$t("common.close") as string}>×</button>
       </header>
       <div class="body">
-        <p>A extensão foi extraída para:</p>
+        <p>Extension extracted to:</p>
         <code class="path">{installModal.path}</code>
-        <button class="button" onclick={() => openFolder(installModal!.path)}>Abrir pasta</button>
-        <h4>Como instalar / atualizar</h4>
+        <button class="button" onclick={() => openFolder(installModal!.path)}>Open folder</button>
+        <h4>How to install or update</h4>
         <p class="hint">{installModal.hint}</p>
         <p class="hint small">
-          Se a extensão já está instalada, clique em "Recarregar" no <code>{installModal.browser === 'firefox' ? 'about:debugging' : 'chrome://extensions'}</code> apontando pra essa pasta — ou remova a antiga e adicione a nova.
+          If the extension is already installed, click Reload in <code>{installModal.browser === 'firefox' ? 'about:debugging' : 'chrome://extensions'}</code> for this folder, or remove the old copy and add the new one.
         </p>
       </div>
       <footer class="foot">
-        <button class="button" onclick={closeInstall}>Fechar</button>
+        <button class="button" onclick={closeInstall}>{$t("common.close")}</button>
       </footer>
     </div>
   </div>

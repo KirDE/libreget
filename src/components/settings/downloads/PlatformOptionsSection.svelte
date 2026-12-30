@@ -201,7 +201,7 @@
           <span class="setting-label">{$t('settings.download.bilibili_naming_label')}</span>
           <span class="setting-path">{$t('settings.download.bilibili_naming_desc')}</span>
         </div>
-        <button type="button" class="ghost-btn" onclick={() => (namingTemplatesOpen = !namingTemplatesOpen)}>
+        <button type="button" class="button" onclick={() => (namingTemplatesOpen = !namingTemplatesOpen)}>
           {namingTemplatesOpen ? $t('settings.download.bilibili_naming_hide') : $t('settings.download.bilibili_naming_edit')}
         </button>
       </div>
@@ -236,7 +236,7 @@
           <span class="setting-label">{$t('settings.download.bilibili_cdn_label')}</span>
           <span class="setting-path">{$t('settings.download.bilibili_cdn_desc')}</span>
         </div>
-        <button type="button" class="ghost-btn" onclick={() => (cdnOpen = !cdnOpen)}>
+        <button type="button" class="button" onclick={() => (cdnOpen = !cdnOpen)}>
           {cdnOpen ? $t('settings.download.bilibili_naming_hide') : $t('settings.download.bilibili_naming_edit')}
         </button>
       </div>

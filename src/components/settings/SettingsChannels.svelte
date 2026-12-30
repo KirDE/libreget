@@ -190,6 +190,7 @@
     display: flex;
     gap: 8px;
     width: 100%;
+    padding-top: var(--space-3);
   }
 
   .add-row .input-text {
@@ -199,6 +200,7 @@
 
   .add-btn {
     flex-shrink: 0;
+    height: var(--control-h);
     padding: 0 16px;
     border: none;
     border-radius: var(--border-radius);
@@ -216,6 +218,7 @@
   .add-hint {
     display: block;
     margin-top: 8px;
+    padding-bottom: var(--space-3);
   }
 
   .empty {

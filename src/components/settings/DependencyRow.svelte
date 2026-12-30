@@ -358,10 +358,11 @@
     font-weight: 600;
   }
   .deps-status-group {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    align-items: flex-start;
+    display: inline-flex;
+    flex-direction: row;
+    gap: 5px;
+    align-items: center;
+    flex-wrap: nowrap;
   }
   .deps-status-ok {
     background: color-mix(in srgb, var(--success) 18%, transparent);

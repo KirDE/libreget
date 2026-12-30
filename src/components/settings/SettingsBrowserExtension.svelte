@@ -123,9 +123,8 @@
 
 <section class="section">
   <h5 class="section-title">{$t("settings.bridge.title")}</h5>
+  <p class="bridge-intro">{$t("settings.bridge.intro")}</p>
   <div class="card">
-    <p class="bridge-intro">{$t("settings.bridge.intro")}</p>
-
     {#if loading}
       <div class="setting-row">
         <span class="setting-label">{$t("common.loading")}</span>
@@ -217,7 +216,7 @@
       <div class="setting-row">
         <div class="setting-col">
           <span class="setting-label">Official repository</span>
-          <span class="setting-hint">Download release zips (v0.4.5), report issues, or inspect source code.</span>
+          <span class="setting-hint">Download release zips (v0.4.7), report issues, or inspect source code.</span>
         </div>
         <a
           class="bridge-action"
