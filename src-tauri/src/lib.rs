@@ -892,8 +892,6 @@ pub fn run() {
             commands::bilibili_auth::bilibili_preview_info,
             commands::bilibili_auth::bilibili_webview_login,
             commands::browser_extension::browser_extension_status,
-            commands::browser_extension::browser_extension_export,
-            commands::browser_extension::browser_extension_open_folder,
             cookies::commands::cookies_list,
             cookies::commands::cookies_read,
             cookies::commands::cookies_import,

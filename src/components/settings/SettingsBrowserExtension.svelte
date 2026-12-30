@@ -216,7 +216,7 @@
       <div class="setting-row">
         <div class="setting-col">
           <span class="setting-label">Official repository</span>
-          <span class="setting-hint">Download release zips (v0.4.7), report issues, or inspect source code.</span>
+          <span class="setting-hint">Latest releases, source code, and standalone install zips.</span>
         </div>
         <a
           class="bridge-action"

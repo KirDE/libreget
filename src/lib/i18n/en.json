@@ -3837,7 +3837,7 @@
     },
     "browser_ext": {
       "title": "Browser extension",
-      "description": "Sends cookies and URLs to LibreGet. Extract and install manually.",
+      "description": "Install from your browser's store for automatic updates.",
       "bundled_version": "Bundled version: v{{version}}",
       "extracting": "Extracting…",
       "update_install": "Update / Install",

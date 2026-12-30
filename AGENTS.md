@@ -9,7 +9,7 @@ Welcome to LibreGet. This file serves as the definitive reference and operating 
 - **Desktop Framework**: Tauri v2 (`src-tauri/`) with Rust 1.97.0.
 - **Frontend**: SvelteKit / Svelte 5 (`src/`) powered by Vite.
 - **Embedded Plugins**: Statically linked core plugins (`courses`, `telegram`, `convert`) in `src-tauri/plugins/`.
-- **Companion Browser Extension**: `browser-extension/chrome/`.
+- **Companion Browser Extension**: Maintained separately at `OpenSelena/libreget-extension` (linked from Settings via store and release URLs).
 
 ---
 

@@ -9,9 +9,9 @@
 //! with the right name, the right extension and no way to play it. Reading the
 //! first bytes tells the two apart before we hand the file to the user.
 //!
-//! The mirror of this module lives in `browser-extension/chrome/src/
-//! media-signature.js`; the check order and the masks below are deliberately
-//! identical on both sides, so keep them in sync.
+//! The mirror of this module lives in `OpenSelena/libreget-extension`
+//! (`chrome/src/media-signature.js`); the check order and the masks below are
+//! deliberately identical on both sides, so keep them in sync.
 
 /// Container formats we can recognise from their first bytes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -36,7 +36,7 @@ To report a vulnerability responsibly:
 ### In scope
 
 - The LibreGet desktop application (`src-tauri/` and `src/`), `libreget-cli`, and the local MCP server
-- The companion browser extension (`browser-extension/`) and local bridge (`127.0.0.1:47720–47729`)
+- The companion browser extension (`OpenSelena/libreget-extension`) and local bridge (`127.0.0.1:47720–47729`)
 - Embedded core plugins (`courses`, `telegram`, `convert`)
 - The updater and signature verification, as well as how LibreGet downloads and verifies managed external tools (`yt-dlp`, `FFmpeg`, `gallery-dl`, `aria2`)
 

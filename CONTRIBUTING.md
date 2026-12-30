@@ -54,7 +54,6 @@ pnpm tauri dev
 - `src-tauri/libreget-core/`: Shared Rust engine (`libreget-core`): extractors in `src/platforms/`, tool backends in `src/core/tools/`, downloader/yt-dlp/FFmpeg wrappers in `src/core/`, and `desktop` / `mobile` Cargo features.
 - `src-tauri/libreget-cli/`: Standalone `libreget-cli` binary (`download`, `info`, `batch`, `search`, `archive`, and `import-cookies` subcommands, with global `--json` and `--proxy` flags).
 - `src-tauri/libreget-plugin-sdk/` & `src-tauri/plugins/`: Plugin SDK trait/ABI (`ABI_VERSION = 3` + `libreget_plugin_build_info` rustc fingerprint check), statically linked plugins (`convert`, `telegram`, `courses`), and local `[patch.crates-io]` `grammers-session`. Built-ins register via `PluginManager::register_builtin` in [src-tauri/src/lib.rs](src-tauri/src/lib.rs).
-- `browser-extension/`: Manifest V3 Chrome (`chrome/`) and Firefox (`firefox/`) extensions bundled by `src-tauri/tauri.conf.json`. Edit shared files (`src/`, `pages/`, `popup/`, `_locales/`, `icons/`) in `browser-extension/chrome/`, sync to `firefox/` with `pnpm extension:sync` (`manifest.json` stays per-browser), and package Chrome Web Store zips with `node browser-extension/chrome/scripts/package.mjs`.
 - `flatpak/`: Flatpak manifest (`com.openselena.libreget.yml`), desktop entry, offline dependency manifests, and AppStream metadata (`com.openselena.libreget.metainfo.xml`).
 - `scripts/`: UI lint (`lint-ui.mjs`), accessibility and contrast audits (`a11y-audit.mjs`, `contrast-audit.mjs`), Clippy baseline (`clippy-baseline.mjs`), i18n keygen and locale sync (`generate-i18n-keys.js`, `sync-locales.mjs`), smoke runner (`smoke-test.mjs`), UI screenshot capture (`shots.mjs`), WAL crash fixture (`wal-kill9.py`), Linux AppImage helpers (`linux/`), and release version bumps (`bump-version.js`).
 
@@ -66,14 +65,12 @@ Target **`dev`** for all pull requests. Pushes and PRs against `dev` run GitHub 
 
 Run the checks covering the areas you changed before pushing:
 
-### Frontend, i18n, and browser extension
+### Frontend and i18n
 
 ```bash
 pnpm check                 # svelte-kit sync + svelte-check
 pnpm test                  # Vitest suite (src/**/*.test.ts in Node)
 pnpm check:i18n            # strict check that all 12 locales in src/lib/i18n/ match en.json
-pnpm extension:sync        # sync shared files from browser-extension/chrome/ to firefox/
-node --test browser-extension/chrome/tests/*.test.mjs
 ```
 
 - When adding or renaming translation keys in `src/lib/i18n/en.json`, run `pnpm generate:i18n-keys` and commit `src/lib/i18n/keys.ts` (CI fails `git diff --exit-code -- src/lib/i18n/keys.ts` if stale). `node scripts/sync-locales.mjs --check` verifies locale key parity without writing.
