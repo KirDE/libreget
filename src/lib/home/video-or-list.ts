@@ -18,3 +18,9 @@ export function videoOrListLink(raw: string): VideoOrListLink | null {
   if (!videoId || !listId) return null;
   return { videoId, listId, isMix: /^RD/.test(listId) };
 }
+
+export function canonicalPlaylistUrl(raw: string): string {
+  const link = videoOrListLink(raw);
+  if (!link || link.isMix) return raw;
+  return `https://www.youtube.com/playlist?list=${encodeURIComponent(link.listId)}`;
+}

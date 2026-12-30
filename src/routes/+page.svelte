@@ -19,7 +19,7 @@
   import HomeUrlBar from "$components/home/HomeUrlBar.svelte";
   import HomeInspector from "$components/home/HomeInspector.svelte";
   import VideoOrListChoice from "$components/home/VideoOrListChoice.svelte";
-  import { videoOrListLink } from "$lib/home/video-or-list";
+  import { canonicalPlaylistUrl, videoOrListLink } from "$lib/home/video-or-list";
   import {
     type LibreState,
     type PlatformInfo,
@@ -535,7 +535,7 @@
   function chooseVideoOrList(next: "video" | "list") {
     listChoice = next;
     if (next === "list" && playlistEntries.length === 0 && !playlistLoading) {
-      loadPlaylistEntries(url.trim());
+      loadPlaylistEntries(canonicalPlaylistUrl(url.trim()));
     }
   }
 
@@ -762,7 +762,7 @@
       outputDir = selected as string;
     }
 
-    const currentUrl = url.trim();
+    const currentUrl = isPlaylist ? canonicalPlaylistUrl(url.trim()) : url.trim();
     const platform = info.platform;
 
     // B40: a regra do usuário decide antes de a gente perguntar de novo. Só
