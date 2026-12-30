@@ -24,7 +24,6 @@ pub mod kajabi;
 pub mod kirvano;
 pub mod kiwify;
 pub mod masterclass;
-pub mod matematicaprapassar;
 pub mod medcel;
 pub mod medcof;
 pub mod medway;
