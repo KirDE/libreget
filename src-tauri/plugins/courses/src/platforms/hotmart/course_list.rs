@@ -120,7 +120,10 @@ pub struct ProductDetails {
 }
 
 pub fn parse_product_details(body: &Value) -> ProductDetails {
-    let product = body.get("product").filter(|p| p.is_object()).unwrap_or(body);
+    let product = body
+        .get("product")
+        .filter(|p| p.is_object())
+        .unwrap_or(body);
     let price = body
         .get("purchases")
         .and_then(|p| p.as_array())

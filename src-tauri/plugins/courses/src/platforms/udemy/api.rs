@@ -406,7 +406,10 @@ pub fn asset_type_of(asset: &serde_json::Value) -> String {
 
 pub fn video_asset_is_drm_only(a: &serde_json::Value) -> bool {
     let has_stream_urls = a.get("stream_urls").map(|v| !v.is_null()).unwrap_or(false);
-    let has_media_sources = a.get("media_sources").map(|v| !v.is_null()).unwrap_or(false);
+    let has_media_sources = a
+        .get("media_sources")
+        .map(|v| !v.is_null())
+        .unwrap_or(false);
     if has_stream_urls || !has_media_sources {
         return false;
     }

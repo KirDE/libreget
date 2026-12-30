@@ -691,11 +691,7 @@ impl UdemyDownloader {
             .unwrap_or("")
             .trim()
             .to_lowercase();
-        let course_prefix = course_locale_lc
-            .split('_')
-            .next()
-            .unwrap_or("")
-            .to_string();
+        let course_prefix = course_locale_lc.split('_').next().unwrap_or("").to_string();
 
         let mut chosen: Option<usize> = None;
         if !wanted.is_empty() {
@@ -832,20 +828,24 @@ impl UdemyDownloader {
             return (0, VideoOutcome::AlreadyPresent);
         }
 
-        let refreshed =
-            match api::get_fresh_lecture_asset(session, &session.portal_name, course_id, lecture_id)
-                .await
-            {
-                Ok(fresh) => Some(fresh),
-                Err(e) => {
-                    tracing::warn!(
-                        "[udemy] could not refresh media URLs for '{}', using curriculum data: {}",
-                        title,
-                        e
-                    );
-                    None
-                }
-            };
+        let refreshed = match api::get_fresh_lecture_asset(
+            session,
+            &session.portal_name,
+            course_id,
+            lecture_id,
+        )
+        .await
+        {
+            Ok(fresh) => Some(fresh),
+            Err(e) => {
+                tracing::warn!(
+                    "[udemy] could not refresh media URLs for '{}', using curriculum data: {}",
+                    title,
+                    e
+                );
+                None
+            }
+        };
         let asset = refreshed.as_ref().unwrap_or(asset);
 
         let drm_signaled = asset
@@ -911,7 +911,8 @@ impl UdemyDownloader {
             if prefer_hls(direct.as_ref().map(|d| d.height), self.target_quality) {
                 match self.peek_hls_max_height(&hls_src.url).await {
                     Some(max_h) => {
-                        let beats_direct = direct.as_ref().map(|d| max_h > d.height).unwrap_or(true);
+                        let beats_direct =
+                            direct.as_ref().map(|d| max_h > d.height).unwrap_or(true);
                         if beats_direct {
                             tracing::info!(
                                 "[udemy] '{}': requested {}, using HLS (up to {}p) over direct mp4 ({})",
@@ -1339,7 +1340,11 @@ fn map_video_download_error(e: &anyhow::Error, title: &str, drm_signaled: bool) 
     }
 
     if drm_signaled {
-        tracing::warn!("[udemy] DRM-protected lecture skipped: '{}' ({})", title, msg);
+        tracing::warn!(
+            "[udemy] DRM-protected lecture skipped: '{}' ({})",
+            title,
+            msg
+        );
         return VideoOutcome::Drm;
     }
 
@@ -1753,10 +1758,23 @@ mod tests {
 
     #[test]
     fn pick_direct_closest_prefers_not_lower_on_ties() {
-        let sources = vec![src("a", 480, false), src("b", 720, false), src("h", 0, true)];
-        assert_eq!(pick_direct(&sources, Some(1080)).map(|s| s.height), Some(720));
-        assert_eq!(pick_direct(&sources, Some(600)).map(|s| s.height), Some(720));
-        assert_eq!(pick_direct(&sources, Some(360)).map(|s| s.height), Some(480));
+        let sources = vec![
+            src("a", 480, false),
+            src("b", 720, false),
+            src("h", 0, true),
+        ];
+        assert_eq!(
+            pick_direct(&sources, Some(1080)).map(|s| s.height),
+            Some(720)
+        );
+        assert_eq!(
+            pick_direct(&sources, Some(600)).map(|s| s.height),
+            Some(720)
+        );
+        assert_eq!(
+            pick_direct(&sources, Some(360)).map(|s| s.height),
+            Some(480)
+        );
         assert_eq!(pick_direct(&sources, None).map(|s| s.height), Some(720));
         assert_eq!(pick_direct(&[src("h", 0, true)], None), None);
     }

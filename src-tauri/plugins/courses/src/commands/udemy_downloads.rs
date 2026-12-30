@@ -155,14 +155,20 @@ pub async fn udemy_get_curriculum(
             );
             let api_webview = state.udemy_api_webview.clone();
             let result_store = state.udemy_api_result.clone();
-            fetch_curriculum_via_webview(&app_handle, &api_webview, &result_store, course_id, &portal)
-                .await
-                .map_err(|e2| {
-                    format!(
-                        "Failed to fetch curriculum: {} (direct API error: {})",
-                        e2, e
-                    )
-                })?
+            fetch_curriculum_via_webview(
+                &app_handle,
+                &api_webview,
+                &result_store,
+                course_id,
+                &portal,
+            )
+            .await
+            .map_err(|e2| {
+                format!(
+                    "Failed to fetch curriculum: {} (direct API error: {})",
+                    e2, e
+                )
+            })?
         }
     };
     Ok(api::summarize_curriculum(&curriculum))
@@ -261,7 +267,10 @@ pub async fn start_udemy_course_download(
             .collect();
         if !unknown.is_empty() {
             active.lock().await.remove(&course_id);
-            return Err(format!("unknown section ids for this course: {:?}", unknown));
+            return Err(format!(
+                "unknown section ids for this course: {:?}",
+                unknown
+            ));
         }
         tracing::info!(
             "[udemy] downloading {} of {} sections",

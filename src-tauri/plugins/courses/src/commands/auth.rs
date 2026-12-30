@@ -33,7 +33,10 @@ async fn reset_state(state: &tauri::State<'_, CoursesState>) {
     *state.courses_cache.lock().await = None;
 }
 
-async fn install_session(state: &tauri::State<'_, CoursesState>, session: HotmartSession) -> String {
+async fn install_session(
+    state: &tauri::State<'_, CoursesState>,
+    session: HotmartSession,
+) -> String {
     let email = session.email.clone();
     let _ = save_session(&session).await;
     *state.hotmart_session.lock().await = Some(session);
@@ -177,7 +180,10 @@ pub async fn hotmart_check_session(
         let validated_at = state.session_validated_at.lock().await;
         if let Some(at) = *validated_at {
             if at.elapsed() < SESSION_COOLDOWN {
-                tracing::info!("[hotmart] check_session: cooldown active, returning {}", email);
+                tracing::info!(
+                    "[hotmart] check_session: cooldown active, returning {}",
+                    email
+                );
                 return Ok(email);
             }
         }
@@ -216,7 +222,10 @@ pub async fn hotmart_check_session(
             Ok(email)
         }
         Err(e) => {
-            tracing::warn!("[hotmart] check_session: {}; trying to renew through SSO", e);
+            tracing::warn!(
+                "[hotmart] check_session: {}; trying to renew through SSO",
+                e
+            );
             match renew_session(&session).await {
                 Ok(renewed) => Ok(install_session(&state, renewed).await),
                 Err(renew_err) => {
@@ -370,7 +379,12 @@ pub async fn hotmart_set_cookies(
 
     let (kind, profile) = validate_token(&session.client, &session.token)
         .await
-        .map_err(|e| format!("Token validation failed: {} - the session may be expired", e))?;
+        .map_err(|e| {
+            format!(
+                "Token validation failed: {} - the session may be expired",
+                e
+            )
+        })?;
     tracing::info!("[hotmart] token validation: accepted as {:?}", kind);
 
     session.email = profile

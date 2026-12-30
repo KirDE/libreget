@@ -445,9 +445,8 @@ impl LibregetPlugin for CoursesPlugin {
                         serde_json::Value::String(s) => s.clone(),
                         other => serde_json::to_string(other).map_err(|e| e.to_string())?,
                     };
-                    let res =
-                        commands::auth::hotmart_set_cookies(wrap_state(&state), cookies_json)
-                            .await?;
+                    let res = commands::auth::hotmart_set_cookies(wrap_state(&state), cookies_json)
+                        .await?;
                     serde_json::to_value(res).map_err(|e| e.to_string())
                 }
 

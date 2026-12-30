@@ -364,11 +364,10 @@ mod tests {
             "st"
         )
         .is_none());
-        assert!(code_from_redirect(
-            "https://evil.example/auth/login?code=OC-9&state=st",
-            "st"
-        )
-        .is_none());
+        assert!(
+            code_from_redirect("https://evil.example/auth/login?code=OC-9&state=st", "st")
+                .is_none()
+        );
         assert!(code_from_redirect("https://sso.hotmart.com/login?service=x", "st").is_none());
     }
 }
