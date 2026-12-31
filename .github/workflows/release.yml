@@ -44,12 +44,15 @@ jobs:
     runs-on: ${{ matrix.platform }}
     env:
       SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+      # Temporary bypass while SignPath final reviewer is on leave (400 invalid signing policy).
+      # Set back to 'false' once release-signing is active again.
+      ALLOW_UNSIGNED_WINDOWS: 'true'
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Require SignPath token (Windows release)
-        if: matrix.platform == 'windows-latest'
+        if: matrix.platform == 'windows-latest' && env.ALLOW_UNSIGNED_WINDOWS != 'true'
         shell: bash
         run: |
           if [ -z "${SIGNPATH_API_TOKEN:-}" ]; then
@@ -196,7 +199,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Sign Windows NSIS installer via SignPath
-        if: matrix.platform == 'windows-latest' && env.SIGNPATH_API_TOKEN != '' && steps.upload-unsigned-setup.outputs.artifact-id != ''
+        if: matrix.platform == 'windows-latest' && env.ALLOW_UNSIGNED_WINDOWS != 'true' && env.SIGNPATH_API_TOKEN != '' && steps.upload-unsigned-setup.outputs.artifact-id != ''
         uses: SignPath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -213,7 +216,13 @@ jobs:
         shell: pwsh
         run: |
           $SIGNED_SETUP = Get-ChildItem "src-tauri/target/release/bundle/nsis-signed" -Filter "*.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $SIGNED_SETUP) { throw "No signed Windows installer found in nsis-signed directory; refusing to publish unsigned installer." }
+          if (-not $SIGNED_SETUP) {
+            if ($env:ALLOW_UNSIGNED_WINDOWS -eq 'true') {
+              Write-Host "::warning::ALLOW_UNSIGNED_WINDOWS=true: publishing unsigned Windows installer while SignPath signing policy is pending."
+              exit 0
+            }
+            throw "No signed Windows installer found in nsis-signed directory; refusing to publish unsigned installer."
+          }
           $SIG = Get-AuthenticodeSignature $SIGNED_SETUP.FullName
           Write-Host "Installer Authenticode status: $($SIG.Status) ($($SIGNED_SETUP.FullName))"
           if ($SIG.Status -eq 'Valid') {
@@ -223,7 +232,7 @@ jobs:
           }
 
       - name: Publish signed Windows installer to release
-        if: matrix.platform == 'windows-latest' && env.SIGNPATH_API_TOKEN != ''
+        if: matrix.platform == 'windows-latest' && (env.SIGNPATH_API_TOKEN != '' || env.ALLOW_UNSIGNED_WINDOWS == 'true')
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
@@ -243,6 +252,20 @@ jobs:
             }
             gh release upload $TAG $SIGNED_SETUP.FullName --repo ${{ github.repository }} --clobber
             Write-Host "Successfully published signed installer to release $TAG"
+          } elseif ($env:ALLOW_UNSIGNED_WINDOWS -eq 'true') {
+            $UNSIGNED_SETUP = Get-ChildItem "src-tauri/target/release/bundle/nsis" -Filter "*-setup.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+            if (-not $UNSIGNED_SETUP) { throw "No Windows setup installer found in nsis directory." }
+            Write-Host "::warning::Uploading unsigned Windows installer: $($UNSIGNED_SETUP.FullName)"
+            $SIG_FILE = "$($UNSIGNED_SETUP.FullName).sig"
+            if (-not (Test-Path $SIG_FILE) -and $env:TAURI_SIGNING_PRIVATE_KEY) {
+              Write-Host "Signing updater signature for unsigned installer..."
+              pnpm tauri signer sign $UNSIGNED_SETUP.FullName
+            }
+            if (Test-Path $SIG_FILE) {
+              gh release upload $TAG $SIG_FILE --repo ${{ github.repository }} --clobber
+            }
+            gh release upload $TAG $UNSIGNED_SETUP.FullName --repo ${{ github.repository }} --clobber
+            Write-Host "Successfully published unsigned installer to release $TAG"
           } else {
             throw "No signed installer found in nsis-signed directory; refusing to publish unsigned installer."
           }
@@ -258,7 +281,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Sign Windows portable binary via SignPath
-        if: matrix.platform == 'windows-latest' && env.SIGNPATH_API_TOKEN != '' && steps.upload-unsigned-portable.outputs.artifact-id != ''
+        if: matrix.platform == 'windows-latest' && env.ALLOW_UNSIGNED_WINDOWS != 'true' && env.SIGNPATH_API_TOKEN != '' && steps.upload-unsigned-portable.outputs.artifact-id != ''
         uses: SignPath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -275,7 +298,13 @@ jobs:
         shell: pwsh
         run: |
           $SIGNED_PORTABLE = Get-ChildItem "src-tauri/target/release/portable-signed" -Filter "*.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $SIGNED_PORTABLE) { throw "No signed Windows portable binary found in portable-signed directory; refusing to upload unsigned portable binary." }
+          if (-not $SIGNED_PORTABLE) {
+            if ($env:ALLOW_UNSIGNED_WINDOWS -eq 'true') {
+              Write-Host "::warning::ALLOW_UNSIGNED_WINDOWS=true: publishing unsigned Windows portable binary while SignPath signing policy is pending."
+              exit 0
+            }
+            throw "No signed Windows portable binary found in portable-signed directory; refusing to upload unsigned portable binary."
+          }
           $SIG = Get-AuthenticodeSignature $SIGNED_PORTABLE.FullName
           Write-Host "Portable Authenticode status: $($SIG.Status) ($($SIGNED_PORTABLE.FullName))"
           if ($SIG.Status -eq 'Valid') {
@@ -292,11 +321,17 @@ jobs:
           $TAG = "${{ github.ref_name }}"
           $VERSION = $TAG -replace '^v', ''
           $SIGNED_PORTABLE = Get-ChildItem "src-tauri/target/release/portable-signed" -Filter "*.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $SIGNED_PORTABLE) { throw "No signed Windows portable binary found in portable-signed directory; refusing to upload unsigned portable binary." }
-          $SRC = $SIGNED_PORTABLE.FullName
+          if ($SIGNED_PORTABLE) {
+            $SRC = $SIGNED_PORTABLE.FullName
+            Write-Host "Uploading signed portable binary from $SRC..."
+          } elseif ($env:ALLOW_UNSIGNED_WINDOWS -eq 'true') {
+            $SRC = "src-tauri/target/release/libreget.exe"
+            Write-Host "::warning::Uploading unsigned portable binary from $SRC..."
+          } else {
+            throw "No signed Windows portable binary found in portable-signed directory; refusing to upload unsigned portable binary."
+          }
           $DEST = "libreget_${VERSION}_x64-portable.exe"
-          if (-not (Test-Path $SRC)) { throw "Signed portable binary not found: $SRC" }
-          Write-Host "Uploading signed portable binary from $SRC to $DEST..."
+          if (-not (Test-Path $SRC)) { throw "Portable binary not found: $SRC" }
           Copy-Item $SRC $DEST
           gh release upload $TAG $DEST --repo ${{ github.repository }} --clobber
         shell: pwsh
