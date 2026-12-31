@@ -11,7 +11,7 @@
 //!
 //! Endpoints:
 //!
-//! * `GET  /v1/health`  — unauthenticated; returns `{ ok, version }` so the
+//! * `GET  /v1/health`  - unauthenticated; returns `{ ok, service, version }` so the
 //!                         extension can detect that the app is running.
 //! * `POST /v1/enqueue` — authenticated; same payload as the legacy native
 //!                         host accepted (`ExtensionPayload`). Validates the
@@ -372,6 +372,7 @@ pub struct BridgeState {
 #[derive(Debug, Serialize)]
 struct HealthResponse {
     ok: bool,
+    service: &'static str,
     version: &'static str,
 }
 
@@ -761,14 +762,20 @@ pub async fn spawn(app: AppHandle) {
         mcp_token: Arc::new(mcp_token),
     };
 
-    // Per-route CORS: extension routes get a scoped predicate; slides get
-    // the Google Slides origin; `/mcp`, `/v1/pair` and `/media/{token}` get
-    // no permissive CORS at all.
+    // Per-route CORS: extension routes get a scoped predicate; `/v1/pair` gets
+    // its own stricter extension-only predicate; slides get Google Slides;
+    // `/mcp` and `/media/{token}` get no CORS layer at all.
     let extension_cors = CorsLayer::new()
         .allow_origin(AllowOrigin::predicate(|origin, _| {
             origin.to_str().map(is_allowed_cors_origin).unwrap_or(false)
         }))
         .allow_methods([Method::GET, Method::POST, Method::OPTIONS])
+        .allow_headers(Any);
+    let pair_cors = CorsLayer::new()
+        .allow_origin(AllowOrigin::predicate(|origin, _| {
+            origin.to_str().map(is_allowed_pair_origin).unwrap_or(false)
+        }))
+        .allow_methods([Method::POST, Method::OPTIONS])
         .allow_headers(Any);
     let slides_cors = CorsLayer::new()
         .allow_origin(AllowOrigin::predicate(|origin, _| {
@@ -809,10 +816,12 @@ pub async fn spawn(app: AppHandle) {
         )
         .layer(slides_cors);
 
+    let pair_router = Router::new().route("/v1/pair", post(pair)).layer(pair_cors);
+
     let router = Router::new()
         .merge(extension_router)
+        .merge(pair_router)
         .merge(slides_router)
-        .route("/v1/pair", post(pair))
         .route("/media/{token}", get(media_stream))
         .route(
             "/mcp",
@@ -864,6 +873,7 @@ async fn download_log(
 async fn health() -> Json<HealthResponse> {
     Json(HealthResponse {
         ok: true,
+        service: "libreget",
         version: env!("CARGO_PKG_VERSION"),
     })
 }
