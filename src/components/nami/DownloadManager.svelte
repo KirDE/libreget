@@ -412,11 +412,9 @@
 </script>
 
 <div class="nami-home-stage">
-  <!-- Centered Mascot Logo with warm light halo -->
   <div class="nami-mascot-wrapper">
-    <div class="nami-mascot-glow"></div>
     <div class="nami-mascot-icon">
-      <img src="/icons/nav/nami.svg" alt="Nami" width="84" height="84" class="mascot-img" />
+      <img src="/icons/nav/nami-128.webp" srcset="/icons/nav/nami-128.webp 1x, /icons/nav/nami-256.webp 2x" alt="Nami" width="84" height="84" class="mascot-img" />
     </div>
   </div>
 
@@ -486,7 +484,6 @@
         onclick={handlePaste}
       >
         <span>Paste</span>
-        <kbd>Ctrl+V</kbd>
       </button>
     {/if}
   </div>
@@ -516,7 +513,7 @@
 
   {#if needsCookiesWarning}
     <div class="notice notice-warning" role="alert">
-      <span>Stories & Highlights require active cookies. Please connect a browser bridge in Settings.</span>
+      <span>Stories and Highlights need browser cookies. Configure in Settings.</span>
       <button type="button" class="btn btn-sm btn-secondary" onclick={() => onSwitchToSettings?.()}>
         Settings
       </button>
@@ -572,7 +569,7 @@
 
         <!-- Scope / Content Type Segmented Selector -->
         <div class="category-block">
-          <span class="category-heading">CATEGORY</span>
+          <span class="category-heading">Content</span>
           <div class="segmented segmented-lg" role="group">
             {#each CONTENT_TYPES as type (type.key)}
               <button
@@ -593,7 +590,7 @@
 
         <div class="options-grid">
           <div class="category-block">
-            <span class="category-heading">DATE RANGE</span>
+            <span class="category-heading">Date range</span>
             <div class="segmented segmented-lg" role="group" aria-label="Date range">
               {#each DATE_RANGES as range (range.key)}
                 <button
@@ -613,7 +610,7 @@
           </div>
 
           <div class="category-block">
-            <span class="category-heading">ITEM LIMIT</span>
+            <span class="category-heading">Limit</span>
             <div class="segmented segmented-lg" role="group" aria-label="Item limit">
               {#each ITEM_LIMITS as opt (opt.label)}
                 <button
@@ -633,52 +630,49 @@
           </div>
         </div>
 
-        <div class="option-toggles">
-          <button
-            type="button"
-            class="option-toggle-btn"
-            class:active={resumeCheckpoint}
-            aria-pressed={resumeCheckpoint}
-            disabled={downloading}
-            onclick={() => {
-              resumeCheckpoint = !resumeCheckpoint;
-              setDraft({ resume: resumeCheckpoint });
-            }}
-          >
-            <span class="option-dot" aria-hidden="true"></span>
+        <div class="option-checks">
+          <label class="option-check">
+            <input
+              type="checkbox"
+              class="checkbox"
+              checked={resumeCheckpoint}
+              disabled={downloading}
+              onchange={() => {
+                resumeCheckpoint = !resumeCheckpoint;
+                setDraft({ resume: resumeCheckpoint });
+              }}
+            />
             <span>Resume checkpoint</span>
-          </button>
+          </label>
 
-          <button
-            type="button"
-            class="option-toggle-btn"
-            class:active={writeMetadata}
-            aria-pressed={writeMetadata}
-            disabled={downloading}
-            onclick={() => {
-              writeMetadata = !writeMetadata;
-              setDraft({ writeMetadata });
-            }}
-          >
-            <span class="option-dot" aria-hidden="true"></span>
+          <label class="option-check">
+            <input
+              type="checkbox"
+              class="checkbox"
+              checked={writeMetadata}
+              disabled={downloading}
+              onchange={() => {
+                writeMetadata = !writeMetadata;
+                setDraft({ writeMetadata });
+              }}
+            />
             <span>Save JSON metadata</span>
-          </button>
+          </label>
 
           {#if parsed.platform === 'x'}
-            <button
-              type="button"
-              class="option-toggle-btn"
-              class:active={skipReplies}
-              aria-pressed={skipReplies}
-              disabled={downloading}
-              onclick={() => {
-                skipReplies = !skipReplies;
-                setDraft({ skipReplies });
-              }}
-            >
-              <span class="option-dot" aria-hidden="true"></span>
+            <label class="option-check">
+              <input
+                type="checkbox"
+                class="checkbox"
+                checked={skipReplies}
+                disabled={downloading}
+                onchange={() => {
+                  skipReplies = !skipReplies;
+                  setDraft({ skipReplies });
+                }}
+              />
               <span>Skip replies</span>
-            </button>
+            </label>
           {/if}
         </div>
 
@@ -706,15 +700,14 @@
     </section>
   {/if}
 
-  <!-- Clean Saved Profiles Section (When URL bar is empty) -->
+  <!-- Saved Profiles Section (When URL bar is empty) -->
   {#if !url.trim()}
     <section class="saved-profiles-section">
-      <div class="section-header">
-        <span class="section-header-title">Saved Profiles</span>
-        <span class="badge badge-neutral">{savedProfiles.length}</span>
-      </div>
-
       {#if savedProfiles.length > 0}
+        <div class="section-header">
+          <span class="section-header-title">Saved profiles ({savedProfiles.length})</span>
+        </div>
+
         <div class="surface-card saved-profiles-card">
           {#each savedProfiles as profile (profile.url)}
             <div
@@ -797,27 +790,14 @@
 
   /* Mascot Hero */
   .nami-mascot-wrapper {
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: var(--space-3) 0 var(--space-2);
   }
 
-  .nami-mascot-glow {
-    position: absolute;
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
   .nami-mascot-icon {
-    position: relative;
-    z-index: 1;
-    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+    display: flex;
   }
 
   /* Canonical LibreGet HomeUrlBar */
@@ -894,7 +874,6 @@
     background: var(--cta);
     color: var(--on-cta);
     cursor: pointer;
-    box-shadow: 0 4px 14px var(--accent-glow, rgba(255, 159, 10, 0.4));
     transition: background var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
   }
 
@@ -915,9 +894,9 @@
   .paste-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
     height: 36px;
-    padding: 0 8px 0 14px;
+    padding: 0 14px;
     flex-shrink: 0;
     border: none;
     border-radius: 999px;
@@ -932,17 +911,6 @@
 
   .paste-btn:hover {
     background: var(--fill-2);
-  }
-
-  .paste-btn kbd {
-    font: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: var(--surface);
-    color: var(--text-dim);
-    box-shadow: inset 0 0 0 var(--hairline) var(--content-border);
   }
 
   /* Feedback */
@@ -1020,29 +988,9 @@
     align-items: center;
     justify-content: center;
     font-size: 15px;
-    font-weight: 700;
-    color: var(--on-accent);
-    background: var(--accent);
-  }
-
-  .preview-initials-badge[data-platform="instagram"] {
-    background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-    color: #ffffff;
-  }
-
-  .preview-initials-badge[data-platform="tiktok"] {
-    background: #010101;
-    color: #00f2fe;
-  }
-
-  .preview-initials-badge[data-platform="x"] {
-    background: #000000;
-    color: #ffffff;
-  }
-
-  .preview-initials-badge[data-platform="facebook"] {
-    background: #1877f2;
-    color: #ffffff;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--fill-2);
   }
 
   .preview-info {
@@ -1079,9 +1027,8 @@
   }
 
   .category-heading {
-    font-size: 11px;
+    font-size: var(--text-sm);
     font-weight: 600;
-    letter-spacing: 0.05em;
     color: var(--text-dim);
   }
 
@@ -1102,60 +1049,25 @@
     gap: var(--space-3);
   }
 
-  .option-toggles {
+  .option-checks {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: var(--space-2) var(--space-4);
   }
 
-  .option-toggle-btn {
+  .option-check {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 28px;
-    padding: 0 12px;
-    border-radius: var(--radius-md);
-    border: var(--hairline) solid var(--content-border);
-    background: var(--fill-1);
-    color: var(--text-muted);
-    font: inherit;
     font-size: var(--text-sm);
-    font-weight: 500;
+    color: var(--text-muted);
     cursor: pointer;
-    transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+    user-select: none;
   }
 
-  .option-toggle-btn:hover:not(:disabled) {
-    color: var(--text);
-    background: var(--fill-2);
-  }
-
-  .option-toggle-btn.active {
-    background: var(--surface-hi);
-    color: var(--text);
-    border-color: var(--cta);
-  }
-
-  .option-toggle-btn:focus-visible {
-    outline: var(--focus-ring);
-    outline-offset: 1px;
-  }
-
-  .option-toggle-btn:disabled {
+  .option-check:has(:disabled) {
     opacity: 0.45;
     cursor: not-allowed;
-  }
-
-  .option-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--text-dim);
-    flex-shrink: 0;
-  }
-
-  .option-toggle-btn.active .option-dot {
-    background: var(--cta);
   }
 
   /* Full-width orange download button */
@@ -1196,13 +1108,11 @@
   .download-primary-btn.stop-primary-btn {
     background: var(--danger, #ff3b30);
     color: #ffffff;
-    box-shadow: 0 4px 14px rgba(255, 59, 48, 0.35);
   }
 
   .go-btn.stop-btn {
     background: var(--danger, #ff3b30);
     color: #ffffff;
-    box-shadow: 0 4px 14px rgba(255, 59, 48, 0.35);
   }
 
   /* Saved Profiles Section */

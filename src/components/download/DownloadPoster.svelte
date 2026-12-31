@@ -32,7 +32,13 @@
     failed = false;
   });
 
-  let art = $derived(`/emoji/${ART[kind ?? "generic"] ?? "package"}.png`);
+  let artName = $derived(ART[kind ?? "generic"] ?? "package");
+  let art = $derived(`/emoji/${artName}-64.webp`);
+  let artSrcset = $derived(
+    artName === "satellite_antenna"
+      ? undefined
+      : `/emoji/${artName}-64.webp 1x, /emoji/${artName}-128.webp 2x`,
+  );
   let showImage = $derived(!!src && !failed);
 
   function fmtDuration(total: number): string {
@@ -50,7 +56,7 @@
     <img class="poster-img" src={src} alt="" loading="lazy" decoding="async" draggable="false" onerror={() => (failed = true)} />
   {:else}
     <div class="poster-fallback" class:shimmer={loading}>
-      <img class="poster-art" src={art} alt="" width="34" height="34" draggable="false" />
+      <img class="poster-art" src={art} srcset={artSrcset} alt="" width="34" height="34" draggable="false" />
     </div>
   {/if}
   {#if durationSeconds && durationSeconds > 0}

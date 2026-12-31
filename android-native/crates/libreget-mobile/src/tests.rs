@@ -297,11 +297,19 @@ fn job_failure_events_and_actions() {
     let f = failed.failure.unwrap();
     assert_eq!((f.code.as_str(), f.action.as_str()), ("network", "retry"));
     assert!(!m.job_log(j.id).is_empty());
-    let seen: Vec<String> = rx.try_iter().collect();
-    assert!(
-        seen.iter().any(|s| s == &format!("job {} Failed", j.id)),
-        "{seen:?}"
-    );
+    let want_failed = format!("job {} Failed", j.id);
+    let mut seen = Vec::new();
+    let deadline = Instant::now() + Duration::from_secs(2);
+    while !seen.iter().any(|s| s == &want_failed) {
+        let Some(left) = deadline.checked_duration_since(Instant::now()) else {
+            break;
+        };
+        match rx.recv_timeout(left) {
+            Ok(ev) => seen.push(ev),
+            Err(_) => break,
+        }
+    }
+    assert!(seen.iter().any(|s| s == &want_failed), "{seen:?}");
     m.action(j.id, MobileAction::Remove).unwrap();
     assert!(m.job(j.id).is_none());
     let seen: Vec<String> = rx

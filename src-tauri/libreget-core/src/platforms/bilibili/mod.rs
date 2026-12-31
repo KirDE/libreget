@@ -295,7 +295,7 @@ async fn api_engine_download(
         cancel: opts.cancel_token.clone(),
         danmaku_enabled: settings.download.bilibili_danmaku_enabled,
         danmaku_format: Some(danmaku_format),
-        nfo_enabled: settings.download.bilibili_nfo_enabled,
+        nfo_enabled: settings.download.write_nfo_sidecar || settings.download.bilibili_nfo_enabled,
         cover_sidecar_enabled: settings.download.bilibili_cover_sidecar,
         cover_format,
         cdn_alt_hosts,

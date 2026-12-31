@@ -17,6 +17,7 @@ pub mod core;
 pub mod extension_storage;
 pub mod external_url;
 pub mod hotkey;
+pub mod ipc_guard;
 pub mod local_bridge;
 pub mod mcp;
 pub mod models;
@@ -141,6 +142,7 @@ impl libreget_core::platforms::bilibili::BilibiliRuntimeProvider
         crate::cookies::storage::write_account_file("bilibili.com", &slug, &entries)
             .map_err(|e| e.to_string())?;
 
+        let _guard = crate::cookies::storage::lock_registry();
         let mut registry = crate::cookies::storage::load_registry();
         let now_ms = crate::cookies::storage::current_unix_ms();
         let bucket = registry
@@ -876,7 +878,7 @@ pub fn run() {
             }
             _ => {}
         })
-        .invoke_handler(tauri::generate_handler![
+        .invoke_handler(ipc_guard::guard(tauri::generate_handler![
             local_bridge::media_stream_url,
             commands::auth_webview::open_auth_webview,
             commands::bilibili_auth::bilibili_qr_generate,
@@ -890,8 +892,6 @@ pub fn run() {
             commands::bilibili_auth::bilibili_preview_info,
             commands::bilibili_auth::bilibili_webview_login,
             commands::browser_extension::browser_extension_status,
-            commands::browser_extension::browser_extension_export,
-            commands::browser_extension::browser_extension_open_folder,
             cookies::commands::cookies_list,
             cookies::commands::cookies_read,
             cookies::commands::cookies_import,
@@ -1314,7 +1314,7 @@ pub fn run() {
             commands::nami::nami_pull_all_creators,
             commands::nami::nami_detect_browsers,
             commands::nami::nami_extract_browser_cookies,
-        ])
+        ]))
         .build(tauri::generate_context!())
         .expect("error while building tauri application")
         .run(|app_handle, event| {

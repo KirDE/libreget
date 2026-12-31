@@ -40,7 +40,7 @@
 
 <div class="about-overview">
     <header class="about-hero">
-        <img src="/icons/about-64.png" alt="" class="about-app-icon" width="64" height="64" draggable="false" />
+        <img src="/icons/about-64-128.webp" srcset="/icons/about-64-128.webp 1x, /icons/about-64-256.webp 2x" alt="" class="about-app-icon" width="72" height="72" draggable="false" />
         <div class="about-identity">
             <div class="about-name-row">
                 <h1>LibreGet</h1>

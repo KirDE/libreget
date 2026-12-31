@@ -19,12 +19,6 @@
     errors: string[];
   };
 
-  type SilenceMapInfo = {
-    savings_secs: number;
-    from_cache: boolean;
-    map: { media_duration_secs: number; spans: unknown[] };
-  };
-
   type PortableInfo = {
     is_portable: boolean;
     data_dir: string | null;
@@ -34,21 +28,12 @@
   let stats = $state<StoreStats | null>(null);
   let portable = $state<PortableInfo | null>(null);
   let running = $state(false);
-  let probing = $state(false);
 
   function humanBytes(n: number): string {
     if (n <= 0) return "0 B";
     const units = ["B", "KB", "MB", "GB", "TB"];
     const i = Math.min(Math.floor(Math.log(n) / Math.log(1024)), units.length - 1);
     return `${(n / 1024 ** i).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
-  }
-
-  function humanSecs(s: number): string {
-    const total = Math.round(s);
-    const m = Math.floor(total / 60);
-    const sec = total % 60;
-    if (m === 0) return `${sec}s`;
-    return `${m}min ${sec}s`;
   }
 
   // O que o dedupe já evitou de ocupar. Cada link extra é uma cópia que não foi
@@ -115,31 +100,6 @@
     }
   }
 
-  async function probeSilence() {
-    const chosen = await open({
-      multiple: false,
-      title: $t("settings.storage.pick_media") as string,
-    });
-    if (typeof chosen !== "string") return;
-
-    probing = true;
-    try {
-      const info = await invoke<SilenceMapInfo>("compute_silence_map", { path: chosen, force: false });
-      if (info.savings_secs < 1) {
-        showToast("info", $t("settings.storage.silence_none") as string);
-      } else {
-        showToast(
-          "success",
-          $t("settings.storage.silence_done", { saved: humanSecs(info.savings_secs) }) as string,
-        );
-      }
-    } catch (e) {
-      showToast("error", e instanceof Error ? e.message : String(e));
-    } finally {
-      probing = false;
-    }
-  }
-
   $effect(() => {
     void loadStats();
     void loadPortable();
@@ -195,18 +155,6 @@
       </div>
       <button type="button" class="button" disabled={running} onclick={runDedupe}>
         {running ? $t("settings.storage.dedupe_running") : $t("settings.storage.dedupe_action")}
-      </button>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="setting-row">
-      <div class="setting-col">
-        <span class="setting-label">{$t("settings.storage.silence_label")}</span>
-        <span class="setting-path">{$t("settings.storage.silence_hint")}</span>
-      </div>
-      <button type="button" class="button" disabled={probing} onclick={probeSilence}>
-        {probing ? $t("settings.storage.silence_running") : $t("settings.storage.silence_action")}
       </button>
     </div>
   </div>

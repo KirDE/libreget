@@ -181,7 +181,7 @@ fn normalize_profile_url(platform: &str, raw_input: &str) -> String {
 #[command]
 pub async fn nami_check_python_dependencies() -> Result<DependencyStatus, String> {
     let app_dir = libreget_nami_dir().unwrap_or_else(|_| PathBuf::from("."));
-    let status = fetcher::check_engines_status(&app_dir);
+    let status = fetcher::check_engines_status(&app_dir).await;
 
     let ok = status.ready;
     let message = if ok {
@@ -202,7 +202,7 @@ pub async fn nami_check_python_dependencies() -> Result<DependencyStatus, String
 #[command]
 pub async fn nami_ensure_binaries() -> Result<DependencyStatus, String> {
     let app_dir = libreget_nami_dir()?;
-    let _ = fetcher::ensure_latest_gallery_dl(&app_dir).await;
+    let _ = libreget_core::core::dependencies::ensure_gallerydl().await;
     let _ = fetcher::ensure_latest_yt_dlp(&app_dir).await;
 
     nami_check_python_dependencies().await

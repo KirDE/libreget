@@ -32,7 +32,7 @@
 </script>
 
 <svelte:head>
-  <title>{$t('nami.page_title') || 'LibreGet — Nami'}</title>
+  <title>{$t('nami.page_title') || 'LibreGet - Nami'}</title>
 </svelte:head>
 
 <div class="nami-container">

@@ -184,20 +184,8 @@ impl Platform {
             Some(Platform::Bilibili)
         } else if matches("kiwify.com.br") {
             Some(Platform::Other("kiwify".to_string()))
-        } else if matches("gumroad.com") {
-            Some(Platform::Other("gumroad".to_string()))
-        } else if matches("teachable.com") {
-            Some(Platform::Other("teachable".to_string()))
-        } else if matches("kajabi.com") {
-            Some(Platform::Other("kajabi".to_string()))
         } else if matches("skool.com") {
             Some(Platform::Other("skool".to_string()))
-        } else if matches("thegreatcoursesplus.com") || matches("wondrium.com") {
-            Some(Platform::Other("greatcourses".to_string()))
-        } else if matches("thinkific.com") {
-            Some(Platform::Other("thinkific".to_string()))
-        } else if matches("rocketseat.com.br") {
-            Some(Platform::Other("rocketseat".to_string()))
         } else if matches("douyin.com") || matches("iesdouyin.com") || matches("amemv.com") {
             Some(Platform::Other("douyin".to_string()))
         } else if matches("kuaishou.com") {

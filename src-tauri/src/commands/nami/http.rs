@@ -328,8 +328,7 @@ pub async fn nami_resolve_facebook_avatar(
         format!("{}/avatar", clean)
     };
 
-    let app_dir = crate::commands::nami::libreget_nami_dir().unwrap_or_else(|_| PathBuf::from("."));
-    let gallery_bin = crate::commands::nami::fetcher::resolve_gallery_dl(&app_dir);
+    let gallery_bin = libreget_core::core::dependencies::find_tool("gallery-dl").await;
 
     if let Some(bin) = gallery_bin {
         let mut cmd = Command::new(&bin);

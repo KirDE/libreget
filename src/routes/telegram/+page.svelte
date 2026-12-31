@@ -1037,7 +1037,7 @@
   <div class="page-center">
     <div class="login-card">
       <div class="telegram-hero-wrap">
-        <img src="/telegram/hero.png" alt="" class="telegram-hero-img" width="130" height="90" />
+        <img src="/telegram/hero-256.webp" srcset="/telegram/hero-256.webp 1x, /telegram/hero-512.webp 2x" alt="" class="telegram-hero-img" width="130" height="130" />
       </div>
       <h2>{$t("telegram.title")} <ContextHint text={$t('hints.telegram')} dismissKey="telegram" /></h2>
 
@@ -1077,7 +1077,7 @@
   <div class="page-center">
     <div class="login-card">
       <div class="telegram-hero-wrap">
-        <img src="/telegram/hero.png" alt="" class="telegram-hero-img" width="130" height="90" />
+        <img src="/telegram/hero-256.webp" srcset="/telegram/hero-256.webp 1x, /telegram/hero-512.webp 2x" alt="" class="telegram-hero-img" width="130" height="130" />
       </div>
       <h2>{$t("telegram.title")}</h2>
       <form class="form" onsubmit={(e) => { e.preventDefault(); handleSendCode(); }}>

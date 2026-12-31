@@ -25,13 +25,13 @@
 
   {#if !category}
     <div class="tools-empty">
-      <img class="empty-state-art" src="/emoji/warning.png" alt="" width="96" height="96" />
+      <img class="empty-state-art" src="/emoji/warning-128.webp" srcset="/emoji/warning-128.webp 1x, /emoji/warning-256.webp 2x" alt="" width="96" height="96" />
       <h2>{$t("tools.hub.empty_title")}</h2>
     </div>
   {:else}
     <header class="tools-category-head">
       {#if category.id === 'youtube'}
-        <img src="/icons/tube-64.png" alt="" class="tools-cat-hero-img" width="64" height="64" draggable="false" />
+        <img src="/icons/tube-64.webp" srcset="/icons/tube-64.webp 1x, /icons/tube-128.webp 2x" alt="" class="tools-cat-hero-img" width="64" height="64" draggable="false" />
       {:else}
         <ToolIcon icon={category.icon} from={category.from} to={category.to} via={category.via} size={72} />
       {/if}
@@ -45,7 +45,7 @@
 
     {#if tools.length === 0}
       <div class="tools-empty">
-        <img class="empty-state-art" src="/emoji/magnifying_glass_tilted_left.png" alt="" width="96" height="96" />
+        <img class="empty-state-art" src="/emoji/magnifying_glass_tilted_left-128.webp" srcset="/emoji/magnifying_glass_tilted_left-128.webp 1x, /emoji/magnifying_glass_tilted_left-192.webp 2x" alt="" width="96" height="96" />
         <h2>{$t("tools.hub.empty_title")}</h2>
         <p>{$t("tools.hub.empty_desc")}</p>
       </div>

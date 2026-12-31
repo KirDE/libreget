@@ -72,6 +72,10 @@
     loadHistory();
   });
 
+  function platformLabel(key: string): string {
+    return platforms.find((p) => p.key === key)?.label ?? key;
+  }
+
   function formatDate(unixSeconds: number): string {
     if (!unixSeconds) return '';
     const d = new Date(unixSeconds * 1000);
@@ -101,19 +105,19 @@
       await reconcileDisk();
       const stats = getReconcileStats();
       if (stats) {
-        showToast('success', `Reconcile complete: checked ${stats.checked}, cleaned ${stats.removed} missing files`);
+        showToast('success', `File check complete: checked ${stats.checked}, removed ${stats.removed} missing`);
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      showToast('error', `Reconcile failed: ${msg}`);
+      showToast('error', `File check failed: ${msg}`);
     }
   }
 </script>
 
 <div class="hm-page">
-  <!-- Toolbar: Platform filter + Reconcile Disk -->
+  <!-- Toolbar: Platform filter, search, and file check in one row -->
   <div class="hm-toolbar">
-    <div class="segmented segmented-lg" role="tablist">
+    <div class="segmented" role="tablist">
       {#each platforms as platform (platform.key)}
         <button
           type="button"
@@ -128,12 +132,22 @@
       {/each}
     </div>
 
+    <input
+      type="search"
+      class="input input-search hm-search-input"
+      value={getSearchQuery()}
+      oninput={(e) => setSearchQuery((e.target as HTMLInputElement).value)}
+      placeholder="Search history..."
+      autocomplete="off"
+      spellcheck="false"
+    />
+
     <button
       type="button"
       class="btn btn-sm btn-secondary"
       onclick={handleReconcile}
       disabled={isReconciling() || isLoading()}
-      title="Verify media existence on disk and prune missing items"
+      title="Check files on disk and remove missing items"
     >
       <svg
         viewBox="0 0 16 16"
@@ -151,21 +165,8 @@
         <path d="M14.5 8a6.5 6.5 0 0 1-11.1 4.6L2 11" />
         <path d="M2 14v-3h3" />
       </svg>
-      <span>{isReconciling() ? 'Reconciling...' : 'Reconcile Disk'}</span>
+      <span>{isReconciling() ? 'Checking...' : 'Check files'}</span>
     </button>
-  </div>
-
-  <!-- Search Input -->
-  <div class="hm-search-row">
-    <input
-      type="search"
-      class="input input-lg input-search"
-      value={getSearchQuery()}
-      oninput={(e) => setSearchQuery((e.target as HTMLInputElement).value)}
-      placeholder="Search history by author, filename, or post ID..."
-      autocomplete="off"
-      spellcheck="false"
-    />
   </div>
 
   {#if getError()}
@@ -186,15 +187,15 @@
   {#if isLoading()}
     <div class="empty-state">
       <div class="spinner"></div>
-      <p class="empty-state-hint">Loading download ledger...</p>
+      <p class="empty-state-hint">Loading history...</p>
     </div>
   {:else if getFilteredRecords().length === 0}
     <div class="empty-state surface-card">
-      <p class="empty-state-title">No download history found</p>
-      <p class="empty-state-hint">Files archived from Instagram, TikTok, Facebook, and X will appear here automatically.</p>
+      <p class="empty-state-title">No download history yet</p>
+      <p class="empty-state-hint">Files saved from Instagram, TikTok, Facebook, and X appear here.</p>
       {#if onSwitchToDownload}
         <button type="button" class="btn btn-primary" onclick={onSwitchToDownload}>
-          Start Archiving
+          Go to Home
         </button>
       {/if}
     </div>
@@ -239,7 +240,7 @@
               {record.author ? `@${record.author}` : `Post ${record.post_id}`}
             </span>
             <span class="list-row-sub">
-              {record.platform.toUpperCase()} • {formatDate(record.downloaded_at)} • {formatFileSize(record.file_size)}
+              {platformLabel(record.platform)} • {formatDate(record.downloaded_at)} • {formatFileSize(record.file_size)}
             </span>
           </span>
 
@@ -249,21 +250,9 @@
               class="btn btn-sm btn-secondary"
               onclick={(e) => {
                 e.stopPropagation();
-                openFile(record.file_path);
-              }}
-              title="Open Media File"
-            >
-              Open
-            </button>
-
-            <button
-              type="button"
-              class="btn btn-sm btn-secondary"
-              onclick={(e) => {
-                e.stopPropagation();
                 openFolder(record.file_path);
               }}
-              title="Open Containing Folder"
+              title="Open containing folder"
             >
               Folder
             </button>
@@ -271,7 +260,8 @@
             <button
               type="button"
               class="btn btn-sm btn-ghost"
-              title="Delete ledger record"
+              title="Remove"
+              aria-label="Remove"
               onclick={(e) => {
                 e.stopPropagation();
                 handleDelete(record);
@@ -304,17 +294,13 @@
   .hm-toolbar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
+    gap: var(--space-2);
     flex-wrap: wrap;
   }
 
-  .hm-search-row {
-    width: 100%;
-  }
-
-  .hm-search-row .input {
-    width: 100%;
+  .hm-search-input {
+    flex: 1;
+    min-width: 160px;
   }
 
   .hm-media-icon {
@@ -336,30 +322,6 @@
     height: 100%;
     object-fit: cover;
     display: block;
-  }
-
-  .hm-media-fallback {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .hm-media-icon[data-platform="instagram"] {
-    color: #e1306c;
-  }
-
-  .hm-media-icon[data-platform="tiktok"] {
-    color: #00f2fe;
-  }
-
-  .hm-media-icon[data-platform="x"] {
-    color: var(--text);
-  }
-
-  .hm-media-icon[data-platform="facebook"] {
-    color: #1877f2;
   }
 
   .spin {

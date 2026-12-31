@@ -12,10 +12,10 @@ LibreGet does not accept changes that bypass DRM, break paywalls, or expose user
 
 ## Setup
 
-- <a href="https://rustup.rs/"><img src="https://cdn.simpleicons.org/rust/CE422B" width="20" height="20" align="center" alt="Rust" title="Rust" /></a> 1.97.0 — pinned in [rust-toolchain.toml](rust-toolchain.toml) (`rustfmt` + `clippy`) so host and plugin ABIs match
-- <a href="https://nodejs.org/"><img src="https://api.iconify.design/logos/nodejs-icon.svg" width="20" height="20" align="center" alt="Node.js" title="Node.js" /></a> 18+ (LTS) — CI runs `lts/*` in [.github/workflows/ci.yml](.github/workflows/ci.yml)
-- <a href="https://pnpm.io/"><img src="https://api.iconify.design/tabler/brand-pnpm.svg?color=%23F69220" width="20" height="20" align="center" alt="pnpm" title="pnpm" /></a> 10.29.3 — set via `packageManager` in [package.json](package.json) (`corepack enable`)
-- <a href="https://www.npmjs.com/"><img src="https://api.iconify.design/tabler/brand-npm.svg?color=%23CB3837" width="20" height="20" align="center" alt="npm" title="npm" /></a> bundled with Node — fallback to install pnpm (`npm i -g pnpm@10.29.3`); use `pnpm install`, not `npm install`, because `pnpm-lock.yaml` is authoritative
+- <a href="https://rustup.rs/"><img src="https://cdn.simpleicons.org/rust/CE422B" width="20" height="20" align="center" alt="Rust" title="Rust" /></a> 1.97.0: pinned in [rust-toolchain.toml](rust-toolchain.toml) (`rustfmt` + `clippy`) so host and plugin ABIs match
+- <a href="https://nodejs.org/"><img src="https://api.iconify.design/logos/nodejs-icon.svg" width="20" height="20" align="center" alt="Node.js" title="Node.js" /></a> 18+ (LTS): CI runs `lts/*` in [.github/workflows/ci.yml](.github/workflows/ci.yml)
+- <a href="https://pnpm.io/"><img src="https://api.iconify.design/tabler/brand-pnpm.svg?color=%23F69220" width="20" height="20" align="center" alt="pnpm" title="pnpm" /></a> 10.29.3: set via `packageManager` in [package.json](package.json) (`corepack enable`)
+- <a href="https://www.npmjs.com/"><img src="https://api.iconify.design/tabler/brand-npm.svg?color=%23CB3837" width="20" height="20" align="center" alt="npm" title="npm" /></a> bundled with Node: fallback to install pnpm (`npm i -g pnpm@10.29.3`); use `pnpm install`, not `npm install`, because `pnpm-lock.yaml` is authoritative
 
 Platform system dependencies:
 
@@ -49,14 +49,13 @@ pnpm tauri dev
 
 ## Codebase layout
 
-- `src/routes/`, `src/components/`, `src/lib/` — Svelte 5 / SvelteKit static SPA (`@sveltejs/adapter-static`, fallback `index.html`, aliases `$lib` and `$components`). Design tokens and 14 app themes live in `src/app.css` and `src/lib/style/`; locale files (`src/lib/i18n/*.json`) and generated `src/lib/i18n/keys.ts` live in `src/lib/i18n/`.
-- `src-tauri/src/` — Tauri v2 desktop host: `commands/`, `cookies/`, `core/` (download queue, `queue_wal.rs`, portable mode `portable.rs`, rules, host limiter), `local_bridge.rs` (authenticated extension bridge on `127.0.0.1:47720–47729` plus temporary `/media/{t}` HTTP range streams for WebKitGTK), `mcp.rs` (Streamable HTTP JSON-RPC MCP server on `POST /mcp`), `hotkey.rs`, `tray.rs`, `plugin_host.rs`, and `plugin_loader.rs`. Register new Tauri commands in `.invoke_handler(tauri::generate_handler![...])` in [src-tauri/src/lib.rs](src-tauri/src/lib.rs) and declare needed permissions in [src-tauri/capabilities/default.json](src-tauri/capabilities/default.json).
-- `src-tauri/libreget-core/` — Shared Rust engine (`libreget-core`): extractors in `src/platforms/`, tool backends in `src/core/tools/`, downloader/yt-dlp/FFmpeg wrappers in `src/core/`, and `desktop` / `mobile` Cargo features.
-- `src-tauri/libreget-cli/` — Standalone `libreget-cli` binary (`download`, `info`, `batch`, `search`, `archive`, and `import-cookies` subcommands, with global `--json` and `--proxy` flags).
-- `src-tauri/libreget-plugin-sdk/` & `src-tauri/plugins/` — Plugin SDK trait/ABI (`ABI_VERSION = 3` + `libreget_plugin_build_info` rustc fingerprint check), statically linked plugins (`convert`, `telegram`, `courses`), and local `[patch.crates-io]` `grammers-session`. Built-ins register via `PluginManager::register_builtin` in [src-tauri/src/lib.rs](src-tauri/src/lib.rs).
-- `browser-extension/` — Manifest V3 Chrome (`chrome/`) and Firefox (`firefox/`) extensions bundled by `src-tauri/tauri.conf.json`. Edit shared files (`src/`, `pages/`, `popup/`, `_locales/`, `icons/`) in `browser-extension/chrome/`, sync to `firefox/` with `pnpm extension:sync` (`manifest.json` stays per-browser), and package Chrome Web Store zips with `node browser-extension/chrome/scripts/package.mjs`.
-- `flatpak/` — Flatpak manifest (`com.openselena.libreget.yml`), desktop entry, offline dependency manifests, and AppStream metadata (`com.openselena.libreget.metainfo.xml`).
-- `scripts/` — UI lint (`lint-ui.mjs`), accessibility and contrast audits (`a11y-audit.mjs`, `contrast-audit.mjs`), Clippy baseline (`clippy-baseline.mjs`), i18n keygen and locale sync (`generate-i18n-keys.js`, `sync-locales.mjs`), smoke runner (`smoke-test.mjs`), UI screenshot capture (`shots.mjs`), WAL crash fixture (`wal-kill9.py`), Linux AppImage helpers (`linux/`), and release version bumps (`bump-version.js`).
+- `src/routes/`, `src/components/`, `src/lib/`: Svelte 5 / SvelteKit static SPA (`@sveltejs/adapter-static`, fallback `index.html`, aliases `$lib` and `$components`). Design tokens and 14 app themes live in `src/app.css` and `src/lib/style/`; locale files (`src/lib/i18n/*.json`) and generated `src/lib/i18n/keys.ts` live in `src/lib/i18n/`.
+- `src-tauri/src/`: Tauri v2 desktop host: `commands/`, `cookies/`, `core/` (download queue, `queue_wal.rs`, portable mode `portable.rs`, rules, host limiter), `local_bridge.rs` (authenticated extension bridge on `127.0.0.1:47720–47729` plus temporary `/media/{t}` HTTP range streams for WebKitGTK), `mcp.rs` (Streamable HTTP JSON-RPC MCP server on `POST /mcp`), `hotkey.rs`, `tray.rs`, `plugin_host.rs`, and `plugin_loader.rs`. Register new Tauri commands in `.invoke_handler(tauri::generate_handler![...])` in [src-tauri/src/lib.rs](src-tauri/src/lib.rs) and declare needed permissions in [src-tauri/capabilities/default.json](src-tauri/capabilities/default.json).
+- `src-tauri/libreget-core/`: Shared Rust engine (`libreget-core`): extractors in `src/platforms/`, tool backends in `src/core/tools/`, downloader/yt-dlp/FFmpeg wrappers in `src/core/`, and `desktop` / `mobile` Cargo features.
+- `src-tauri/libreget-cli/`: Standalone `libreget-cli` binary (`download`, `info`, `batch`, `search`, `archive`, and `import-cookies` subcommands, with global `--json` and `--proxy` flags).
+- `src-tauri/libreget-plugin-sdk/` & `src-tauri/plugins/`: Plugin SDK trait/ABI (`ABI_VERSION = 3` + `libreget_plugin_build_info` rustc fingerprint check), statically linked plugins (`convert`, `telegram`, `courses`), and local `[patch.crates-io]` `grammers-session`. Built-ins register via `PluginManager::register_builtin` in [src-tauri/src/lib.rs](src-tauri/src/lib.rs).
+- `flatpak/`: Flatpak manifest (`com.openselena.libreget.yml`), desktop entry, offline dependency manifests, and AppStream metadata (`com.openselena.libreget.metainfo.xml`).
+- `scripts/`: UI lint (`lint-ui.mjs`), accessibility and contrast audits (`a11y-audit.mjs`, `contrast-audit.mjs`), Clippy baseline (`clippy-baseline.mjs`), i18n keygen and locale sync (`generate-i18n-keys.js`, `sync-locales.mjs`), smoke runner (`smoke-test.mjs`), UI screenshot capture (`shots.mjs`), WAL crash fixture (`wal-kill9.py`), Linux AppImage helpers (`linux/`), and release version bumps (`bump-version.js`).
 
 ## Branch workflow
 
@@ -66,14 +65,12 @@ Target **`dev`** for all pull requests. Pushes and PRs against `dev` run GitHub 
 
 Run the checks covering the areas you changed before pushing:
 
-### Frontend, i18n, and browser extension
+### Frontend and i18n
 
 ```bash
 pnpm check                 # svelte-kit sync + svelte-check
 pnpm test                  # Vitest suite (src/**/*.test.ts in Node)
 pnpm check:i18n            # strict check that all 12 locales in src/lib/i18n/ match en.json
-pnpm extension:sync        # sync shared files from browser-extension/chrome/ to firefox/
-node --test browser-extension/chrome/tests/*.test.mjs
 ```
 
 - When adding or renaming translation keys in `src/lib/i18n/en.json`, run `pnpm generate:i18n-keys` and commit `src/lib/i18n/keys.ts` (CI fails `git diff --exit-code -- src/lib/i18n/keys.ts` if stale). `node scripts/sync-locales.mjs --check` verifies locale key parity without writing.
@@ -118,18 +115,18 @@ On headless Linux, prefix smoke commands with `xvfb-run -a`. Pass `.exe` (`libre
 
 Runtime overrides and portable testing:
 
-- `LIBREGET_DATA_DIR` — overrides the profile/data directory (`libreget-core/src/core/paths.rs`, `src-tauri/src/core/portable.rs`, `scripts/deploy-plugins-local.mjs`)
-- `LIBREGET_PORTABLE=1` — enables portable mode alongside `LIBREGET_DATA_DIR` (set automatically when `portable.txt` or `.portable` sits beside the executable)
-- `LIBREGET_RELAY` — sets the P2P transfer relay server address (`libreget-core/src/platforms/p2p.rs`)
-- `LIBREGET_POT_PROVIDER_URL`, `LIBREGET_YTDLP_CHANNEL` (`nightly` or `stable`), `LIBREGET_PYTHON` — overrides yt-dlp PO-token provider URL, release channel, or Python binary (`libreget-core/src/core/ytdlp.rs`)
+- `LIBREGET_DATA_DIR`: overrides the profile/data directory (`libreget-core/src/core/paths.rs`, `src-tauri/src/core/portable.rs`, `scripts/deploy-plugins-local.mjs`)
+- `LIBREGET_PORTABLE=1`: enables portable mode alongside `LIBREGET_DATA_DIR` (set automatically when `portable.txt` or `.portable` sits beside the executable)
+- `LIBREGET_RELAY`: sets the P2P transfer relay server address (`libreget-core/src/platforms/p2p.rs`)
+- `LIBREGET_POT_PROVIDER_URL`, `LIBREGET_YTDLP_CHANNEL` (`nightly` or `stable`), `LIBREGET_PYTHON`: overrides yt-dlp PO-token provider URL, release channel, or Python binary (`libreget-core/src/core/ytdlp.rs`)
 
 Development scripts and ignored live tests:
 
-- `TAURI_DEV_HOST` — exposes the Vite dev/HMR server (`port 1421`) for remote or mobile testing (`vite.config.js`)
-- `LIBREGET_I18N_STRICT=0` / `GENERATE_I18N_KEYS_STRICT=1` — toggles strict locale validation in Vite (`vite.config.js`) and `scripts/generate-i18n-keys.js`
-- `LIBREGET_SMOKE_EXIT_MS` — auto-exit timeout in milliseconds for `scripts/smoke-test.mjs` (`src-tauri/src/lib.rs`)
-- `LIBREGET_SKIP_PLUGIN_DEPLOY=1` — skips sibling plugin build and copy in `scripts/deploy-plugins-local.mjs`
-- `SHOTS_OUT` — overrides the `.shots` output directory for `scripts/shots.mjs`
+- `TAURI_DEV_HOST`: exposes the Vite dev/HMR server (`port 1421`) for remote or mobile testing (`vite.config.js`)
+- `LIBREGET_I18N_STRICT=0` / `GENERATE_I18N_KEYS_STRICT=1`: toggles strict locale validation in Vite (`vite.config.js`) and `scripts/generate-i18n-keys.js`
+- `LIBREGET_SMOKE_EXIT_MS`: auto-exit timeout in milliseconds for `scripts/smoke-test.mjs` (`src-tauri/src/lib.rs`)
+- `LIBREGET_SKIP_PLUGIN_DEPLOY=1`: skips sibling plugin build and copy in `scripts/deploy-plugins-local.mjs`
+- `SHOTS_OUT`: overrides the `.shots` output directory for `scripts/shots.mjs`
 - `#[ignore]` live Rust tests (`cargo test ... -- --ignored` in `libreget-core`): `LIBREGET_YTDLP`, `LIBREGET_E2E_URL`, `LIBREGET_IG_COOKIES`, `LIBREGET_IG_TARGET`, `LIBREGET_SUBSTACK_COOKIES`, `LIBREGET_MEDIUM_COOKIES`, `LIBREGET_IMG`, `LIBREGET_PDF`
 
 ## Pull requests and AI tools

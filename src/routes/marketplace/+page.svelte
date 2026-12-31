@@ -232,16 +232,14 @@
       </div>
     {:else if plugins.length === 0}
       <div class="empty">
-        <img class="empty-state-art" src="/emoji/electric_plug.png" alt="" width="72" height="72" draggable="false" />
+        <img class="empty-state-art" src="/emoji/electric_plug-128.webp" srcset="/emoji/electric_plug-128.webp 1x, /emoji/electric_plug-192.webp 2x" alt="" width="72" height="72" draggable="false" />
         <p>{$t("marketplace.no_plugins")}</p>
         <button class="btn btn-primary retry-btn" onclick={() => switchTab("browse")}>
           {$t("marketplace.browse")}
         </button>
       </div>
     {:else}
-      <p class="installed-hint">{$t("marketplace.installed_hint")}</p>
       {#if sidebarPlugins.length > 0}
-        <h5 class="plugin-section-label">{$t("marketplace.section_in_sidebar")}</h5>
         <div class="plugin-list">
           {#each sidebarPlugins as plugin (plugin.id)}
             {@render installedCard(plugin)}
@@ -278,7 +276,7 @@
       </div>
     {:else if browseError}
       <div class="empty">
-        <img class="empty-state-art" src="/mascot/error.png" alt="LibreGet error" width="72" height="72" draggable="false" />
+        <img class="empty-state-art" src="/mascot/error-128.webp" srcset="/mascot/error-128.webp 1x, /mascot/error-256.webp 2x" alt="LibreGet error" width="72" height="72" draggable="false" />
         <p>{$t("marketplace.browse_error")}</p>
         <p class="error-hint">{$t("marketplace.browse_error_hint")}</p>
         <button class="btn btn-secondary retry-btn" onclick={loadBrowse}>{$t("marketplace.browse_retry")}</button>
@@ -390,7 +388,6 @@
           </button>
         {/if}
         <div class="sidebar-toggle-row">
-          <span class="sidebar-toggle-label">{$t("marketplace.show_in_sidebar")}</span>
           <button
             class="toggle"
             class:on={plugin.enabled}
@@ -474,14 +471,6 @@
 
   .retry-btn {
     margin-top: var(--space-2);
-  }
-
-  .installed-hint {
-    margin: 0;
-    font-size: var(--text-base);
-    line-height: var(--leading-base);
-    color: var(--text-dim);
-    max-width: 60ch;
   }
 
   .plugin-section-label {
@@ -664,11 +653,6 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
-  }
-
-  .sidebar-toggle-label {
-    font-size: var(--text-sm);
-    color: var(--text-dim);
   }
 
   .update-btn {

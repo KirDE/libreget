@@ -36,12 +36,12 @@ To report a vulnerability responsibly:
 ### In scope
 
 - The LibreGet desktop application (`src-tauri/` and `src/`), `libreget-cli`, and the local MCP server
-- The companion browser extension (`browser-extension/`) and local bridge (`127.0.0.1:47720–47729`)
+- The companion browser extension (`OpenSelena/libreget-extension`) and local bridge (`127.0.0.1:47720–47729`)
 - Embedded core plugins (`courses`, `telegram`, `convert`)
 - The updater and signature verification, as well as how LibreGet downloads and verifies managed external tools (`yt-dlp`, `FFmpeg`, `gallery-dl`, `aria2`)
 
 ### Out of scope
 
-- Vulnerabilities inside third-party tools themselves (`yt-dlp`, `FFmpeg`, `gallery-dl`, `aria2`, etc.) — report those upstream (please also notify us if LibreGet exposes or worsens the risk)
+- Vulnerabilities inside third-party tools themselves (`yt-dlp`, `FFmpeg`, `gallery-dl`, `aria2`, etc.): report those upstream (please also notify us if LibreGet exposes or worsens the risk)
 - Third-party websites that LibreGet downloads from
 - Attack scenarios that assume an attacker already has control of your local user account on the machine

@@ -18,8 +18,7 @@
     { id: "hotmart", name: "Hotmart", color: "#F04E23", icon: "hotmart", commands: { check_session: "hotmart_check_session" } },
     { id: "udemy", name: "Udemy", color: "#A435F0", icon: "udemy", commands: { check_session: "udemy_check_session" } },
     { id: "kiwify", name: "Kiwify", color: "#22C55E", icon: "kiwify", commands: { check_session: "kiwify_check_session" } },
-    { id: "rocketseat", name: "Rocketseat", color: "#8257E5", icon: "rocketseat", commands: { check_session: "rocketseat_check_session" } },
-    { id: "metaanalysis", name: "Meta-Analysis Academy", color: "#4338CA", icon: "metaanalysis", commands: { check_session: "metaanalysis_check_session" } },
+    { id: "skool", name: "Skool", color: "#F59E0B", icon: "skool", commands: { check_session: "skool_check_session" } },
   ];
 
   type SessionState = "checking" | "connected" | "not-connected" | "expired" | "unreachable" | "missing";
@@ -197,7 +196,7 @@
 {:else}
 <div class="courses-page">
   <header class="courses-head">
-    <img src="/icons/nav/courses.svg" alt="" class="courses-hero-icon" width="56" height="56" draggable="false" />
+    <img src="/icons/nav/courses-64.webp" srcset="/icons/nav/courses-64.webp 1x, /icons/nav/courses-128.webp 2x" alt="" class="courses-hero-icon" width="56" height="56" draggable="false" />
     <div class="courses-identity">
       <h1 class="page-title">{$t("courses.title")}</h1>
       <p class="courses-subtitle">{$t("courses.subtitle")}</p>

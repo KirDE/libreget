@@ -2,7 +2,7 @@
 
 LibreGet follows the [Contributor Covenant v2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
 
-Keep it simple: treat people with respect, give others the benefit of the doubt, and keep feedback on the code or the bug rather than going after the person behind it. No harassment, insults, or sharing anyone's private info. This goes for everywhere around LibreGet—issues, pull requests, discussions, Weblate translations, and our Telegram chat.
+Keep it simple: treat people with respect, give others the benefit of the doubt, and keep feedback on the code or the bug rather than going after the person behind it. No harassment, insults, or sharing anyone's private info. This goes for everywhere around LibreGet: issues, pull requests, discussions, Weblate translations, and our Telegram chat.
 
 ## Reporting
 

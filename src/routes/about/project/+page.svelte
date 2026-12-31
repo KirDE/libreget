@@ -30,7 +30,7 @@
 </section>
 
 <section class="project-header">
-  <img src="/mascot/penguin.png" alt="LibreGet Mascot" class="project-logo" width="64" height="64" />
+  <img src="/mascot/penguin-64.webp" srcset="/mascot/penguin-64.webp 1x, /mascot/penguin-128.webp 2x" alt="LibreGet Mascot" class="project-logo" width="64" height="64" />
   <p class="project-description">{$t('about.description')}</p>
 </section>
 

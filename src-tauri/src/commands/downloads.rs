@@ -11,7 +11,7 @@ use crate::AppState;
 #[cfg(not(target_os = "android"))]
 use crate::core::ytdlp;
 #[cfg(not(target_os = "android"))]
-use crate::models::media::{FormatInfo, MediaType};
+use crate::models::media::{FormatInfo, MediaInfo, MediaType, VideoQuality};
 
 #[derive(Clone, Serialize)]
 pub struct PlatformInfo {
@@ -854,12 +854,96 @@ pub async fn playlist_entries(url: String) -> Result<Vec<PlaylistEntryInfo>, Str
 }
 
 #[cfg(not(target_os = "android"))]
+fn canonical_youtube_playlist_url(raw: &str) -> Option<String> {
+    let parsed = url::Url::parse(raw).ok()?;
+    let host = parsed.host_str()?.to_ascii_lowercase();
+    let host = host
+        .strip_prefix("www.")
+        .or_else(|| host.strip_prefix("m."))
+        .or_else(|| host.strip_prefix("music."))
+        .unwrap_or(&host);
+
+    let has_video = if host == "youtu.be" {
+        parsed
+            .path_segments()
+            .and_then(|mut s| s.next())
+            .map(|id| !id.is_empty())
+            .unwrap_or(false)
+    } else if host == "youtube.com" {
+        parsed.query_pairs().any(|(k, v)| k == "v" && !v.is_empty())
+    } else {
+        return None;
+    };
+    if !has_video {
+        return None;
+    }
+
+    let list_id = parsed
+        .query_pairs()
+        .find(|(k, v)| k == "list" && !v.is_empty())
+        .map(|(_, v)| v.into_owned())?;
+    // Automatic Mixes (RD...) are seeded by the video ID and break on /playlist?list=RD...
+    if list_id.starts_with("RD") {
+        return None;
+    }
+
+    let mut canonical = url::Url::parse("https://www.youtube.com/playlist").ok()?;
+    canonical.query_pairs_mut().append_pair("list", &list_id);
+    Some(canonical.to_string())
+}
+
+#[cfg(not(target_os = "android"))]
+fn build_youtube_playlist_media_info(
+    playlist_title: &str,
+    entries: Vec<ytdlp::PlaylistEntry>,
+) -> MediaInfo {
+    let qualities: Vec<VideoQuality> = entries
+        .into_iter()
+        .enumerate()
+        .map(|(i, entry)| VideoQuality {
+            label: format!("{}. {}", i + 1, entry.title),
+            width: 0,
+            height: 0,
+            url: entry.url,
+            format: "ytdlp_playlist".to_string(),
+        })
+        .collect();
+
+    MediaInfo {
+        title: sanitize_filename::sanitize(playlist_title),
+        author: playlist_title.to_string(),
+        platform: "youtube".to_string(),
+        duration_seconds: None,
+        thumbnail_url: None,
+        available_qualities: qualities,
+        media_type: MediaType::Playlist,
+        file_size_bytes: None,
+    }
+}
+
+#[cfg(not(target_os = "android"))]
+fn filter_playlist_info(mut info: MediaInfo, sel: &[u32]) -> MediaInfo {
+    let set: std::collections::HashSet<u32> = sel.iter().copied().collect();
+    let filtered: Vec<_> = info
+        .available_qualities
+        .iter()
+        .enumerate()
+        .filter(|(i, _)| set.contains(&((*i as u32) + 1)))
+        .map(|(_, q)| q.clone())
+        .collect();
+    if !filtered.is_empty() {
+        info.available_qualities = filtered;
+    }
+    info
+}
+
+#[cfg(not(target_os = "android"))]
 #[allow(clippy::too_many_arguments)]
 #[tauri::command]
 pub async fn download_from_url(
     app: tauri::AppHandle,
     state: tauri::State<'_, AppState>,
-    url: String,
+    mut url: String,
     output_dir: String,
     download_mode: Option<String>,
     quality: Option<String>,
@@ -873,6 +957,15 @@ pub async fn download_from_url(
     stop_at: Option<u64>,
 ) -> Result<DownloadStarted, String> {
     let _timer_start = std::time::Instant::now();
+    if playlist_items
+        .as_ref()
+        .map(|sel| !sel.is_empty())
+        .unwrap_or(false)
+    {
+        if let Some(canonical) = canonical_youtube_playlist_url(&url) {
+            url = canonical;
+        }
+    }
     let platform = Platform::from_url(&url);
 
     if matches!(platform, Some(Platform::Hotmart) | Some(Platform::Udemy)) {
@@ -933,21 +1026,24 @@ pub async fn download_from_url(
     let cached_info = {
         let info = queue::try_get_cached_info(&url).await;
         match (info, &playlist_items) {
-            (Some(mut info), Some(sel))
+            (Some(info), Some(sel))
                 if !sel.is_empty() && info.media_type == MediaType::Playlist =>
             {
-                let set: std::collections::HashSet<u32> = sel.iter().copied().collect();
-                let filtered: Vec<_> = info
-                    .available_qualities
-                    .iter()
-                    .enumerate()
-                    .filter(|(i, _)| set.contains(&((*i as u32) + 1)))
-                    .map(|(_, q)| q.clone())
-                    .collect();
-                if !filtered.is_empty() {
-                    info.available_qualities = filtered;
+                Some(filter_playlist_info(info, sel))
+            }
+            (_, Some(sel)) if !sel.is_empty() && matches!(platform, Some(Platform::YouTube)) => {
+                if let Some(ref path) = ytdlp_path {
+                    let (playlist_title, entries) = ytdlp::get_playlist_info(path, &url, &[])
+                        .await
+                        .map_err(|e| e.to_string())?;
+                    if entries.is_empty() {
+                        return Err("Playlist empty or unavailable".to_string());
+                    }
+                    let info = build_youtube_playlist_media_info(&playlist_title, entries);
+                    Some(filter_playlist_info(info, sel))
+                } else {
+                    None
                 }
-                Some(info)
             }
             (info, _) => info,
         }
@@ -1027,33 +1123,7 @@ pub async fn download_from_url(
 }
 
 fn validate_custom_ytdlp_args(args: &[String]) -> Result<(), String> {
-    for arg in args {
-        let trimmed = arg.trim();
-        let lower = trimmed.to_ascii_lowercase();
-        let name = lower.split('=').next().unwrap_or(&lower);
-        if matches!(
-            name,
-            "--exec"
-                | "--exec-before-download"
-                | "--external-downloader"
-                | "--downloader"
-                | "--external-downloader-args"
-                | "--downloader-args"
-                | "--config-locations"
-                | "--config-location"
-                | "--alias"
-                | "--print-to-file"
-                | "--netrc-cmd"
-                | "--ffmpeg-location"
-                | "--postprocessor-args"
-                | "--ppa"
-                | "--batch-file"
-                | "-a"
-        ) {
-            return Err(format!("Disallowed yt-dlp argument for security: {name}"));
-        }
-    }
-    Ok(())
+    libreget_core::core::ytdlp::validate_custom_ytdlp_args(args)
 }
 
 #[cfg(not(target_os = "android"))]
@@ -1441,6 +1511,7 @@ pub async fn retry_download_with_command(
     if argv.is_empty() {
         return Err("Command is empty".to_string());
     }
+    libreget_core::core::ytdlp::validate_override_ytdlp_args(&argv)?;
     let state_to_emit = {
         let mut q = state.download_queue.lock().await;
         q.retry_with_command(download_id, argv)?;
@@ -1482,18 +1553,17 @@ pub async fn restore_recovery(
     state: tauri::State<'_, AppState>,
 ) -> Result<u32, String> {
     let items = crate::core::recovery::list();
-    crate::core::recovery::clear_all();
     let mut restored: u32 = 0;
-    for item in items {
+    for item in &items {
         match download_from_url(
             app.clone(),
             state.clone(),
-            item.url,
-            item.output_dir,
-            item.download_mode,
-            item.quality,
-            item.format_id,
-            item.referer,
+            item.url.clone(),
+            item.output_dir.clone(),
+            item.download_mode.clone(),
+            item.quality.clone(),
+            item.format_id.clone(),
+            item.referer.clone(),
             None,
             None,
             None,
@@ -1503,9 +1573,24 @@ pub async fn restore_recovery(
         )
         .await
         {
-            Ok(_) => restored += 1,
-            Err(e) => tracing::warn!("[recovery] restore failed: {}", e),
+            Ok(_) => {
+                restored += 1;
+                // Sai da fila de recuperacao so quem voltou de verdade. O
+                // item novo gerado pelo enqueue persiste a si mesmo com id
+                // novo — esse nao pode ser descartado aqui.
+                crate::core::recovery::remove_pending_item(item.id);
+            }
+            Err(e) => {
+                // Fica pendente: o proximo boot oferece de novo em vez de o
+                // item sumir porque limpar tudo antes do loop era o caminho.
+                tracing::warn!("[recovery] restore failed: {}", e);
+            }
         }
+    }
+    if crate::core::recovery::list().is_empty() {
+        // Nada pendente (inclusive o caso "nada para restaurar"): o WAL pode
+        // sair inteiro em vez de acumular Removed para sempre.
+        crate::core::recovery::discard_pending();
     }
     Ok(restored)
 }
@@ -1810,6 +1895,81 @@ mod tests {
         assert_eq!(
             sanitize_explorer_path(r#"C:\downloads\normal_video.mp4"#),
             r#"C:\downloads\normal_video.mp4"#
+        );
+    }
+
+    #[cfg(not(target_os = "android"))]
+    #[test]
+    fn test_canonical_youtube_playlist_url_rewrites_only_non_mix_watch_list() {
+        assert_eq!(
+            canonical_youtube_playlist_url("https://www.youtube.com/watch?v=abc&list=PL123"),
+            Some("https://www.youtube.com/playlist?list=PL123".to_string())
+        );
+        assert_eq!(
+            canonical_youtube_playlist_url("https://youtu.be/abc?list=PL123"),
+            Some("https://www.youtube.com/playlist?list=PL123".to_string())
+        );
+        assert_eq!(
+            canonical_youtube_playlist_url("https://music.youtube.com/watch?v=abc&list=OLAK1"),
+            Some("https://www.youtube.com/playlist?list=OLAK1".to_string())
+        );
+        assert_eq!(
+            canonical_youtube_playlist_url(
+                "https://www.youtube.com/watch?v=abc&list=RDabc&start_radio=1"
+            ),
+            None
+        );
+        assert_eq!(
+            canonical_youtube_playlist_url("https://www.youtube.com/playlist?list=PL123"),
+            None
+        );
+        assert_eq!(
+            canonical_youtube_playlist_url("https://www.youtube.com/watch?v=abc"),
+            None
+        );
+        assert_eq!(
+            canonical_youtube_playlist_url("https://example.com/watch?v=abc&list=PL123"),
+            None
+        );
+    }
+
+    #[cfg(not(target_os = "android"))]
+    #[test]
+    fn test_filter_playlist_info_keeps_only_selected_1_based_entries() {
+        let entries = vec![
+            ytdlp::PlaylistEntry {
+                id: "1".to_string(),
+                title: "First".to_string(),
+                url: "https://www.youtube.com/watch?v=1".to_string(),
+                duration: Some(60.0),
+            },
+            ytdlp::PlaylistEntry {
+                id: "2".to_string(),
+                title: "Second".to_string(),
+                url: "https://www.youtube.com/watch?v=2".to_string(),
+                duration: Some(90.0),
+            },
+            ytdlp::PlaylistEntry {
+                id: "3".to_string(),
+                title: "Third".to_string(),
+                url: "https://www.youtube.com/watch?v=3".to_string(),
+                duration: Some(120.0),
+            },
+        ];
+        let info = build_youtube_playlist_media_info("My List", entries);
+        assert_eq!(info.media_type, MediaType::Playlist);
+        let filtered = filter_playlist_info(info, &[1, 3]);
+        let urls: Vec<&str> = filtered
+            .available_qualities
+            .iter()
+            .map(|q| q.url.as_str())
+            .collect();
+        assert_eq!(
+            urls,
+            vec![
+                "https://www.youtube.com/watch?v=1",
+                "https://www.youtube.com/watch?v=3",
+            ]
         );
     }
 }

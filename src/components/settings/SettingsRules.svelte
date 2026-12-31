@@ -230,29 +230,27 @@
         </div>
       {/each}
     {/if}
-  </div>
 
-  <div class="rules-actions">
-    <button type="button" class="button" onclick={addRule}>
-      {$t("settings.rules.add")}
-    </button>
-  </div>
+    <div class="rules-actions">
+      <button type="button" class="button" onclick={addRule}>
+        {$t("settings.rules.add")}
+      </button>
+    </div>
 
-  <!-- Responder "esta regra pega o que eu espero?" antes de descobrir no
-       download errado. -->
-  <div class="card rules-test">
-    <span class="rule-label">{$t("settings.rules.test_title")}</span>
-    <input
-      type="text"
-      bind:value={testUrl}
-      placeholder={$t("settings.rules.test_placeholder") as string}
-    />
-    <button type="button" class="button ghost" onclick={runTest}>
-      {$t("settings.rules.test_run")}
-    </button>
-    {#if testResult}
-      <span class="test-result">{testResult}</span>
-    {/if}
+    <div class="rules-test">
+      <span class="rule-label">{$t("settings.rules.test_title")}</span>
+      <input
+        type="text"
+        bind:value={testUrl}
+        placeholder={$t("settings.rules.test_placeholder") as string}
+      />
+      <button type="button" class="button ghost" onclick={runTest}>
+        {$t("settings.rules.test_run")}
+      </button>
+      {#if testResult}
+        <span class="test-result">{testResult}</span>
+      {/if}
+    </div>
   </div>
 </section>
 
@@ -362,12 +360,13 @@
   }
 
   .rules-actions {
-    margin-top: var(--space-3, 12px);
+    padding: var(--space-3) 0;
+    border-top: var(--hairline) solid var(--separator);
   }
 
   .rules-test {
-    margin-top: var(--space-5, 16px);
-    padding: var(--space-3, 12px);
+    padding: var(--space-3) 0;
+    border-top: var(--hairline) solid var(--separator);
     display: flex;
     align-items: center;
     gap: 8px;

@@ -17,7 +17,6 @@ import {
 import { setMediaPreview } from "./media-preview-store.svelte";
 import { addLog } from "./debug-store.svelte";
 import { recordDownloadComplete } from "./download-stats.svelte";
-import { rpcSyncIdleStats } from "$lib/rpc";
 
 // Best-effort OS notification so completions reach the user when the window is
 // in the background (parity with the in-app toast and the channel feature).
@@ -202,7 +201,6 @@ export async function initDownloadListener(): Promise<() => void> {
       void notifyComplete(d.course_name);
       addLog("info", "download", `Course download complete: ${d.course_name}`);
       recordDownloadComplete(0);
-      void rpcSyncIdleStats();
     } else {
       let msg = tr("toast.download_error", { name: d.course_name });
       if (d.error) msg += ` — ${d.error}`;
@@ -249,7 +247,6 @@ export async function initDownloadListener(): Promise<() => void> {
       void notifyComplete(d.course_name);
       addLog("info", "download", `Udemy download complete: ${d.course_name}`);
       recordDownloadComplete(0);
-      void rpcSyncIdleStats();
       if (d.drm_skipped > 0) {
         showToast("info", tr("toast.drm_skipped", { count: String(d.drm_skipped) }));
         addLog("warn", "download", `${d.drm_skipped} DRM-protected video(s) skipped`, d.course_name);
@@ -304,7 +301,6 @@ export async function initDownloadListener(): Promise<() => void> {
           showToast("success", tr("toast.generic_download_complete", { name: item.title }));
           void notifyComplete(item.title);
           recordDownloadComplete(item.file_size_bytes ?? 0);
-          void rpcSyncIdleStats();
         }
       }
       throttledSyncQueueState(payload);

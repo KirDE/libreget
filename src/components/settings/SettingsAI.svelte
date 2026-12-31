@@ -211,7 +211,7 @@
         <span class="setting-label">{$t('settings.ai.provider')}</span>
         <span class="setting-path">{$t('settings.ai.provider_desc')}</span>
       </div>
-      <select class="input-text select" bind:value={kind} onchange={onKindChange}>
+      <select class="select" bind:value={kind} onchange={onKindChange}>
         <option value="none">{$t('settings.ai.provider_none')}</option>
         {#each kinds as k (k.id)}
           <option value={k.id}>{k.name}</option>
@@ -265,13 +265,15 @@
       </div>
     {/if}
 
-    <div class="divider"></div>
-    <div class="actions-row">
-      <button class="primary-btn" onclick={save}>{$t('settings.ai.save')}</button>
-      {#if kind !== "none"}
-        <button class="ghost-btn" disabled={testing} onclick={runTest}>{$t('settings.ai.test')}</button>
-      {/if}
-    </div>
+    {#if kind !== "none" || savedKind !== "none"}
+      <div class="divider"></div>
+      <div class="actions-row">
+        <button class="primary-btn" onclick={save}>{$t('settings.ai.save')}</button>
+        {#if kind !== "none"}
+          <button class="ghost-btn" disabled={testing} onclick={runTest}>{$t('settings.ai.test')}</button>
+        {/if}
+      </div>
+    {/if}
   </div>
 
   {#if kind !== "none"}
@@ -290,7 +292,7 @@
         </button>
       </div>
       <div class="add-row sum-opts">
-        <select class="input-text select" bind:value={summaryStyle} aria-label={$t('settings.ai.style') as string}>
+        <select class="select" bind:value={summaryStyle} aria-label={$t('settings.ai.style') as string}>
           <option value="short">{$t('settings.ai.style_short')}</option>
           <option value="balanced">{$t('settings.ai.style_balanced')}</option>
           <option value="detailed">{$t('settings.ai.style_detailed')}</option>
@@ -334,7 +336,19 @@
     min-width: 160px;
   }
 
-  .actions-row,
+  .section .setting-path {
+    white-space: normal;
+  }
+
+  .actions-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: var(--space-3) 0;
+    border-top: var(--hairline) solid var(--separator);
+  }
+
   .add-row {
     display: flex;
     gap: 8px;
@@ -347,6 +361,7 @@
   }
 
   .primary-btn {
+    height: var(--control-h);
     padding: 0 16px;
     border: none;
     border-radius: var(--border-radius);
@@ -362,6 +377,7 @@
   }
 
   .ghost-btn {
+    height: var(--control-h);
     padding: 0 16px;
     border: none;
     border-radius: var(--border-radius);
@@ -394,6 +410,15 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    margin-top: var(--space-2);
+  }
+
+  .hist-head .section-title {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--text-dim);
+    margin: 0 0 var(--space-1) var(--space-2);
   }
 
   .link-btn {

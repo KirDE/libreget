@@ -9,7 +9,7 @@ Welcome to LibreGet. This file serves as the definitive reference and operating 
 - **Desktop Framework**: Tauri v2 (`src-tauri/`) with Rust 1.97.0.
 - **Frontend**: SvelteKit / Svelte 5 (`src/`) powered by Vite.
 - **Embedded Plugins**: Statically linked core plugins (`courses`, `telegram`, `convert`) in `src-tauri/plugins/`.
-- **Companion Browser Extension**: `browser-extension/chrome/`.
+- **Companion Browser Extension**: Maintained separately at `OpenSelena/libreget-extension` (linked from Settings via store and release URLs).
 
 ---
 
@@ -64,9 +64,9 @@ Welcome to LibreGet. This file serves as the definitive reference and operating 
 
 ### Local Pre-Commit Verification
 Before pushing to `dev`:
-- `pnpm fmt:rs` : Auto-formats Rust workspace (`cargo fmt`) — enforced automatically via `.githooks/pre-commit` and `.githooks/pre-push`.
+- `pnpm fmt:rs` : Auto-formats Rust workspace (`cargo fmt`), enforced automatically via `.githooks/pre-commit` and `.githooks/pre-push`.
 - `pnpm test` : Runs full Vitest suite (must pass 100%).
-- `pnpm lint:ui <target>` : Required whenever modifying Svelte routes, UI components, or stylesheets — see [.agents/skills/ui-lint/SKILL.md](.agents/skills/ui-lint/SKILL.md).
+- `pnpm lint:ui <target>` : Required whenever modifying Svelte routes, UI components, or stylesheets (see [.agents/skills/ui-lint/SKILL.md](.agents/skills/ui-lint/SKILL.md).
 
 ---
 

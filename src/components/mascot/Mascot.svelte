@@ -3,8 +3,8 @@
 
   type MascotEmotion = "idle" | "downloading" | "error" | "stalled" | "queue" | "complete" | "amazed";
 
-  function emotionToSrc(e: MascotEmotion): string {
-    return `/mascot/${e}.png`;
+  function emotionToBase(e: MascotEmotion): string {
+    return `/mascot/${e}`;
   }
 
   let {
@@ -19,14 +19,16 @@
     bubbleText?: string;
   } = $props();
 
-  let currentSrc = $state("/mascot/idle.png");
+  let currentBase = $state("/mascot/idle");
+  let currentSrc = $derived(`${currentBase}-128.webp`);
+  let currentSrcset = $derived(`${currentBase}-128.webp 1x, ${currentBase}-256.webp 2x`);
   let showCurrent = $state(false);
   let errored = $state(false);
   let transitionTimer: ReturnType<typeof setTimeout> | null = null;
 
   $effect(() => {
-    const target = emotionToSrc(emotion);
-    if (target === currentSrc) {
+    const target = emotionToBase(emotion);
+    if (target === currentBase) {
       if (!untrack(() => errored)) showCurrent = true;
       return;
     }
@@ -37,14 +39,14 @@
     }
 
     if (!untrack(() => showCurrent)) {
-      currentSrc = target;
+      currentBase = target;
       return;
     }
 
     showCurrent = false;
     transitionTimer = setTimeout(() => {
       transitionTimer = null;
-      currentSrc = target;
+      currentBase = target;
     }, 200);
 
     return () => {
@@ -69,6 +71,7 @@
   {#if !errored}
     <img
       src={currentSrc}
+      srcset={currentSrcset}
       alt="LibreGet mascot"
       class="mascot-img"
       class:visible={showCurrent}
@@ -132,6 +135,7 @@
       height var(--duration-base) var(--ease-out);
     pointer-events: none;
     user-select: none;
+    filter: var(--mascot-shadow, drop-shadow(0 4px 12px rgba(0, 0, 0, 0.14)));
   }
 
   .mascot.compact .mascot-img,

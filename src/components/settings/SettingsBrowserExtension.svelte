@@ -16,6 +16,7 @@
   let revealed = $state(false);
   let rotating = $state(false);
   let loading = $state(true);
+  let manualOpen = $state(false);
 
   async function refresh() {
     try {
@@ -94,7 +95,7 @@
 
   onMount(() => {
     // The backend emits `bridge-paired` the moment the extension fetches the
-    // token from GET /v1/pair, so we can flip the countdown into a success
+    // token from POST /v1/pair, so we can flip the countdown into a success
     // state instead of letting it silently expire.
     listen("bridge-paired", () => {
       if (!pairing) return;
@@ -123,9 +124,8 @@
 
 <section class="section">
   <h5 class="section-title">{$t("settings.bridge.title")}</h5>
+  <p class="bridge-intro">{$t("settings.bridge.intro")}</p>
   <div class="card">
-    <p class="bridge-intro">{$t("settings.bridge.intro")}</p>
-
     {#if loading}
       <div class="setting-row">
         <span class="setting-label">{$t("common.loading")}</span>
@@ -164,70 +164,85 @@
         </button>
       </div>
       <div class="divider"></div>
-      <div class="setting-row">
-        <div class="setting-col">
-          <span class="setting-label">{$t("settings.bridge.endpoint_label")}</span>
-          <span class="setting-hint">{info.url}</span>
-        </div>
-        <button class="bridge-action" type="button" onclick={() => copy(info!.url, "url")}>
-          {$t("settings.bridge.copy")}
-        </button>
-      </div>
-      <div class="divider"></div>
-      <div class="setting-row">
-        <div class="setting-col">
-          <span class="setting-label">{$t("settings.bridge.token_label")}</span>
-          <span class="setting-hint token-display">
-            {revealed ? info.token : maskedToken(info.token)}
-          </span>
-        </div>
-        <div class="bridge-actions">
-          <button
-            class="bridge-action"
-            type="button"
-            onclick={() => (revealed = !revealed)}
+      <button
+        type="button"
+        class="manual-toggle"
+        aria-expanded={manualOpen}
+        onclick={() => (manualOpen = !manualOpen)}
+      >
+        <span class="manual-toggle-left">
+          <svg
+            class="manual-chevron"
+            class:open={manualOpen}
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
           >
-            {revealed ? $t("settings.bridge.hide") : $t("settings.bridge.reveal")}
-          </button>
-          <button
-            class="bridge-action"
-            type="button"
-            onclick={() => copy(info!.token, "token")}
-          >
-            {$t("settings.bridge.copy")}
-          </button>
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+          <span>{$t("settings.bridge.manual_pairing")}</span>
+        </span>
+        <span class="manual-toggle-hint">{manualOpen ? $t("settings.bridge.hide_details") : $t("settings.bridge.show_details")}</span>
+      </button>
+      {#if manualOpen}
+        <div class="manual-details">
+          <div class="setting-row">
+            <div class="setting-col">
+              <span class="setting-label">{$t("settings.bridge.endpoint_label")}</span>
+              <span class="setting-hint">{info.url}</span>
+            </div>
+            <button class="bridge-action" type="button" onclick={() => copy(info!.url, "url")}>
+              {$t("settings.bridge.copy")}
+            </button>
+          </div>
+          <div class="divider"></div>
+          <div class="setting-row">
+            <div class="setting-col">
+              <span class="setting-label">{$t("settings.bridge.token_label")}</span>
+              <span class="setting-hint token-display">
+                {revealed ? info.token : maskedToken(info.token)}
+              </span>
+            </div>
+            <div class="bridge-actions">
+              <button
+                class="bridge-action"
+                type="button"
+                onclick={() => (revealed = !revealed)}
+              >
+                {revealed ? $t("settings.bridge.hide") : $t("settings.bridge.reveal")}
+              </button>
+              <button
+                class="bridge-action"
+                type="button"
+                onclick={() => copy(info!.token, "token")}
+              >
+                {$t("settings.bridge.copy")}
+              </button>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="setting-row">
+            <div class="setting-col">
+              <span class="setting-label">{$t("settings.bridge.rotate_label")}</span>
+              <span class="setting-hint">{$t("settings.bridge.rotate_hint")}</span>
+            </div>
+            <button
+              class="bridge-action danger"
+              type="button"
+              disabled={rotating}
+              onclick={rotate}
+            >
+              {rotating ? $t("settings.bridge.rotating") : $t("settings.bridge.rotate")}
+            </button>
+          </div>
         </div>
-      </div>
-      <div class="divider"></div>
-      <div class="setting-row">
-        <div class="setting-col">
-          <span class="setting-label">{$t("settings.bridge.rotate_label")}</span>
-          <span class="setting-hint">{$t("settings.bridge.rotate_hint")}</span>
-        </div>
-        <button
-          class="bridge-action danger"
-          type="button"
-          disabled={rotating}
-          onclick={rotate}
-        >
-          {rotating ? $t("settings.bridge.rotating") : $t("settings.bridge.rotate")}
-        </button>
-      </div>
-      <div class="divider"></div>
-      <div class="setting-row">
-        <div class="setting-col">
-          <span class="setting-label">Official repository</span>
-          <span class="setting-hint">Download release zips (v0.4.5), report issues, or inspect source code.</span>
-        </div>
-        <a
-          class="bridge-action"
-          href="https://github.com/OpenSelena/libreget-extension"
-          target="_blank"
-          rel="noreferrer"
-        >
-          GitHub
-        </a>
-      </div>
+      {/if}
     {/if}
   </div>
 </section>
@@ -276,4 +291,46 @@
   .bridge-action.primary:hover { background: var(--accent-lo, var(--accent)); }
   .bridge-action.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
   .bridge-action.danger:hover { background: rgba(255, 139, 111, 0.1); }
+  .manual-toggle {
+    width: 100%;
+    appearance: none;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 0;
+    cursor: pointer;
+    text-align: left;
+  }
+  .manual-toggle:hover { opacity: 0.9; }
+  .manual-toggle:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+    border-radius: 6px;
+  }
+  .manual-toggle-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .manual-toggle-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .manual-chevron {
+    transition: transform 150ms ease;
+    color: var(--text-muted);
+  }
+  .manual-chevron.open {
+    transform: rotate(90deg);
+  }
+  .manual-details {
+    border-top: 1px solid var(--content-border);
+    padding-left: 16px;
+  }
 </style>

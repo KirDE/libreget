@@ -152,6 +152,10 @@ impl HotmartDownloader {
 
         tokio::fs::create_dir_all(output_dir).await?;
 
+        let max_height = crate::platforms::udemy::downloader::parse_quality_pref(
+            &self.download_settings.video_quality,
+        );
+
         if lesson.has_media {
             let prefix = self.filename_prefix().to_string();
             let media_futures: Vec<_> = lesson
@@ -216,6 +220,7 @@ impl HotmartDownloader {
                                 max_retries,
                                 3,
                                 Some(hls_client),
+                                max_height,
                             )
                             .await;
 
@@ -407,6 +412,7 @@ impl HotmartDownloader {
                                     max_retries,
                                     3,
                                     Some(hls_client),
+                                    max_height,
                                 )
                                 .await
                                 {
@@ -826,13 +832,14 @@ async fn retry_hls_download(
     max_retries: u32,
     max_attempts: u32,
     hls_client: Option<reqwest::Client>,
+    max_height: Option<u32>,
 ) -> anyhow::Result<libreget_core::core::hls_downloader::HlsDownloadResult> {
     let mut last_err = None;
     for attempt in 0..max_attempts {
         if cancel_token.is_cancelled() {
             anyhow::bail!("Download cancelled by user");
         }
-        match MediaProcessor::download_hls(
+        match MediaProcessor::download_hls_with_quality(
             m3u8_url,
             output_path,
             referer,
@@ -841,6 +848,7 @@ async fn retry_hls_download(
             max_concurrent_segments,
             max_retries,
             hls_client.clone(),
+            max_height,
         )
         .await
         {

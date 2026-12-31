@@ -16,7 +16,8 @@
 
   let kind = $derived(icon.startsWith("brand:") ? "brand" : icon.startsWith("app:") ? "app" : "glyph");
   let name = $derived(icon.slice(icon.indexOf(":") + 1));
-  let url = $derived(kind === "brand" ? `/brands/${name}.svg` : kind === "app" ? `/apps/${name}.png` : `/icons/${name}.svg`);
+  let url = $derived(kind === "brand" ? `/brands/${name}.svg` : kind === "app" ? `/apps/${name}-128.webp` : `/icons/${name}.svg`);
+  let appSrcset = $derived(`/apps/${name}-128.webp 1x, /apps/${name}-256.webp 2x`);
   let glyphSize = $derived(Math.round(size * (kind === "brand" ? 0.52 : 0.58)));
   let gradient = $derived(
     via ? `linear-gradient(135deg, ${from} 0%, ${via} 55%, ${to} 100%)` : `linear-gradient(180deg, ${from}, ${to})`,
@@ -24,7 +25,7 @@
 </script>
 
 {#if kind === "app"}
-  <img class="tool-app" class:muted src={url} alt="" width={size} height={size} draggable="false" aria-hidden="true" />
+  <img class="tool-app" class:muted src={url} srcset={appSrcset} alt="" width={size} height={size} draggable="false" aria-hidden="true" />
 {:else}
   <span
     class="tool-icon"

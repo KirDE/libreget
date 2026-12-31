@@ -501,7 +501,6 @@
 
 <section class="section">
   <header class="section-head">
-    <h2 class="section-title">{$t("settings.cookies.title")}</h2>
     <p class="section-intro">{$t("settings.cookies.intro")}</p>
     <div class="head-actions">
       <button type="button" class="ghost-btn" onclick={showExtensionHint}>
@@ -522,24 +521,24 @@
         onImportPaste={() => pasteOpen = true}
       />
     </div>
-    {#if cookiesDir}
-      <p class="dir-hint" title={cookiesDir}>
-        <span>{$t("settings.cookies.dir_label")}</span>
-        <code>{cookiesDir}</code>
-      </p>
-    {/if}
 
-    <label class="managed-toggle">
-      <input
-        type="checkbox"
-        checked={managedOnly}
-        onchange={toggleManagedOnly}
-      />
+    <div class="managed-toggle">
       <div class="managed-toggle-text">
         <span class="managed-toggle-title">{$t("settings.cookies.managed_only_title")}</span>
         <span class="managed-toggle-desc">{$t("settings.cookies.managed_only_desc")}</span>
       </div>
-    </label>
+      <button
+        type="button"
+        class="toggle"
+        class:on={managedOnly}
+        onclick={toggleManagedOnly}
+        role="switch"
+        aria-checked={managedOnly}
+        aria-label={$t("settings.cookies.managed_only_title") as string}
+      >
+        <span class="toggle-knob"></span>
+      </button>
+    </div>
   </header>
 
   {#if bucketList.length > 0}
@@ -621,10 +620,13 @@
 
   <div class="add-generic">
     {#if !genericFormOpen}
-      <button type="button" class="add-toggle" onclick={() => genericFormOpen = true}>
+      <div class="add-generic-copy">
+        <span class="add-generic-title">Other sites</span>
+        <p class="add-hint">{$t("settings.cookies.add_generic_hint")}</p>
+      </div>
+      <button type="button" class="button" onclick={() => genericFormOpen = true}>
         + {$t("settings.cookies.add_generic_title")}
       </button>
-      <p class="add-hint">{$t("settings.cookies.add_generic_hint")}</p>
     {:else}
       <div class="add-form">
         <input
@@ -715,40 +717,18 @@
 <style>
   .section { display: flex; flex-direction: column; gap: 16px; }
   .section-head { display: flex; flex-direction: column; gap: 8px; }
-  .section-title { margin: 0; font-size: 18px; font-weight: 600; color: var(--secondary); }
   .section-intro { margin: 0; color: var(--secondary); font-size: 13px; line-height: 1.5; }
   .head-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
-  .dir-hint {
-    margin: 6px 0 0;
-    font-size: 11px;
-    color: var(--tertiary);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .dir-hint code {
-    font-family: ui-monospace, "Cascadia Code", monospace;
-    background: color-mix(in oklab, var(--button) 50%, transparent);
-    padding: 2px 8px;
-    border-radius: 4px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
-  }
   .managed-toggle {
     display: flex;
-    gap: 10px;
-    align-items: flex-start;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
     margin-top: 10px;
     padding: 10px 12px;
-    background: var(--button);
-    border-radius: var(--border-radius);
-    cursor: pointer;
-  }
-  .managed-toggle input[type="checkbox"] {
-    margin-top: 3px;
-    flex-shrink: 0;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 var(--hairline) var(--content-border);
+    border-radius: var(--radius-lg);
   }
   .bulk-bar {
     display: flex;
@@ -789,18 +769,19 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 7px 14px;
-    background: transparent;
-    border: none;
-    border-radius: 999px;
+    height: var(--control-h);
+    padding: 0 12px;
+    background: var(--surface);
+    border: var(--hairline) solid var(--input-border);
+    border-radius: var(--radius-sm);
     color: var(--secondary);
     font-size: 13px;
     cursor: pointer;
-    transition: border-color 120ms, color 120ms;
+    transition: border-color 120ms, color 120ms, background 120ms;
   }
   .ghost-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
   .ghost-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .ghost-btn.subtle { color: var(--tertiary); }
+  .ghost-btn.subtle { color: var(--text-dim); }
   .loading { display: flex; flex-direction: column; gap: 12px; }
   .skel {
     height: 92px;
@@ -835,23 +816,29 @@
   .empty-state p { margin: 0; font-size: 13px; max-width: 380px; line-height: 1.5; }
   .buckets { display: flex; flex-direction: column; gap: 10px; }
   .add-generic {
-    padding: 14px 18px;
-    border-radius: 14px;
-    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 var(--hairline) var(--content-border);
+    border-radius: var(--radius-lg);
     margin-top: 4px;
   }
-  .add-toggle {
-    background: transparent;
-    border: 0;
-    color: var(--accent);
-    font: inherit;
+  .add-generic-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .add-generic-title {
     font-size: 13px;
     font-weight: 500;
-    cursor: pointer;
-    padding: 0;
+    color: var(--secondary);
   }
-  .add-toggle:hover { filter: brightness(1.2); }
-  .add-hint { margin: 4px 0 0; font-size: 11px; color: var(--tertiary); }
+  .add-hint { margin: 0; font-size: 11px; color: var(--tertiary); }
   .add-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .add-form input {
     flex: 1;

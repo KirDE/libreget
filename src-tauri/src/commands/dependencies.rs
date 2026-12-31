@@ -213,6 +213,14 @@ async fn managed_binary_path(name: &str) -> Option<PathBuf> {
         "yt-dlp" => libreget_core::core::ytdlp::managed_ytdlp_path(),
         "gallery-dl" => {
             let bin_dir = libreget_core::core::dependencies::managed_bin_dir()?;
+            // Intel macOS installs a shell wrapper over gallery-dl-venv; copying
+            // just the wrapper script cannot roll back the venv package.
+            if bin_dir
+                .join(libreget_core::core::dependencies::GALLERYDL_VENV_DIR)
+                .exists()
+            {
+                return None;
+            }
             let target = bin_dir.join(libreget_core::core::dependencies::bin_name("gallery-dl"));
             target.exists().then_some(target)
         }
