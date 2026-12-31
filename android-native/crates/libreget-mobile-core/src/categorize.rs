@@ -234,7 +234,7 @@ Write one short sentence in {} saying what the item is about: the subject, what 
 Reply with JSON only: {{\"items\":[{{\"id\":0,\"caption\":\"\"}}]}}",
         lang()
     );
-    let http = core.http();
+    let http = crate::net::model_client(&core.settings());
     let mut done = 0;
     for chunk in todo.chunks(CAPTION_BATCH) {
         on(done, todo.len());
@@ -358,8 +358,9 @@ Rules:\n\
             brief(a, caption_of(core, a.id).as_deref(), &speech_of(core, a)).to_string() + "\n"
         })
         .collect();
+    let http = crate::net::model_client(&core.settings());
     let (v, u) = llm::chat_json(
-        &core.http(),
+        &http,
         llm,
         &Chat::new(system, vec![Part::Text(lines)])
             .json()
@@ -498,7 +499,7 @@ And a confidence from 0 to 1.\n",
         .iter()
         .map(|(k, n, _)| (k.as_str(), n.as_str()))
         .collect();
-    let http = core.http();
+    let http = crate::net::model_client(&core.settings());
     let mut out = HashMap::new();
     let mut done = 0;
     for chunk in items.chunks(ASSIGN_BATCH) {

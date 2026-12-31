@@ -78,8 +78,10 @@ impl Media {
 
 fn join(base: &Url, u: &str) -> String {
     base.join(u)
-        .map(|x| x.to_string())
-        .unwrap_or_else(|_| u.to_string())
+        .ok()
+        .filter(|next| crate::net::linked_media(base, next))
+        .map(|next| next.to_string())
+        .unwrap_or_default()
 }
 
 /// 解析 `KEY="value",KEY2=value` 形式的属性列表。
@@ -257,7 +259,7 @@ async fn fetch_text(
     headers: &BTreeMap<String, String>,
     jar: &Jar,
 ) -> Result<String> {
-    let mut r = http.get(url);
+    let mut r = http.get(crate::net::media_url(url, true)?);
     for (k, v) in headers {
         r = r.header(k, v);
     }
@@ -459,9 +461,7 @@ fn decrypt(data: &[u8], key: &[u8; 16], iv: &[u8; 16]) -> Result<Vec<u8>> {
 }
 
 fn seq_iv(seq: u64) -> [u8; 16] {
-    let mut iv = [0u8; 16];
-    iv[8..].copy_from_slice(&seq.to_be_bytes());
-    iv
+    u128::from(seq).to_be_bytes()
 }
 
 struct Shared {
@@ -478,7 +478,7 @@ async fn fetch_segment(
     jar: &Jar,
     sh: &Shared,
 ) -> Result<Vec<u8>> {
-    let mut r = http.get(&seg.uri);
+    let mut r = http.get(crate::net::media_url(&seg.uri, true)?);
     for (k, v) in headers {
         r = r.header(k, v);
     }
@@ -539,7 +539,7 @@ async fn fetch_segment(
             if let Some(k) = cache.get(&ku) {
                 *k
             } else {
-                let mut r = http.get(&ku);
+                let mut r = http.get(crate::net::media_url(&ku, true)?);
                 for (hk, hv) in headers {
                     r = r.header(hk, hv);
                 }
@@ -1212,7 +1212,7 @@ async fn fetch_init(
     jar: &Jar,
 ) -> Result<Vec<u8>> {
     let url = init.uri.as_str();
-    let mut r = http.get(url);
+    let mut r = http.get(crate::net::media_url(url, true)?);
     for (k, v) in headers {
         r = r.header(k, v);
     }
@@ -1456,10 +1456,15 @@ seg9.ts
         assert!((m.duration() - 13.509).abs() < 1e-9);
     }
     #[test]
+    fn sequence_iv_is_the_full_big_endian_sequence() {
+        assert_eq!(u128::from_be_bytes(seq_iv(0)), 0);
+        assert_eq!(u128::from_be_bytes(seq_iv(u64::MAX)), u128::from(u64::MAX));
+    }
+    #[test]
     fn aes_roundtrip() {
         use aes::cipher::BlockEncryptMut;
         type Enc = cbc::Encryptor<aes::Aes128>;
-        let key = [7u8; 16];
+        let key = rand::random::<[u8; 16]>();
         let iv = seq_iv(3);
         let plain = b"hello libreget segment data".to_vec();
         let mut buf = plain.clone();

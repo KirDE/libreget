@@ -489,6 +489,11 @@ pub(crate) fn youtube_flaky(f: &Failure) -> bool {
     .any(|k| r.contains(k))
 }
 
+fn media_args(raw: &str) -> Result<[String; 2]> {
+    let target = crate::net::media_url(raw, true)?;
+    Ok(["--".into(), target.to_string()])
+}
+
 async fn run_probe(
     tools: &Toolbox,
     url: &str,
@@ -497,6 +502,13 @@ async fn run_probe(
     extra: &[String],
     auth: Option<&Auth>,
 ) -> std::result::Result<Value, Failure> {
+    let target = media_args(url).map_err(|_| {
+        Failure::new(
+            ErrorCode::Unsupported,
+            tr!("链接不完整"),
+            "Invalid media URL",
+        )
+    })?;
     // 登录状态：临时 cookies 文件只给这一次的 yt-dlp 用，这个函数返回（或者被取消）时 `_cookies` 被丢掉，文件就删了
     let (auth_args, _cookies) = match auth {
         Some(a) => a.ytdlp().map_err(|e| errors::from_anyhow(&e, url))?,
@@ -532,7 +544,7 @@ async fn run_probe(
     for (k, v) in headers {
         c.arg("--add-headers").arg(format!("{k}:{v}"));
     }
-    c.args(auth_args).args(extra).arg(url);
+    c.args(auth_args).args(extra).args(target);
     let r = crate::tools::run_full(c, PROBE_TIMEOUT).await?;
     // 报错进任务记录、错误原文、AI 助手之前，先把 cookie 的值抹掉
     let stderr = match auth {
@@ -1299,9 +1311,14 @@ async fn direct_not_media(http: &reqwest::Client, url: &str, v: &Value) -> Optio
     ) {
         return None;
     }
-    let target = v.get("url").and_then(Value::as_str).unwrap_or(url);
+    let base = crate::net::media_url(url, true).ok()?;
+    let target =
+        crate::net::media_url(v.get("url").and_then(Value::as_str).unwrap_or(url), true).ok()?;
+    if !crate::net::linked_media(&base, &target) {
+        return None;
+    }
     let mut req = http
-        .get(target)
+        .get(target.clone())
         .header("Range", "bytes=0-63")
         .timeout(Duration::from_secs(15));
     for (k, x) in headers_of(v) {
@@ -1324,7 +1341,7 @@ async fn direct_not_media(http: &reqwest::Client, url: &str, v: &Value) -> Optio
         return None;
     };
     let kind = kind_label(what);
-    let raw = format!("generic direct link is not media ({kind}, ext={ext}): {target}");
+    let raw = format!("generic direct link is not media ({kind}, ext={ext})");
     // 失效的短链接（b23.tv 不跳转，回一段「啥都木有」的 JSON）
     let short = url::Url::parse(url)
         .ok()
@@ -2000,7 +2017,7 @@ async fn run_download(
     c.args(&args).args(auth_args);
     match info_json {
         Some(p) => c.arg("--load-info-json").arg(p),
-        None => c.arg(url),
+        None => c.args(media_args(url)?),
     };
     c.stdout(std::process::Stdio::piped())
         .stderr(std::process::Stdio::piped());
@@ -2251,6 +2268,14 @@ pub fn default_name(info: &MediaInfo) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn media_input_is_a_single_positional_url() {
+        assert!(media_args("not-a-link").is_err());
+        assert!(media_args("--exec=id").is_err());
+        let url = "https://media.example/watch?a=1&b=2";
+        assert_eq!(media_args(url).unwrap(), ["--", url]);
+    }
     #[test]
     fn parses_progress() {
         let l = "CAPTAE|P|downloading|1048576|10485760|NA|137";
