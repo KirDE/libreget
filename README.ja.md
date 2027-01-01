@@ -66,7 +66,7 @@ twitch-downloader, subtitle-downloader, epub-reader, spaced-repetition
 </p>
 
 <p align="center">
-  <img src="assets/readme/home.png" alt="LibreGet のホーム画面：URL、マグネットリンク、.torrent を貼り付けると、ファイルがフォルダーに保存されます" width="900" />
+  <img src="assets/readme/home.webp" alt="LibreGet のホーム画面：URL、マグネットリンク、.torrent を貼り付けると、ファイルがフォルダーに保存されます" width="900" />
 </p>
 
 ---
@@ -187,7 +187,7 @@ Windows の `.exe` と同じ場所に `portable.txt`（または `.portable`）�
 ダウンロードページには、ダウンローダーから直接読み取った速度、フェーズ、残り時間が表示されるので、止まったダウンロードは「残り 3 秒」で固まって見えるのではなく、止まっているとわかるように表示されます。中断されたダウンロードは、止まったところから再開されます。レート制限のあるサイトではバックオフ付きでリトライし、サイトごとの接続数も自動で調整されるため、YouTube では最大 16 の並列フラグメントを使い、429 を返すサイトでは接続数を減らします。Python 3.10 以降がある場合、yt-dlp はその Python 上で zipapp として動作し、起動のたびに同梱のバイナリを展開する代わりに 1 秒未満で起動します。
 
 <p align="center">
-  <img src="assets/readme/downloads.png" alt="LibreGet のダウンロードページ：進行中の 4K YouTube ダウンロードのフェーズ、速度、残り時間、実行中の yt-dlp コマンドと、キューに入った項目や完了した項目" width="900" />
+  <img src="assets/readme/downloads.webp" alt="LibreGet のダウンロードページ：YouTube、Instagram、Bilibili の完了したダウンロードを、解像度、ファイルサイズ、ステータスとともに表示" width="900" />
 </p>
 
 ### ウィンドウを開かずに済ませる
@@ -213,7 +213,7 @@ LibreGet は、よく使われるプラットフォーム向けのネイティ�
 一度設定すれば忘れてよいオプション：デフォルトの画質、音声のみの形式（MP3、M4A、Opus、FLAC、WAV）、字幕の言語と形式（SRT、VTT、ASS、埋め込みまたは別ファイル）、サムネイルとメタデータの埋め込み、ファイル名のテンプレート、プラットフォームごとの整理、既存ファイルのスキップ、チャプターごとの分割、速度制限、同時ダウンロード数、プロキシ。ルールを使えば、特定のチャンネルやホストを、毎回確認することなく、指定したフォルダーと画質に振り分けられます。フォロー中のチャンネルはバックグラウンドでチェックされ、新しいアップロードをトレイ通知付きで自動的にダウンロードすることもできます。
 
 <p align="center">
-  <img src="assets/readme/settings.png" alt="LibreGet の設定：Appearance、Downloads、Network、Cookies、Channels、AI、Plugins、Advanced にグループ分けされたサイドバーと、Output、Quality、Subtitles、Clipboard and hotkeys、Per-platform options を含むダウンロードセクション" width="900" />
+  <img src="assets/readme/settings.webp" alt="LibreGet の設定：Appearance、Typography、Downloads、Network、Cookies、Channels、AI、Plugins、Advanced にグループ分けされたサイドバーと、Output、Quality、Subtitles、Clipboard and hotkeys、Per-platform options を含むダウンロードセクション" width="900" />
 </p>
 
 ---
@@ -265,23 +265,23 @@ Firefox：Firefox の横にある **Settings → Plugins → Browser extension �
 </p>
 
 <p align="center">
-  <img src="assets/readme/tools.png" alt="25 のカテゴリを持つ LibreGet のツールハブ：YouTube、音声と字幕、動画編集、オーディオ、Instagram、X、Facebook、Reddit、Pinterest、Twitch、Bilibili、Spotify、音楽、LinkedIn、ゲーム、PDF、ドキュメント、画像、システム、ファイル、ダウンロード、自動化、スマートフォン、AI、CTF と解析" width="900" />
+  <img src="assets/readme/tools.webp" alt="24 のカテゴリを持つ LibreGet のツールハブ：YouTube、音声と字幕、動画編集、オーディオ、Instagram、X、Reddit、Pinterest、Twitch、Bilibili、Spotify、音楽、LinkedIn、ゲーム、PDF、ドキュメント、画像、システム、ファイル、ダウンロード、自動化、スマートフォン、AI、CTF と解析" width="900" />
 </p>
 
 ステータスの凡例：印がないものは利用可能、**beta** は動作するもののすべてのアカウント種別ではテストされていないもの、**planned** は今後の方向性がわかるようにタイルだけが存在し、まだ何もしないものを表します。
 
 <table>
   <tr>
-    <td><img src="assets/readme/tools-instagram.png" alt="LibreGet の Instagram ツール：投稿のダウンロード、一括ダウンロード、リールの音声、ストーリーズ、ハイライト、ストーリーの閲覧者、プロフィールビューアー、HD アバター、プロフィールのダウンロード、フォロー解除、ファン、相互フォロー、フォローを外した人、幽霊フォロワー、ホワイトリスト、データエクスポート、分析、プロフィールの比較、ハッシュタグエクスプローラー、コメント、いいねした人、プレゼント抽選、投稿と予約投稿" /></td>
-    <td><img src="assets/readme/tools-x.png" alt="LibreGet の X / Twitter ツール：投稿のダウンロード、スレッドの展開、投稿の画像化、プロフィール X 線、プロフィールのメディア、高度な検索、ブックマークのエクスポート、フォローを返さない人、X のアーカイブ、Grok" /></td>
+    <td><img src="assets/readme/tools-instagram.webp" alt="LibreGet の Instagram ツール：投稿のダウンロード、一括ダウンロード、リールの音声、ストーリーズ、ハイライト、ストーリーの閲覧者、プロフィールビューアー、HD アバター、プロフィールのダウンロード、フォロー解除、ファン、相互フォロー、フォローを外した人、幽霊フォロワー、ホワイトリスト、データエクスポート、分析、プロフィールの比較、ハッシュタグエクスプローラー、コメント、いいねした人、プレゼント抽選、投稿と予約投稿" /></td>
+    <td><img src="assets/readme/tools-x.webp" alt="LibreGet の X / Twitter ツール：投稿のダウンロード、スレッドの展開、投稿の画像化、プロフィール X 線、プロフィールのメディア、高度な検索、ブックマークのエクスポート、フォローを返さない人、X のアーカイブ、Grok" /></td>
   </tr>
   <tr>
-    <td><img src="assets/readme/tools-pinterest.png" alt="LibreGet の Pinterest ツール：ピンのダウンロード、ボードのバックアップ、プロフィールのバックアップ、AI や広告なしの検索、似ているピン、出典の検索、重複、カラーパレット、オフラインギャラリー、キーワードのアイデア" /></td>
-    <td><img src="assets/readme/tools-pdf.png" alt="LibreGet の PDF ツール：結合、分割、圧縮、変換、OCR、修復、パスワードと権限、透かしと番号付け、余白のトリミング、目次、墨消しのチェック、安全な PDF、PDF から Markdown への変換" /></td>
+    <td><img src="assets/readme/tools-pinterest.webp" alt="LibreGet の Pinterest ツール：ピンのダウンロード、ボードのバックアップ、プロフィールのバックアップ、AI や広告なしの検索、似ているピン、出典の検索、重複、カラーパレット、オフラインギャラリー、キーワードのアイデア" /></td>
+    <td><img src="assets/readme/tools-pdf.webp" alt="LibreGet の PDF ツール：結合、分割、圧縮、変換、OCR、修復、パスワードと権限、透かしと番号付け、余白のトリミング、目次、墨消しのチェック、安全な PDF、PDF から Markdown への変換" /></td>
   </tr>
   <tr>
-    <td><img src="assets/readme/tools-linkedin.png" alt="LibreGet の LinkedIn ツール：データの概要、つながり、メッセージ、プロフィールスコア。すべて公式のデータエクスポートから読み取ります" /></td>
-    <td><img src="assets/readme/tools-ctf.png" alt="LibreGet の CTF と解析のツール：ハッシュと HMAC、ファイルの正体の判別、古典暗号、XOR、エンコーディング、頻度分析" /></td>
+    <td><img src="assets/readme/tools-linkedin.webp" alt="LibreGet の LinkedIn ツール：データの概要、つながり、メッセージ、プロフィールスコア。すべて公式のデータエクスポートから読み取ります" /></td>
+    <td><img src="assets/readme/tools-ctf.webp" alt="LibreGet の CTF と解析のツール：ハッシュと HMAC、ファイルの正体の判別、古典暗号、XOR、エンコーディング、頻度分析" /></td>
   </tr>
 </table>
 
@@ -562,7 +562,7 @@ AI と通信するツールはすべて、**Settings → AI** で設定したプ
 コアプラグインはアプリケーションのバイナリに直接組み込まれているため、実行時のダウンロードや ABI の互換性エラーが起きません。Marketplace ページでは、有効なプラグインと、各プラグインに許可されている操作（イベント、通知、設定、ダウンロードフォルダー、プロキシ、管理対象のツール、ダウンロードキュー）が表示され、設定やオン・オフの切り替えができます。
 
 <p align="center">
-  <img src="assets/readme/marketplace.png" alt="Courses、Telegram、Convert の各プラグインを、バージョン、作者、権限、有効化スイッチとともに一覧表示している LibreGet の Marketplace" width="900" />
+  <img src="assets/readme/marketplace.webp" alt="Media Converter、Course Downloader、Telegram Downloader の各プラグインを、バージョン、作者、説明、有効化スイッチ、Uninstall ボタンとともに一覧表示している LibreGet の Marketplace" width="900" />
 </p>
 
 ### <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="20" height="20" align="center" alt="Courses" /> Courses

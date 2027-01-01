@@ -56,7 +56,7 @@ spicetify, 下载管理器, tauri, rust, svelte.
 </p>
 
 <p align="center">
-  <img src="assets/readme/home.png" alt="LibreGet 主界面：粘贴 URL、磁力链接或 .torrent，文件直接落到你的文件夹" width="900" />
+  <img src="assets/readme/home.webp" alt="LibreGet 主界面：粘贴 URL、磁力链接或 .torrent，文件直接落到你的文件夹" width="900" />
 </p>
 
 ---
@@ -164,7 +164,7 @@ codesign --force --deep --sign - /Applications/libreget.app
 「下载」页面直接从下载器读取速度、阶段和剩余时间，所以卡住的下载看起来就是卡住了，而不是一直停在「剩余 3 秒」。中断的下载从断点继续。被限速的网站会以退避方式重试，每个站点的连接数也会自动调整：YouTube 最多 16 个并行分片，返回 429 的站点则减少。机器上有 Python 3.10 或更新版本时，yt-dlp 会以 zipapp 方式在其上运行，启动不到一秒，不用每次都解包内置的二进制文件。
 
 <p align="center">
-  <img src="assets/readme/downloads.png" alt="LibreGet 下载页面，一个 4K YouTube 视频正在下载，显示阶段、速度、剩余时间和精确的 yt-dlp 命令，以及排队和已完成的条目" width="900" />
+  <img src="assets/readme/downloads.webp" alt="LibreGet 下载页面，显示来自 YouTube、Instagram 和 Bilibili 的已完成下载，包含分辨率、文件大小和状态" width="900" />
 </p>
 
 ### 连窗口都不用开
@@ -190,7 +190,7 @@ LibreGet 为最常用的平台写了原生提取器，其余的交给 [yt-dlp](h
 设置一次就不用再管的选项：默认清晰度、纯音频格式（MP3、M4A、Opus、FLAC 或 WAV）、字幕语言和格式（SRT、VTT、ASS，内嵌或外挂）、封面和元数据嵌入、文件名模板、按平台分文件夹、跳过已有文件、按章节切分、限速、并发数、代理。规则可以把某个频道或域名固定送到指定文件夹和清晰度，不再每次询问。关注的频道会在后台检查，可以自动下载新视频并在托盘通知。
 
 <p align="center">
-  <img src="assets/readme/settings.png" alt="LibreGet 设置：分组侧栏包含外观、下载、网络、Cookie、频道、AI、插件和高级，下载部分包含输出、清晰度、字幕、剪贴板与快捷键、按平台选项" width="900" />
+  <img src="assets/readme/settings.webp" alt="LibreGet 设置：分组侧栏包含外观、排版、下载、网络、Cookie、频道、AI、插件和高级，下载部分包含输出、清晰度、字幕、剪贴板与快捷键、按平台选项" width="900" />
 </p>
 
 ---
@@ -236,19 +236,18 @@ Firefox：**设置 → 插件 → 浏览器扩展 → 更新 / 安装**，点 Fi
 Tools 是 LibreGet 里长到下载之外的那部分。每个方块是一项工作：一条独立的 Rust 命令，JSON 进、JSON 出，这也是让 AI 代理通过内置的 MCP 服务器调用它们的基础。工具区有一个能听懂英文和葡萄牙文的搜索框（输入「legenda」能找到字幕工具），还有平台筛选；只能在 Windows 上运行的工具会在方块上注明，在其他系统上隐藏。
 
 <p align="center">
-  <img src="assets/readme/tools.png" alt="LibreGet 的 Tools 工具区，16 个分类：YouTube、语音与字幕、视频编辑、Instagram、X、Pinterest、Spotify、PDF、文档、图片、系统、文件、下载、自动化、手机和 AI" width="900" />
+  <img src="assets/readme/tools.webp" alt="LibreGet 的 Tools 工具区，24 个分类：YouTube、语音与字幕、视频编辑、音频、Instagram、X、Reddit、Pinterest、Twitch、Bilibili、Spotify、音乐、LinkedIn、游戏、PDF、文档、图片、系统、文件、下载、自动化、手机、AI 和 CTF 与分析" width="900" />
 </p>
 
 状态标记：无标记表示可用，**beta** 表示能用但没在所有类型账号上测过，**计划中** 表示方块已经放上去让你看到方向，但暂时什么都不做。
 
 <table>
   <tr>
-    <td><img src="assets/readme/tools-instagram.png" alt="LibreGet 的 Instagram 工具：下载帖子、批量下载、Reel 音频、快拍、精选、谁看了我的快拍、查看主页、高清头像、下载整个主页、谁没回关、粉丝、互关、谁取关了我、僵尸粉、白名单、数据导出、主页分析、对比主页、话题探索、评论导出、点赞名单、抽奖、发布和定时发布" /></td>
-    <td><img src="assets/readme/tools-x.png" alt="LibreGet 的 X / Twitter 工具：下载帖子、展开长推、帖子转图片、主页透视、主页媒体、高级搜索、导出书签、谁没回关、你的 X 存档和 Grok" /></td>
+    <td><img src="assets/readme/tools-instagram.webp" alt="LibreGet 的 Instagram 工具：下载帖子、批量下载、Reel 音频、快拍、精选、谁看了我的快拍、查看主页、高清头像、下载整个主页、谁没回关、粉丝、互关、谁取关了我、僵尸粉、白名单、数据导出、主页分析、对比主页、话题探索、评论导出、点赞名单、抽奖、发布和定时发布" /></td>
+    <td><img src="assets/readme/tools-x.webp" alt="LibreGet 的 X / Twitter 工具：下载帖子、展开长推、帖子转图片、主页透视、主页媒体、高级搜索、导出书签、谁没回关、你的 X 存档和 Grok" /></td>
   </tr>
   <tr>
-    <td><img src="assets/readme/tools-pinterest.png" alt="LibreGet 的 Pinterest 工具：下载 Pin、画板备份、主页备份、无 AI 无广告搜索、相似 Pin、查找来源、重复项、配色、离线画廊和关键词灵感" /></td>
-    <td><img src="assets/readme/tools-speech.png" alt="LibreGet 的语音与字幕工具：用 whisper.cpp 转写、文字转语音、翻译字幕、按字幕配音，以及计划中的声音克隆、声音设计、人声分离和听写" /></td>
+    <td colspan="2" align="center"><img src="assets/readme/tools-pinterest.webp" alt="LibreGet 的 Pinterest 工具：下载 Pin、画板备份、主页备份、无 AI 无广告搜索、相似 Pin、查找来源、重复项、配色、离线画廊和关键词灵感" width="50%" /></td>
   </tr>
 </table>
 
@@ -420,7 +419,7 @@ Tools 是 LibreGet 里长到下载之外的那部分。每个方块是一项工�
 插件是启动时加载的独立 Rust 库。LibreGet 在第一次启动时安装官方插件集，并自动更新。Marketplace 页面显示已安装的插件、每个插件被允许做什么（事件、通知、设置、下载文件夹、代理、托管工具、下载队列），并且可以隐藏、禁用或卸载任何一个。
 
 <p align="center">
-  <img src="assets/readme/marketplace.png" alt="LibreGet 的 Marketplace，列出 Courses、Telegram 和 Convert 插件，显示版本、作者、权限和启用开关" width="900" />
+  <img src="assets/readme/marketplace.webp" alt="LibreGet 的 Marketplace，列出 Media Converter、Course Downloader 和 Telegram Downloader 插件，显示版本、作者、简介、启用开关和 Uninstall 按钮" width="900" />
 </p>
 
 ### <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="20" height="20" align="center" alt="Courses" /> Courses
