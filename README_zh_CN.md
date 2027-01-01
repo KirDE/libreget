@@ -543,7 +543,7 @@ Tools 中的每个方块都对应一条独立 Rust 命令（JSON 输入输出）
 - **本地模型（Ollama）。** 列出、拉取和删除本地 Ollama 模型。
 - **润色文本。** 使用配置的 AI 服务商改写草稿。*beta*
 - **API 密钥。** 本地保管密钥并测试连接、查余额（OpenRouter、DeepSeek、SiliconFlow、New API），支持导出到 Claude Code、Codex、Cherry Studio、opencode 或 `.env`。
-- **MCP 服务器。** 通过本地桥接和扩展配对令牌以 Model Context Protocol 暴露 37 个 LibreGet 工具。参见[面向 AI 代理的 MCP 服务器](#面向-ai-代理的-mcp-服务器)。*beta*
+- **MCP 服务器。** 通过本地桥接和独立 MCP 令牌（与扩展配对令牌分离）以 Model Context Protocol 暴露 37 个 LibreGet 工具。参见[面向 AI 代理的 MCP 服务器](#面向-ai-代理的-mcp-服务器)。*beta*
 
 ### <img src="https://api.iconify.design/ph/sword.svg?color=%238B949E" width="20" height="20" align="absmiddle" alt="CTF 与分析" /> CTF 与分析（6）
 
@@ -566,7 +566,7 @@ AI 工具使用**设置 > AI** 中配置的服务商（OpenAI、Anthropic 或 Ol
   <img src="assets/readme/illustration-agents.png" alt="企鹅吉祥物在终端与小机器人交换文件和链接" width="900" />
 </p>
 
-在 **Tools > AI > MCP 服务器**中开启后，LibreGet 会通过与浏览器扩展相同的本地桥接（`127.0.0.1:47720` 至 `47729`）和独立令牌，以 Streamable HTTP JSON-RPC（`POST /mcp`）暴露 **37 个工具**。*beta*
+在 **Tools > AI > MCP 服务器**中开启后，LibreGet 会通过本地桥接（`127.0.0.1:47720` 至 `47729`）以 Streamable HTTP JSON-RPC（`POST /mcp`）暴露 **37 个工具**，并由独立于浏览器扩展配对令牌的专用 MCP 令牌保护（该端点会拒绝扩展配对令牌）。可在 **Tools > AI > MCP 服务器**中复制 MCP 令牌或生成的客户端配置。*beta*
 
 暴露的工具覆盖：
 - 下载队列：`download_url`、`download_enqueue`、`downloads_queue`、`download_status`、`download_cancel`、`download_pause`、`download_resume`、`aria2_download`、`gallery_download`

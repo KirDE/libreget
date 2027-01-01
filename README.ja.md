@@ -544,7 +544,7 @@ Tools の各タイルは [`src/lib/tools/catalog.ts`](src/lib/tools/catalog.ts) 
 - **ローカルモデル（Ollama）。** モデルの一覧、取得、削除。
 - **テキストの人間らしい書き換え。** 設定した AI プロバイダーで文章を書き換え。*beta*
 - **API キー。** ローカル保存、接続テスト、残高確認（OpenRouter、DeepSeek、SiliconFlow、New API）、Claude Code / Codex / Cherry Studio / opencode / `.env` 出力。
-- **MCP サーバー。** 拡張機能用ペアリングトークン付きローカルブリッジで 37 ツールを公開。[AI エージェント向け MCP サーバー](#ai-エージェント向け-mcp-サーバー)を参照。*beta*
+- **MCP サーバー。** 拡張機能のペアリングトークンとは別の専用 MCP トークン付きローカルブリッジで 37 ツールを公開。[AI エージェント向け MCP サーバー](#ai-エージェント向け-mcp-サーバー)を参照。*beta*
 
 ### <img src="https://api.iconify.design/ph/sword.svg?color=%238B949E" width="20" height="20" align="absmiddle" alt="CTF と解析" /> CTF と解析 (6)
 
@@ -567,7 +567,7 @@ AI ツールは **Settings > AI** のプロバイダー（OpenAI、Anthropic、O
   <img src="assets/readme/illustration-agents.png" alt="ターミナル前で小さなロボットとファイルやリンクをやり取りするペンギンのマスコット" width="900" />
 </p>
 
-**Tools > AI > MCP server** で有効化すると、拡張機能と同じローカルブリッジ（`127.0.0.1:47720`〜`47729`）とトークンを用い、Streamable HTTP JSON-RPC（`POST /mcp`）で **37 ツール** を公開します。*beta*
+**Tools > AI > MCP server** で有効化すると、ローカルブリッジ（`127.0.0.1:47720`〜`47729`）上の Streamable HTTP JSON-RPC（`POST /mcp`）で **37 ツール** を公開します。ブラウザ拡張機能のペアリングトークンとは別の専用 MCP トークンで保護されており（ペアリングトークンは拒否されます）、MCP トークンや生成されたクライアント設定は **Tools > AI > MCP server** から取得できます。*beta*
 
 公開ツール:
 - キュー/ダウンロード: `download_url`、`download_enqueue`、`downloads_queue`、`download_status`、`download_cancel`、`download_pause`、`download_resume`、`aria2_download`、`gallery_download`

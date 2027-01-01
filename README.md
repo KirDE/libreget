@@ -544,7 +544,7 @@ Parses the official LinkedIn data export archive locally without logging in.
 - **Local models (Ollama).** List, pull, and delete local Ollama models.
 - **Humanize text.** Rewrite drafts using your configured AI provider. *beta*
 - **API keys.** Store keys and accounts locally, test connections, check balances (OpenRouter, DeepSeek, SiliconFlow, New API), and export configs to Claude Code, Codex, Cherry Studio, opencode, or `.env`.
-- **MCP server.** Expose 37 LibreGet tools over the Model Context Protocol on the local bridge behind the extension pairing token. See [MCP server for AI agents](#mcp-server-for-ai-agents). *beta*
+- **MCP server.** Expose 37 LibreGet tools over the Model Context Protocol on the local bridge behind a dedicated MCP token (separate from the extension pairing token). See [MCP server for AI agents](#mcp-server-for-ai-agents). *beta*
 
 ### <img src="https://api.iconify.design/ph/sword.svg?color=%238B949E" width="20" height="20" align="absmiddle" alt="CTF and analysis" /> CTF and analysis (6)
 
@@ -567,7 +567,7 @@ AI tools use the provider configured in **Settings > AI** (OpenAI, Anthropic, or
   <img src="assets/readme/illustration-agents.png" alt="Penguin mascot at a terminal exchanging files and links with a small robot" width="900" />
 </p>
 
-Enable the MCP server under **Tools > AI > MCP server**. LibreGet exposes **37 tools** over Streamable HTTP JSON-RPC (`POST /mcp`) on the same local bridge (`127.0.0.1:47720` to `47729`) and per-install token used by the browser extension. *beta*
+Enable the MCP server under **Tools > AI > MCP server**. LibreGet exposes **37 tools** over Streamable HTTP JSON-RPC (`POST /mcp`) on the local bridge (`127.0.0.1:47720` to `47729`), protected by a dedicated MCP token separate from the browser extension pairing token (the endpoint rejects the pairing token). Copy the MCP token or generated client configuration from **Tools > AI > MCP server**. *beta*
 
 Exposed tools cover:
 - Download queue: `download_url`, `download_enqueue`, `downloads_queue`, `download_status`, `download_cancel`, `download_pause`, `download_resume`, `aria2_download`, `gallery_download`
