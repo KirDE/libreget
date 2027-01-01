@@ -759,11 +759,28 @@ impl InstagramDownloader {
     }
 
     fn extract_media_from_embed(data: &serde_json::Value) -> anyhow::Result<InstagramMedia> {
-        if let Some(video_url) = data.get("gql_data").and_then(|g| {
+        let media = data.get("gql_data").and_then(|g| {
             g.get("shortcode_media")
                 .or_else(|| g.get("xdt_shortcode_media"))
-        }) {
-            return Self::extract_media_from_gql(video_url);
+        });
+        // The embed can identify a cover even when the inner media has no type.
+        match data.pointer("/context/type").and_then(|v| v.as_str()) {
+            Some("GraphSidecar")
+                if media.is_none_or(|m| m.get("edge_sidecar_to_children").is_none()) =>
+            {
+                return Err(IncompleteCarousel.into());
+            }
+            Some("GraphVideo")
+                if media.unwrap_or(data)["video_url"]
+                    .as_str()
+                    .is_none_or(str::is_empty) =>
+            {
+                return Err(anyhow!("No video found in embed"));
+            }
+            _ => {}
+        }
+        if let Some(media) = media {
+            return Self::extract_media_from_gql(media);
         }
 
         if let Some(video_url) = data.get("video_url").and_then(|v| v.as_str()) {
@@ -1114,6 +1131,25 @@ mod tests {
             "B7"
         )
         .is_err());
+    }
+
+    #[test]
+    fn embed_context_rejects_video_and_sidecar_covers_without_inner_type() {
+        for kind in ["GraphVideo", "GraphSidecar"] {
+            let mut data = serde_json::json!({
+                "context": {"type": kind},
+                "display_url": "cover.jpg"
+            });
+            for key in [None, Some("shortcode_media"), Some("xdt_shortcode_media")] {
+                if let Some(key) = key {
+                    data["gql_data"] = serde_json::json!({(key): {"display_url": "cover.jpg"}});
+                }
+                let result = InstagramDownloader::extract_media_from_embed(&data);
+                assert!(
+                    matches!(result, Err(e) if e.is::<IncompleteCarousel>() == (kind == "GraphSidecar"))
+                );
+            }
+        }
     }
 
     #[test]

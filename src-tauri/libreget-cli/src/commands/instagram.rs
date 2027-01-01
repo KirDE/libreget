@@ -1,5 +1,7 @@
 use anyhow::{anyhow, ensure, Context, Result};
-use libreget_core::core::tools::instagram::{media::MediaItem, profile, IgClient, Session};
+use libreget_core::core::tools::instagram::{
+    media::MediaItem, profile, IgClient, IgError, Session,
+};
 use libreget_core::models::media::{MediaInfo, MediaType, VideoQuality};
 
 /// Reuse the desktop Instagram tools with the account imported by the CLI.
@@ -13,12 +15,27 @@ pub(super) async fn resolve_story(username: &str, id: &str) -> Result<(MediaInfo
     let session = Session::from_netscape(&contents)
         .context("The default account needs a valid Instagram session")?;
     let client = IgClient::new(session)?;
-    let user = profile::resolve_username(&client, username).await?;
+    story_by_username(
+        username,
+        id,
+        async |name| profile::resolve_username(&client, name).await,
+        async |pk| profile::stories_of(&client, pk).await,
+    )
+    .await
+}
+
+async fn story_by_username(
+    username: &str,
+    id: &str,
+    lookup: impl AsyncFnOnce(&str) -> Result<profile::UserInfo, IgError>,
+    stories: impl AsyncFnOnce(&str) -> Result<Vec<MediaItem>, IgError>,
+) -> Result<(MediaInfo, String)> {
+    let user = lookup(username).await?;
     ensure!(
-        user.username.eq_ignore_ascii_case(username),
+        !user.pk.is_empty() && user.username.eq_ignore_ascii_case(username),
         "Instagram returned a different account"
     );
-    let items = profile::stories_of(&client, &user.pk).await?;
+    let items = stories(&user.pk).await?;
     select_story(items, username, id)
 }
 
@@ -87,6 +104,45 @@ mod tests {
             data["video_versions"] = json!([{"url": "https://example.org/story.mp4"}]);
         }
         parse_item(&data).unwrap()
+    }
+
+    #[tokio::test]
+    async fn numeric_username_uses_the_verified_account_id() {
+        let lookup = async |name: &str| {
+            assert_eq!(name, "00123");
+            Ok(profile::UserInfo {
+                username: name.to_owned(),
+                pk: "456".into(),
+                ..Default::default()
+            })
+        };
+        let (info, id) = story_by_username("00123", ID, lookup, async |pk| {
+            assert_eq!(pk, "456");
+            let mut item = story(ID, false);
+            item.username = "00123".into();
+            Ok(vec![item])
+        })
+        .await
+        .unwrap();
+        assert_eq!(info.author, "00123");
+        assert_eq!(id, ID);
+
+        for (name, pk) in [("other", "456"), ("00123", "")] {
+            let result = story_by_username(
+                "00123",
+                ID,
+                async |_| {
+                    Ok(profile::UserInfo {
+                        username: name.into(),
+                        pk: pk.into(),
+                        ..Default::default()
+                    })
+                },
+                async |_| panic!("unexpected fetch for an unverified account"),
+            )
+            .await;
+            assert!(result.is_err());
+        }
     }
 
     #[test]
