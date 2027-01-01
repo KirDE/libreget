@@ -3649,7 +3649,32 @@ impl AudioOptions<'_> {
     }
 }
 
-fn track_template(mut template: String, selection: Option<&AudioSelection>) -> String {
+fn track_trim_limit(dir: &str, tag: &str, windows: bool) -> anyhow::Result<Option<usize>> {
+    // yt-dlp slices the whole expanded path, in characters. A directory field
+    // such as %(uploader)s has no known length until yt-dlp expands it.
+    if dir.contains('%') {
+        return Ok(None);
+    }
+    let budget = if windows {
+        250_usize
+            .saturating_sub(dir.encode_utf16().count())
+            .min(200)
+    } else {
+        200
+    };
+    anyhow::ensure!(
+        budget >= tag.len(),
+        "Output path too long for the selected audio track. Choose a shorter directory."
+    );
+    Ok(Some(dir.chars().count() + budget))
+}
+
+fn track_template(
+    mut template: String,
+    selection: Option<&AudioSelection>,
+    max_name: usize,
+) -> anyhow::Result<(String, Option<usize>)> {
+    let mut trim = Some(max_name);
     if let Some(AudioSelection {
         format_id: Some(id),
         language,
@@ -3689,9 +3714,11 @@ fn track_template(mut template: String, selection: Option<&AudioSelection>) -> S
             Some(AudioTrackKind::Description) => tag.push_str(".description"),
             None => {}
         }
-        template.insert_str(start, &format!("[audio-{tag}] "));
+        let prefix = format!("[audio-{tag}] ");
+        trim = track_trim_limit(&template[..start], &prefix, cfg!(windows))?;
+        template.insert_str(start, &prefix);
     }
-    template
+    Ok((template, trim))
 }
 
 fn requested_format_unavailable(stderr_lower: &str) -> bool {
@@ -3774,10 +3801,11 @@ pub async fn download_video<'a>(
     let template = filename_template
         .map(|t| t.to_string())
         .unwrap_or_else(|| format!("%(title).{}s.%(ext)s", max_name));
-    let output_template = output_dir
-        .join(track_template(template, audio.selection))
-        .to_string_lossy()
-        .to_string();
+    let (output_template, trim) = track_template(
+        output_dir.join(template).to_string_lossy().into_owned(),
+        audio.selection,
+        max_name,
+    )?;
 
     std::fs::create_dir_all(output_dir)?;
 
@@ -4050,8 +4078,6 @@ pub async fn download_video<'a>(
         "3".to_string(),
         "--retry-sleep".to_string(),
         "exp=1:30".to_string(),
-        "--trim-filenames".to_string(),
-        max_name.to_string(),
         "--no-playlist".to_string(),
         "--newline".to_string(),
         "--progress-delta".to_string(),
@@ -4062,6 +4088,9 @@ pub async fn download_video<'a>(
         output_template.clone(),
         "--skip-unavailable-fragments".to_string(),
     ]);
+    if let Some(limit) = trim {
+        base_args.extend(["--trim-filenames".to_string(), limit.to_string()]);
+    }
 
     base_args.extend(proxy_args());
 
@@ -6226,7 +6255,10 @@ mod tests {
     #[test]
     fn track_names_are_distinct_even_if_the_title_is_trimmed() {
         let template = "%(uploader)s/%(title).200s.%(ext)s";
-        assert_eq!(track_template(template.into(), None), template);
+        assert_eq!(
+            track_template(template.into(), None, 126).unwrap(),
+            (template.to_owned(), Some(126))
+        );
         for id in ["251-0", "251-1"] {
             let track = AudioSelection {
                 format_id: Some(id.into()),
@@ -6234,7 +6266,8 @@ mod tests {
                 kind: Some(AudioTrackKind::Original),
                 output: None,
             };
-            let name = track_template(template.into(), Some(&track));
+            let (name, trim) = track_template(template.into(), Some(&track), 200).unwrap();
+            assert_eq!(trim, None);
             assert!(name.starts_with(&format!("%(uploader)s/[audio-{id}-ja.original] ")));
             for (dir, filename) in [
                 ("", "%(title|unknown/name)s.%(ext)s"),
@@ -6243,11 +6276,43 @@ mod tests {
                 ("%%(date)/", "%(upload_date>%Y/%m/%d)s.%(ext)s"),
             ] {
                 assert_eq!(
-                    track_template(format!("{dir}{filename}"), Some(&track)),
+                    track_template(format!("{dir}{filename}"), Some(&track), 200)
+                        .unwrap()
+                        .0,
                     format!("{dir}[audio-{id}-ja.original] {filename}")
                 );
             }
         }
+    }
+
+    #[test]
+    fn track_trim_includes_directory_and_never_splits_the_tag() {
+        let tag = "[audio-251-0-es] ";
+        let windows_dir = format!("C:\\{}\\", "a".repeat(121));
+        assert_eq!(
+            track_trim_limit(&windows_dir, tag, true).unwrap(),
+            Some(250)
+        );
+        assert!(track_trim_limit(&"a".repeat(240), tag, true).is_err());
+        assert_eq!(track_trim_limit("動画/", tag, false).unwrap(), Some(203));
+        assert_eq!(track_trim_limit("%(uploader)s/", tag, true).unwrap(), None);
+
+        let dir = format!("/{}/", "a".repeat(188));
+        let mut names = Vec::new();
+        for id in ["251-0", "251-1"] {
+            let track = AudioSelection {
+                format_id: Some(id.into()),
+                language: Some("es".into()),
+                kind: None,
+                output: None,
+            };
+            let (name, trim) =
+                track_template(format!("{dir}%(title)s.%(ext)s"), Some(&track), 200).unwrap();
+            let trimmed = name.chars().take(trim.unwrap()).collect::<String>();
+            assert!(trimmed.starts_with(&format!("{dir}[audio-{id}-es] ")));
+            names.push(trimmed);
+        }
+        assert_ne!(names[0], names[1]);
     }
 
     #[test]
