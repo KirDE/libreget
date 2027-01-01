@@ -76,9 +76,9 @@ Before pushing to `dev`:
 
 GitHub Issues at OpenSelena/libreget via the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
-### Triage labels
+### Issue labels
 
-Canonical triage roles (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+Type (`bug`, `enhancement`, `documentation`), area (`downloads`, `extension`, `i18n`, `ui`, `macos`, `windows`), and status (`needs-info`, `wontfix`, `duplicate`, `invalid`, `question`, `help wanted`, `good first issue`). See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
