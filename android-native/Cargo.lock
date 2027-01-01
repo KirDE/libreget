@@ -2113,7 +2113,7 @@ dependencies = [
 
 [[package]]
 name = "libreget-mobile"
-version = "1.0.3"
+version = "1.0.2"
 dependencies = [
  "anyhow",
  "jni",
@@ -2138,7 +2138,7 @@ dependencies = [
 
 [[package]]
 name = "libreget-mobile-core"
-version = "1.0.3"
+version = "1.0.2"
 dependencies = [
  "aes",
  "anyhow",
@@ -2248,7 +2248,7 @@ dependencies = [
 
 [[package]]
 name = "libreget-remote"
-version = "1.0.3"
+version = "1.0.2"
 dependencies = [
  "anyhow",
  "axum",

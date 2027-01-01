@@ -95,7 +95,7 @@
 
   onMount(() => {
     // The backend emits `bridge-paired` the moment the extension fetches the
-    // token from GET /v1/pair, so we can flip the countdown into a success
+    // token from POST /v1/pair, so we can flip the countdown into a success
     // state instead of letting it silently expire.
     listen("bridge-paired", () => {
       if (!pairing) return;
@@ -186,9 +186,9 @@
           >
             <path d="M9 18l6-6-6-6" />
           </svg>
-          <span>Manual pairing</span>
+          <span>{$t("settings.bridge.manual_pairing")}</span>
         </span>
-        <span class="manual-toggle-hint">{manualOpen ? "Hide details" : "Show details"}</span>
+        <span class="manual-toggle-hint">{manualOpen ? $t("settings.bridge.hide_details") : $t("settings.bridge.show_details")}</span>
       </button>
       {#if manualOpen}
         <div class="manual-details">

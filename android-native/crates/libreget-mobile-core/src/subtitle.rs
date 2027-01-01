@@ -711,7 +711,7 @@ pub async fn translate(core: &Core, cues: &[Cue], to: &str) -> Result<Vec<Cue>> 
         ));
     }
     let llm = crate::llm::Llm::from_settings(&s).expect("地址和模型都有");
-    translate_with(&core.http(), &llm, cues, to).await
+    translate_with(&crate::net::model_client(&s), &llm, cues, to).await
 }
 
 pub use crate::llm::Llm;

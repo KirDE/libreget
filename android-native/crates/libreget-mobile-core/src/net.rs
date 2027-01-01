@@ -621,6 +621,95 @@ pub fn safe_redirect_policy(max_hops: usize) -> reqwest::redirect::Policy {
     })
 }
 
+fn public_name(host: &str) -> bool {
+    let host = host.trim_end_matches('.').to_ascii_lowercase();
+    host.parse::<std::net::IpAddr>().is_err()
+        && host.contains('.')
+        && ![".localhost", ".local", ".lan", ".internal", ".home.arpa"]
+            .iter()
+            .any(|suffix| host.ends_with(suffix))
+}
+
+fn valid_media_url(url: &url::Url, allow_loopback: bool) -> bool {
+    if !matches!(url.scheme(), "http" | "https")
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.port() == Some(0)
+    {
+        return false;
+    }
+    match url.host() {
+        Some(url::Host::Ipv4(ip)) => {
+            is_public_ip(ip.into()) || (allow_loopback && ip.is_loopback())
+        }
+        Some(url::Host::Ipv6(ip)) => {
+            is_public_ip(ip.into()) || (allow_loopback && ip.is_loopback())
+        }
+        Some(url::Host::Domain(host)) => {
+            public_name(host) || (allow_loopback && host.eq_ignore_ascii_case("localhost"))
+        }
+        None => false,
+    }
+}
+
+pub fn media_url(raw: &str, allow_loopback: bool) -> anyhow::Result<url::Url> {
+    if raw.len() <= 65_536 && !raw.chars().any(char::is_control) {
+        if let Ok(url) = url::Url::parse(raw.trim()) {
+            if valid_media_url(&url, allow_loopback) {
+                return Ok(url);
+            }
+        }
+    }
+    anyhow::bail!(crate::tr!("链接不完整"))
+}
+
+pub(crate) fn linked_media(base: &url::Url, target: &url::Url) -> bool {
+    valid_media_url(target, base.origin() == target.origin())
+}
+
+fn public_media_addresses(addresses: &[std::net::SocketAddr]) -> bool {
+    !addresses.is_empty() && addresses.iter().all(|addr| is_public_ip(addr.ip()))
+}
+
+#[derive(Clone, Copy)]
+enum HttpTarget {
+    Media,
+    ConfiguredModel,
+}
+
+impl HttpTarget {
+    fn allows(self, host: &str, addresses: &[std::net::SocketAddr]) -> bool {
+        match self {
+            Self::Media if public_name(host) => public_media_addresses(addresses),
+            _ => !addresses.is_empty(),
+        }
+    }
+}
+
+impl reqwest::dns::Resolve for HttpTarget {
+    fn resolve(&self, name: reqwest::dns::Name) -> reqwest::dns::Resolving {
+        let target = *self;
+        Box::pin(async move {
+            let addresses: Vec<_> = tokio::net::lookup_host((name.as_str(), 0)).await?.collect();
+            if !target.allows(name.as_str(), &addresses) {
+                if addresses.is_empty() {
+                    return Err("Host has no addresses".into());
+                }
+                return Err("Non-public media address".into());
+            }
+            Ok(Box::new(addresses.into_iter()) as reqwest::dns::Addrs)
+        })
+    }
+}
+
+fn checked_client(builder: reqwest::ClientBuilder, target: HttpTarget) -> reqwest::ClientBuilder {
+    let builder = builder.dns_resolver(std::sync::Arc::new(target));
+    if matches!(target, HttpTarget::ConfiguredModel) {
+        return builder.redirect(reqwest::redirect::Policy::none());
+    }
+    builder.redirect(downgrade_redirect_policy(10))
+}
+
 fn downgrade_redirect_policy(max_hops: usize) -> reqwest::redirect::Policy {
     reqwest::redirect::Policy::custom(move |attempt| {
         if attempt.previous().len() >= max_hops {
@@ -631,7 +720,12 @@ fn downgrade_redirect_policy(max_hops: usize) -> reqwest::redirect::Policy {
             .last()
             .is_some_and(|prev| prev.scheme() == "https")
             && attempt.url().scheme() == "http";
-        if is_downgrade {
+        let public_to_private = attempt
+            .previous()
+            .first()
+            .is_some_and(|base| check_public_url(base).is_ok())
+            && check_public_url(attempt.url()).is_err();
+        if is_downgrade || public_to_private {
             return attempt.stop();
         }
         attempt.follow()
@@ -643,10 +737,18 @@ pub fn build_client(s: &Settings) -> reqwest::Client {
     build_with(&effective(s))
 }
 
+/// Configured model client: skips media DNS restrictions so local/LAN LLM endpoints keep working.
+pub(crate) fn model_client(s: &Settings) -> reqwest::Client {
+    build_for(&effective(s), HttpTarget::ConfiguredModel)
+}
+
 pub fn build_with(eff: &Effective) -> reqwest::Client {
+    build_for(eff, HttpTarget::Media)
+}
+
+fn build_for(eff: &Effective, target: HttpTarget) -> reqwest::Client {
     let mut b = reqwest::Client::builder()
         .user_agent(UA)
-        .redirect(downgrade_redirect_policy(10))
         .connect_timeout(Duration::from_secs(15));
     if eff.unknown {
         // 读不到系统代理：交给 reqwest 自己读（macos-system-configuration / 环境变量）
@@ -665,7 +767,11 @@ pub fn build_with(eff: &Effective) -> reqwest::Client {
     if let Some(tls) = platform_tls() {
         b = b.use_preconfigured_tls(tls);
     }
-    b.build().unwrap_or_else(|_| reqwest::Client::new())
+    checked_client(b, target).build().unwrap_or_else(|_| {
+        checked_client(reqwest::Client::builder().no_proxy(), target)
+            .build()
+            .expect("default HTTP client")
+    })
 }
 
 // ------------------------------------------------------------------ 手机上的证书校验
@@ -1209,6 +1315,49 @@ org.gnome.system.proxy.https port 7890
             .unwrap();
         assert_eq!(resp.status().as_u16(), 302);
         assert_eq!(hits_b.load(std::sync::atomic::Ordering::SeqCst), 0);
+    }
+
+    #[test]
+    fn media_targets_keep_local_inputs_separate_from_public_links() {
+        let public = media_url("https://media.example/watch", false).unwrap();
+        let local = media_url("http://127.0.0.1:8000/movie", true).unwrap();
+        assert!(linked_media(&local, &local.join("chunk").unwrap()));
+        assert!(!linked_media(&public, &local));
+        assert!(linked_media(&public, &public.join("chunk").unwrap()));
+        assert!(!linked_media(
+            &local,
+            &url::Url::parse("http://127.0.0.1:9000/").unwrap()
+        ));
+        for invalid in [
+            "not-a-link",
+            "ftp://media.example/test",
+            "http://localhost/",
+            "http://[::1]/",
+            "https://media.example/\n",
+            "http://192.168.1.1/",
+        ] {
+            assert!(media_url(invalid, false).is_err(), "{invalid}");
+        }
+    }
+
+    #[test]
+    fn media_resolution_rejects_non_public_address_sets() {
+        let public = std::net::SocketAddr::from(([8, 8, 8, 8], 0));
+        let local = std::net::SocketAddr::from(([127, 0, 0, 1], 0));
+        assert!(public_media_addresses(&[public]));
+        assert!(!public_media_addresses(&[public, local]));
+        assert!(!public_media_addresses(&[]));
+        assert!(!public_name("127.0.0.1"));
+        assert!(!public_name("printer.local"));
+        assert!(public_name("media.example"));
+    }
+
+    #[test]
+    fn configured_model_allows_private_network_without_relaxing_media() {
+        let private = std::net::SocketAddr::from(([192, 168, 1, 10], 0));
+        assert!(!HttpTarget::Media.allows("media.example", &[private]));
+        assert!(HttpTarget::ConfiguredModel.allows("ollama.example", &[private]));
+        assert!(!HttpTarget::ConfiguredModel.allows("ollama.example", &[]));
     }
 
     #[tokio::test]
