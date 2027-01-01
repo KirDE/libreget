@@ -3672,29 +3672,43 @@ fn track_trim_limit(dir: &str, tag: &str, windows: bool) -> anyhow::Result<Optio
 // yt-dlp's path trim counts characters, but the filesystem may limit a
 // component in bytes. Bound the filename fields even for dynamic directories.
 fn bound_track_fields(filename: &str, budget: usize) -> anyhow::Result<String> {
-    let field = regex::Regex::new(r"%%|%\(([^)]+)\)(?:\.(\d+))?[sB]")?;
+    let field = regex::Regex::new(r"%%|%\(([^)]+)\)(#?)(?:\.(\d+))?([sBS])")?;
     let fields: Vec<_> = field
         .captures_iter(filename)
-        .filter(|c| c.get(1).is_some_and(|key| key.as_str() != "ext"))
+        .filter(|c| {
+            // yt-dlp zero-pads these numbering fields only with the original format.
+            c.get(1).is_some_and(|key| {
+                !matches!(
+                    key.as_str(),
+                    "ext" | "autonumber" | "playlist_index" | "playlist_autonumber"
+                )
+            })
+        })
         .collect();
     if fields.is_empty() {
         return Ok(filename.to_owned());
     }
     let fixed = filename.len() - fields.iter().map(|c| c[0].len()).sum::<usize>();
     let per_field = budget.saturating_sub(fixed) / fields.len();
-    anyhow::ensure!(
-        per_field > 0,
-        "Filename template too long for the selected audio track"
-    );
     let mut result = filename.to_owned();
-    for c in fields.iter().rev() {
-        let limit = c
-            .get(2)
-            .and_then(|n| n.as_str().parse().ok())
-            .unwrap_or(per_field);
+    for c in fields.into_iter().rev() {
+        let Some(field) = c.get(0) else { continue };
+        // S must keep yt-dlp's filename sanitization. Its precision counts
+        // characters, which can take up to four bytes each in UTF-8.
+        let (cap, kind) = if &c[4] == "S" {
+            (per_field / 4, 'S')
+        } else {
+            (per_field, 'B')
+        };
+        anyhow::ensure!(
+            cap > 0,
+            "Filename template too long for the selected audio track"
+        );
+        let precision = c.get(3).and_then(|n| n.as_str().parse::<usize>().ok());
+        let limit = precision.unwrap_or(cap).min(cap);
         result.replace_range(
-            c.get(0).unwrap().range(),
-            &format!("%({}).{}B", &c[1], limit.min(per_field)),
+            field.range(),
+            &format!("%({}){}.{limit}{kind}", &c[1], &c[2]),
         );
     }
     Ok(result)
@@ -6339,6 +6353,12 @@ mod tests {
             "%%(title)s %(channel).12B.%(ext)s"
         );
         assert!(bound_track_fields(filename, 10).is_err());
+        let numbered = "%(autonumber)s-%(playlist_index)s-%(playlist_autonumber)s.%(ext)s";
+        assert_eq!(bound_track_fields(numbered, 180).unwrap(), numbered);
+        assert_eq!(
+            bound_track_fields("%(title)S - %(channel)#S.%(ext)s", 191).unwrap(),
+            "%(title).22S - %(channel)#.22S.%(ext)s"
+        );
     }
 
     #[test]
