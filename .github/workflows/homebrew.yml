@@ -1,0 +1,52 @@
+# Opens a PR in OpenSelena/homebrew-tap to bump the libreget cask after each
+# published release. Requires the HOMEBREW_TAP_TOKEN secret: a fine-grained PAT
+# scoped to OpenSelena/homebrew-tap with Contents (read/write) and Pull requests
+# (read/write).
+name: Publish to Homebrew tap
+
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish (e.g. v1.0.2)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  bump-cask:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/homebrew/brew:main # zizmor: ignore[unpinned-images]
+    steps:
+      - name: Check Homebrew tap token
+        id: gate
+        env:
+          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          if [ -z "$HOMEBREW_TAP_TOKEN" ]; then
+            echo "::warning::HOMEBREW_TAP_TOKEN secret not set - skipping Homebrew tap PR"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open cask bump PR
+        if: steps.gate.outputs.skip != 'true'
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          HOMEBREW_GIT_NAME: github-actions[bot]
+          HOMEBREW_GIT_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Invalid release tag: $TAG"
+            exit 1
+          fi
+          brew tap OpenSelena/tap
+          brew trust --tap OpenSelena/tap
+          brew bump-cask-pr --no-browse --no-fork --version "$version" OpenSelena/tap/libreget
