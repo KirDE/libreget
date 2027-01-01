@@ -13,7 +13,7 @@ pub(super) async fn resolve_story(username: &str, id: &str) -> Result<(MediaInfo
     let session = Session::from_netscape(&contents)
         .context("The default account needs a valid Instagram session")?;
     let client = IgClient::new(session)?;
-    let user = profile::resolve_user(&client, username).await?;
+    let user = profile::resolve_username(&client, username).await?;
     ensure!(
         user.username.eq_ignore_ascii_case(username),
         "Instagram returned a different account"

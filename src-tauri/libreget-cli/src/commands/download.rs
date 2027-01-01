@@ -61,6 +61,13 @@ pub async fn execute(
         story_id,
     } = common::resolve_media_info(&registry, &url).await?;
 
+    if audio_only
+        && platform.name() == "instagram"
+        && !info.available_qualities.iter().any(|q| q.format == "ytdlp")
+    {
+        anyhow::bail!("--audio-only is unsupported for direct Instagram downloads");
+    }
+
     if !json_mode {
         pb.set_message(format!(
             "Starting {} download: {}",

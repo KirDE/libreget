@@ -1065,6 +1065,10 @@ mod tests {
     fn story_requires_a_single_numeric_media_id() {
         let target = InstagramDownloader::story_target;
         assert_eq!(
+            target("https://www.instagram.com/stories/00123/456/").unwrap(),
+            Some(("00123".into(), "456".into()))
+        );
+        assert_eq!(
             target("https://www.instagram.com/stories/Alice.a/3811480328699137079/?x=1").unwrap(),
             Some(("alice.a".into(), "3811480328699137079".into()))
         );
