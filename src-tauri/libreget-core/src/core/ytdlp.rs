@@ -3669,6 +3669,37 @@ fn track_trim_limit(dir: &str, tag: &str, windows: bool) -> anyhow::Result<Optio
     Ok(Some(dir.chars().count() + budget))
 }
 
+// yt-dlp's path trim counts characters, but the filesystem may limit a
+// component in bytes. Bound the filename fields even for dynamic directories.
+fn bound_track_fields(filename: &str, budget: usize) -> anyhow::Result<String> {
+    let field = regex::Regex::new(r"%%|%\(([^)]+)\)(?:\.(\d+))?[sB]")?;
+    let fields: Vec<_> = field
+        .captures_iter(filename)
+        .filter(|c| c.get(1).is_some_and(|key| key.as_str() != "ext"))
+        .collect();
+    if fields.is_empty() {
+        return Ok(filename.to_owned());
+    }
+    let fixed = filename.len() - fields.iter().map(|c| c[0].len()).sum::<usize>();
+    let per_field = budget.saturating_sub(fixed) / fields.len();
+    anyhow::ensure!(
+        per_field > 0,
+        "Filename template too long for the selected audio track"
+    );
+    let mut result = filename.to_owned();
+    for c in fields.iter().rev() {
+        let limit = c
+            .get(2)
+            .and_then(|n| n.as_str().parse().ok())
+            .unwrap_or(per_field);
+        result.replace_range(
+            c.get(0).unwrap().range(),
+            &format!("%({}).{}B", &c[1], limit.min(per_field)),
+        );
+    }
+    Ok(result)
+}
+
 fn track_template(
     mut template: String,
     selection: Option<&AudioSelection>,
@@ -3715,7 +3746,11 @@ fn track_template(
             None => {}
         }
         let prefix = format!("[audio-{tag}] ");
-        trim = track_trim_limit(&template[..start], &prefix, cfg!(windows))?;
+        let dir = &template[..start];
+        trim = track_trim_limit(dir, &prefix, cfg!(windows))?;
+        let budget = trim.map_or(max_name, |limit| limit - dir.chars().count());
+        let filename = bound_track_fields(&template[start..], budget.saturating_sub(prefix.len()))?;
+        template.replace_range(start.., &filename);
         template.insert_str(start, &prefix);
     }
     Ok((template, trim))
@@ -3792,7 +3827,11 @@ pub async fn download_video<'a>(
     let selected_args = audio.selected_args(mode, format_id, quality_height, ffmpeg_available)?;
     let ffmpeg_location = find_ffmpeg_location_cached().await;
 
-    let dir_len = output_dir.to_string_lossy().len();
+    let dir_len = if cfg!(windows) && audio_id.is_some() {
+        output_dir.to_string_lossy().encode_utf16().count()
+    } else {
+        output_dir.to_string_lossy().len()
+    };
     let max_name = if cfg!(target_os = "windows") {
         250_usize.saturating_sub(dir_len).min(200)
     } else {
@@ -6268,21 +6307,38 @@ mod tests {
             };
             let (name, trim) = track_template(template.into(), Some(&track), 200).unwrap();
             assert_eq!(trim, None);
-            assert!(name.starts_with(&format!("%(uploader)s/[audio-{id}-ja.original] ")));
+            let prefix = format!("[audio-{id}-ja.original] ");
+            let limit = 200 - prefix.len() - ".%(ext)s".len();
+            assert_eq!(
+                name,
+                format!("%(uploader)s/{prefix}%(title).{limit}B.%(ext)s")
+            );
             for (dir, filename) in [
                 ("", "%(title|unknown/name)s.%(ext)s"),
                 ("%(uploader)s/", "%(title|unknown/name)s.%(ext)s"),
                 ("動画\\", "%(title|unknown\\name)s.%(ext)s"),
                 ("%%(date)/", "%(upload_date>%Y/%m/%d)s.%(ext)s"),
             ] {
-                assert_eq!(
-                    track_template(format!("{dir}{filename}"), Some(&track), 200)
-                        .unwrap()
-                        .0,
-                    format!("{dir}[audio-{id}-ja.original] {filename}")
-                );
+                let (name, _) =
+                    track_template(format!("{dir}{filename}"), Some(&track), 200).unwrap();
+                let expected = filename.replace(")s.", &format!(").{limit}B."));
+                assert_eq!(name, format!("{dir}{prefix}{expected}"));
             }
         }
+    }
+
+    #[test]
+    fn dynamic_track_folders_bound_filename_fields_only() {
+        let filename = "%(title)s - %(uploader)s.%(ext)s";
+        assert_eq!(
+            bound_track_fields(filename, 191).unwrap(),
+            "%(title).90B - %(uploader).90B.%(ext)s"
+        );
+        assert_eq!(
+            bound_track_fields("%%(title)s %(channel).12B.%(ext)s", 180).unwrap(),
+            "%%(title)s %(channel).12B.%(ext)s"
+        );
+        assert!(bound_track_fields(filename, 10).is_err());
     }
 
     #[test]
@@ -6308,6 +6364,8 @@ mod tests {
             };
             let (name, trim) =
                 track_template(format!("{dir}%(title)s.%(ext)s"), Some(&track), 200).unwrap();
+            let title_bytes = trim.unwrap() - dir.len() - tag.len() - ".%(ext)s".len();
+            assert!(name.ends_with(&format!("%(title).{title_bytes}B.%(ext)s")));
             let trimmed = name.chars().take(trim.unwrap()).collect::<String>();
             assert!(trimmed.starts_with(&format!("{dir}[audio-{id}-es] ")));
             names.push(trimmed);
