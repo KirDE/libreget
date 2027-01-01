@@ -56,7 +56,7 @@ leitor pdf, flashcards anki, repetição espaçada, player de música, spicetify
 </p>
 
 <p align="center">
-  <img src="assets/readme/home.png" alt="Tela inicial do LibreGet: cole uma URL, um magnet ou um .torrent e o arquivo cai na sua pasta" width="900" />
+  <img src="assets/readme/home.webp" alt="Tela inicial do LibreGet: cole uma URL, um magnet ou um .torrent e o arquivo cai na sua pasta" width="900" />
 </p>
 
 ---
@@ -164,7 +164,7 @@ Crie um arquivo vazio chamado `portable.txt` (ou `.portable`) ao lado do `.exe` 
 A página Downloads mostra velocidade, fase e tempo restante lidos direto do downloader, então um download travado aparece travado, em vez de congelado em "3 segundos restantes". Downloads interrompidos retomam de onde pararam. Sites com limite de requisições são repetidos com backoff, e o número de conexões por site se ajusta sozinho: o YouTube recebe até 16 fragmentos em paralelo, um site que responde 429 recebe menos. Quando existe um Python 3.10 ou mais novo na máquina, o yt-dlp roda como zipapp nele e inicia em menos de um segundo, em vez de desempacotar o binário embutido a cada abertura.
 
 <p align="center">
-  <img src="assets/readme/downloads.png" alt="Página Downloads do LibreGet com um download 4K do YouTube em andamento mostrando fase, velocidade, tempo restante e o comando yt-dlp exato, mais itens na fila e concluídos" width="900" />
+  <img src="assets/readme/downloads.webp" alt="Página Downloads do LibreGet mostrando downloads concluídos do YouTube, Instagram e Bilibili com resolução, tamanho do arquivo e status" width="900" />
 </p>
 
 ### Pule a janela
@@ -190,7 +190,7 @@ O LibreGet tem extratores nativos para as plataformas que as pessoas mais usam e
 Opções que você define uma vez e esquece: qualidade padrão, formato de áudio (MP3, M4A, Opus, FLAC ou WAV), idiomas e formato de legenda (SRT, VTT, ASS, embutida ou ao lado), thumbnail e metadados embutidos, modelo de nome de arquivo, organizar por plataforma, pular arquivos existentes, dividir por capítulos, limite de velocidade, downloads simultâneos, proxy. Regras mandam um canal ou host para a pasta e a qualidade que você escolher sem perguntar de novo. Canais seguidos são verificados em segundo plano e podem baixar novos vídeos automaticamente, com notificação na bandeja.
 
 <p align="center">
-  <img src="assets/readme/settings.png" alt="Configurações do LibreGet: barra lateral agrupada com Aparência, Downloads, Rede, Cookies, Canais, IA, Plugins e Avançado, e a seção de downloads com Saída, Qualidade, Legendas, Área de transferência e atalhos, Opções por plataforma" width="900" />
+  <img src="assets/readme/settings.webp" alt="Configurações do LibreGet: barra lateral agrupada com Aparência, Tipografia, Downloads, Rede, Cookies, Canais, IA, Plugins e Avançado, e a seção de downloads com Saída, Qualidade, Legendas, Área de transferência e atalhos, Opções por plataforma" width="900" />
 </p>
 
 ---
@@ -236,19 +236,18 @@ Se a extensão está instalada mas o LibreGet está fechado, os cliques caem no 
 Tools é a parte do LibreGet que cresceu além de baixar. Cada quadrado é um trabalho: um comando Rust isolado com JSON entrando e JSON saindo, o que também é o que permite a agentes de IA acionarem as ferramentas pelo servidor MCP embutido. O hub tem uma busca que entende inglês e português ("legenda" acha as ferramentas de subtitle) e um filtro de plataforma, e ferramentas que só rodam no Windows avisam isso no quadrado e ficam ocultas nos outros sistemas.
 
 <p align="center">
-  <img src="assets/readme/tools.png" alt="Hub Tools do LibreGet com 16 categorias: YouTube, Fala e legendas, Edição de vídeo, Instagram, X, Pinterest, Spotify, PDF, Documentos, Imagens, Sistema, Arquivos, Downloads, Automação, Celular e IA" width="900" />
+  <img src="assets/readme/tools.webp" alt="Hub Tools do LibreGet com 24 categorias: YouTube, Fala e legendas, Edição de vídeo, Áudio, Instagram, X, Reddit, Pinterest, Twitch, Bilibili, Spotify, Música, LinkedIn, Jogos, PDF, Documentos, Imagens, Sistema, Arquivos, Downloads, Automação, Celular, IA e CTF e análise" width="900" />
 </p>
 
 Legenda de status: sem marca significa pronta, **beta** significa que funciona mas não foi testada com todo tipo de conta, **planejada** significa que o quadrado existe para você ver para onde as coisas vão e ainda não faz nada.
 
 <table>
   <tr>
-    <td><img src="assets/readme/tools-instagram.png" alt="Ferramentas de Instagram no LibreGet: baixar post, baixar vários links, áudio do reel, stories, destaques, quem viu o story, ver perfil, foto em HD, baixar perfil, quem não segue de volta, fãs, mútuos, quem deixou de seguir, seguidores fantasmas, lista branca, exportar dados, análise, comparar perfis, explorar hashtag, comentários, curtidas, sorteio, publicar e agendar" /></td>
-    <td><img src="assets/readme/tools-x.png" alt="Ferramentas de X / Twitter no LibreGet: baixar post, desenrolar thread, post em imagem, raio-X do perfil, mídia do perfil, busca avançada, exportar bookmarks, quem não segue de volta, seu arquivo do X e Grok" /></td>
+    <td><img src="assets/readme/tools-instagram.webp" alt="Ferramentas de Instagram no LibreGet: baixar post, baixar vários links, áudio do reel, stories, destaques, quem viu o story, ver perfil, foto em HD, baixar perfil, quem não segue de volta, fãs, mútuos, quem deixou de seguir, seguidores fantasmas, lista branca, exportar dados, análise, comparar perfis, explorar hashtag, comentários, curtidas, sorteio, publicar e agendar" /></td>
+    <td><img src="assets/readme/tools-x.webp" alt="Ferramentas de X / Twitter no LibreGet: baixar post, desenrolar thread, post em imagem, raio-X do perfil, mídia do perfil, busca avançada, exportar bookmarks, quem não segue de volta, seu arquivo do X e Grok" /></td>
   </tr>
   <tr>
-    <td><img src="assets/readme/tools-pinterest.png" alt="Ferramentas de Pinterest no LibreGet: baixar pin, backup de board, backup de perfil, busca sem IA nem anúncios, pins parecidos, achar a fonte, duplicados, paleta de cores, galeria offline e ideias de palavras-chave" /></td>
-    <td><img src="assets/readme/tools-speech.png" alt="Ferramentas de fala e legendas no LibreGet: transcrever com whisper.cpp, texto para fala, traduzir legendas, dublar a partir de legendas, e clonagem de voz, design de voz, isolar vocais e ditado planejados" /></td>
+    <td colspan="2" align="center"><img src="assets/readme/tools-pinterest.webp" alt="Ferramentas de Pinterest no LibreGet: baixar pin, backup de board, backup de perfil, busca sem IA nem anúncios, pins parecidos, achar a fonte, duplicados, paleta de cores, galeria offline e ideias de palavras-chave" width="50%" /></td>
   </tr>
 </table>
 
@@ -420,7 +419,7 @@ Toda ferramenta que fala com uma IA usa o provedor definido em **Configurações
 Plugins são bibliotecas Rust separadas, carregadas na inicialização. O LibreGet instala o conjunto oficial na primeira abertura e atualiza sozinho. A página Marketplace mostra o que está instalado, o que cada plugin pode fazer (eventos, notificações, configurações, pastas de download, proxy, ferramentas gerenciadas, fila de downloads), e permite ocultar, desativar ou desinstalar qualquer um.
 
 <p align="center">
-  <img src="assets/readme/marketplace.png" alt="Marketplace do LibreGet listando os plugins Courses, Telegram e Convert com versão, autor, permissões e interruptores" width="900" />
+  <img src="assets/readme/marketplace.webp" alt="Marketplace do LibreGet listando os plugins Media Converter, Course Downloader e Telegram Downloader com versão, autor, descrição, interruptores e botões Uninstall" width="900" />
 </p>
 
 ### <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="20" height="20" align="center" alt="Courses" /> Courses

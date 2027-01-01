@@ -99,7 +99,7 @@ You bought a course and want it on your disk before the platform pulls it. You k
 LibreGet puts all of that behind one text box. Paste a link, see a preview with quality options, click download. The same window then plays the course, reads the PDF, transcribes the audio and backs up the Pinterest board. yt-dlp and FFmpeg install themselves and stay updated, so there is nothing to configure and no terminal to open.
 
 <p align="center">
-  <img src="assets/readme/home.png" alt="LibreGet home screen: paste a URL, magnet link or .torrent and the file lands in your folder" width="900" />
+  <img src="assets/readme/home.webp" alt="LibreGet home screen: paste a URL, magnet link or .torrent and the file lands in your folder" width="900" />
 </p>
 
 <p align="center">
@@ -192,7 +192,7 @@ Create an empty file named `portable.txt` (or `.portable`) next to the Windows `
 The Downloads page shows speed, phase and ETA read straight from the downloader, so a stalled download looks stalled instead of frozen at "3 seconds left". Interrupted downloads resume where they stopped. Rate-limited sites get retried with backoff, and connections per site adapt on their own, so YouTube gets up to 16 parallel fragments while a site that answers 429 gets fewer. When a Python 3.10 or newer is present, yt-dlp runs as a zipapp on it and starts in under a second instead of unpacking the bundled binary on every launch.
 
 <p align="center">
-  <img src="assets/readme/downloads.png" alt="LibreGet Downloads page showing completed downloads across YouTube, Instagram, and Bilibili with resolution, file size, and status" width="900" />
+  <img src="assets/readme/downloads.webp" alt="LibreGet Downloads page showing completed downloads across YouTube, Instagram, and Bilibili with resolution, file size, and status" width="900" />
 </p>
 
 ### Skip the window entirely
@@ -218,7 +218,7 @@ LibreGet has native extractors for the platforms people use most, and hands ever
 Options you set once and forget: default quality, audio-only format (MP3, M4A, Opus, FLAC or WAV), subtitle languages and format (SRT, VTT, ASS, embedded or sidecar), thumbnail and metadata embedding, filename template, organize by platform, skip existing files, split by chapters, speed limit, concurrent downloads, proxy. Rules send a given channel or host to a folder and quality of your choice without asking again. Followed channels are checked in the background and can download new uploads automatically with a tray notification.
 
 <p align="center">
-  <img src="assets/readme/settings.png" alt="LibreGet settings: grouped sidebar with Appearance, Typography, Downloads, Network, Cookies, Channels, AI, Plugins and Advanced, and a download section with Output, Quality, Subtitles, Clipboard and hotkeys, Per-platform options" width="900" />
+  <img src="assets/readme/settings.webp" alt="LibreGet settings: grouped sidebar with Appearance, Typography, Downloads, Network, Cookies, Channels, AI, Plugins and Advanced, and a download section with Output, Quality, Subtitles, Clipboard and hotkeys, Per-platform options" width="900" />
 </p>
 
 ---
@@ -275,23 +275,23 @@ Tools is the part of LibreGet that grew beyond downloading. Each tile is one job
 </p>
 
 <p align="center">
-  <img src="assets/readme/tools.png" alt="LibreGet Tools hub with 24 categories: YouTube, Speech and subtitles, Video editing, Audio, Instagram, X, Reddit, Pinterest, Twitch, Bilibili, Spotify, Music, LinkedIn, Games, PDF, Documents, Images, System, Files, Downloads, Automation, Phone, AI and CTF and analysis" width="900" />
+  <img src="assets/readme/tools.webp" alt="LibreGet Tools hub with 24 categories: YouTube, Speech and subtitles, Video editing, Audio, Instagram, X, Reddit, Pinterest, Twitch, Bilibili, Spotify, Music, LinkedIn, Games, PDF, Documents, Images, System, Files, Downloads, Automation, Phone, AI and CTF and analysis" width="900" />
 </p>
 
 Status legend: no mark means ready, **beta** means it works but has not been tested against every account type, **planned** means the tile exists so you can see where things are going and does nothing yet.
 
 <table>
   <tr>
-    <td><img src="assets/readme/tools-instagram.png" alt="Instagram tools in LibreGet: download post, bulk download, reel audio, stories, highlights, story viewers, profile viewer, HD avatar, profile download, unfollowers, fans, mutuals, who unfollowed, ghost followers, whitelist, data export, analytics, compare profiles, hashtag explorer, comments, likers, giveaway picker, publish and schedule" /></td>
-    <td><img src="assets/readme/tools-x.png" alt="X / Twitter tools in LibreGet: download post, unroll thread, post to image, profile X-ray, profile media, advanced search, export bookmarks, who doesn't follow back, your X archive and Grok" /></td>
+    <td><img src="assets/readme/tools-instagram.webp" alt="Instagram tools in LibreGet: download post, bulk download, reel audio, stories, highlights, story viewers, profile viewer, HD avatar, profile download, unfollowers, fans, mutuals, who unfollowed, ghost followers, whitelist, data export, analytics, compare profiles, hashtag explorer, comments, likers, giveaway picker, publish and schedule" /></td>
+    <td><img src="assets/readme/tools-x.webp" alt="X / Twitter tools in LibreGet: download post, unroll thread, post to image, profile X-ray, profile media, advanced search, export bookmarks, who doesn't follow back, your X archive and Grok" /></td>
   </tr>
   <tr>
-    <td><img src="assets/readme/tools-pinterest.png" alt="Pinterest tools in LibreGet: download pin, board backup, profile backup, search without AI or ads, similar pins, find the source, duplicates, color palette, offline gallery and keyword ideas" /></td>
-    <td><img src="assets/readme/tools-pdf.png" alt="PDF tools in LibreGet: merge, split, compress, convert, OCR, repair, password and permissions, watermark and numbering, crop margins, table of contents, check redaction, safe PDF and PDF to Markdown" /></td>
+    <td><img src="assets/readme/tools-pinterest.webp" alt="Pinterest tools in LibreGet: download pin, board backup, profile backup, search without AI or ads, similar pins, find the source, duplicates, color palette, offline gallery and keyword ideas" /></td>
+    <td><img src="assets/readme/tools-pdf.webp" alt="PDF tools in LibreGet: merge, split, compress, convert, OCR, repair, password and permissions, watermark and numbering, crop margins, table of contents, check redaction, safe PDF and PDF to Markdown" /></td>
   </tr>
   <tr>
-    <td><img src="assets/readme/tools-linkedin.png" alt="LinkedIn tools in LibreGet: data overview, connections, messages and profile score, all read from the official data export" /></td>
-    <td><img src="assets/readme/tools-ctf.png" alt="CTF and analysis tools in LibreGet: hash and HMAC, what is this file, classic ciphers, XOR, encodings and frequency analysis" /></td>
+    <td><img src="assets/readme/tools-linkedin.webp" alt="LinkedIn tools in LibreGet: data overview, connections, messages and profile score, all read from the official data export" /></td>
+    <td><img src="assets/readme/tools-ctf.webp" alt="CTF and analysis tools in LibreGet: hash and HMAC, what is this file, classic ciphers, XOR, encodings and frequency analysis" /></td>
   </tr>
 </table>
 
@@ -572,7 +572,7 @@ Setup downloads the prebuilt `libreget-cli` for your OS, which gives the skill L
 Core plugins are embedded directly into the application binary, eliminating runtime download and ABI compatibility errors. The Marketplace page shows active plugins, what each plugin is allowed to do (events, notifications, settings, download folders, proxy, managed tools, download queue), and lets you configure or toggle them.
 
 <p align="center">
-  <img src="assets/readme/marketplace.png" alt="LibreGet Marketplace listing the Courses, Telegram and Convert plugins with version, author, permissions and enable switches" width="900" />
+  <img src="assets/readme/marketplace.webp" alt="LibreGet Marketplace listing the Media Converter, Course Downloader and Telegram Downloader plugins with version, author, description, enable switches and Uninstall buttons" width="900" />
 </p>
 
 ### <img src="https://api.iconify.design/ph/graduation-cap.svg?color=%23F28500" width="20" height="20" align="center" alt="Courses" /> Courses
