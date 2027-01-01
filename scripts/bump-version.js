@@ -92,38 +92,51 @@ if (fs.existsSync(pkgLockPath)) {
   });
 }
 
-const cargoTomlPath = path.join(root, "src-tauri", "Cargo.toml");
-writeText(cargoTomlPath, (content) => {
-  const lines = content.split("\n");
-  let inPackage = false;
-  let replaced = false;
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    const sectionMatch = line.match(/^\[([^\]]+)\]\s*$/);
-    if (sectionMatch) {
-      inPackage = sectionMatch[1].trim() === "package";
-      continue;
+function updateCargoPackageVersion(filePath) {
+  writeText(filePath, (content) => {
+    const lines = content.split("\n");
+    let inPackage = false;
+    let replaced = false;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const sectionMatch = line.match(/^\[([^\]]+)\]\s*$/);
+      if (sectionMatch) {
+        inPackage = sectionMatch[1].trim() === "package";
+        continue;
+      }
+      if (inPackage && /^version\s*=\s*"[^"]+"/.test(line)) {
+        lines[i] = line.replace(/^version\s*=\s*"[^"]+"/, `version = "${version}"`);
+        replaced = true;
+        break;
+      }
     }
-    if (inPackage && /^version\s*=\s*"[^"]+"/.test(line)) {
-      lines[i] = line.replace(/^version\s*=\s*"[^"]+"/, `version = "${version}"`);
-      replaced = true;
-      break;
+    if (!replaced) {
+      console.error(`Failed to update version in ${path.relative(root, filePath)}`);
+      process.exit(1);
     }
-  }
-  if (!replaced) {
-    console.error("Failed to update version in Cargo.toml");
-    process.exit(1);
-  }
-  return lines.join("\n");
-});
+    return lines.join("\n");
+  });
+}
+
+updateCargoPackageVersion(path.join(root, "src-tauri", "Cargo.toml"));
+
+const cliCargoTomlPath = path.join(root, "src-tauri", "libreget-cli", "Cargo.toml");
+if (fs.existsSync(cliCargoTomlPath)) {
+  updateCargoPackageVersion(cliCargoTomlPath);
+}
 
 const cargoLockPath = path.join(root, "src-tauri", "Cargo.lock");
 if (fs.existsSync(cargoLockPath)) {
   writeText(cargoLockPath, (content) => {
-    return content.replace(
-      /(name = "libreget"\nversion = ")([^"]+)(")/,
-      (_, a, _b, c) => `${a}${version}${c}`
-    );
+    return content
+      .replace(
+        /(name = "libreget"\nversion = ")([^"]+)(")/,
+        (_, a, _b, c) => `${a}${version}${c}`
+      )
+      .replace(
+        /(name = "libreget-cli"\nversion = ")([^"]+)(")/,
+        (_, a, _b, c) => `${a}${version}${c}`
+      );
   });
 }
 

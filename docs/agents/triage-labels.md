@@ -1,15 +1,30 @@
-# Triage Labels
+# Issue Labels
 
-The skills speak in terms of five canonical triage roles. This file maps those roles to the actual label strings used in this repo's issue tracker.
+Labels used on `OpenSelena/libreget` issues.
 
-| Label in mattpocock/skills | Label in our tracker | Meaning                                  |
-| -------------------------- | -------------------- | ---------------------------------------- |
-| `needs-triage`             | `needs-triage`       | Maintainer needs to evaluate this issue  |
-| `needs-info`               | `needs-info`         | Waiting on reporter for more information |
-| `ready-for-agent`          | `ready-for-agent`    | Fully specified, ready for an AFK agent  |
-| `ready-for-human`          | `ready-for-human`    | Requires human implementation            |
-| `wontfix`                  | `wontfix`            | Will not be actioned                     |
+## Type
 
-When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table.
+- `bug`: broken behavior
+- `enhancement`: new feature or change request
+- `documentation`: documentation additions or fixes
 
-Edit the "Label in our tracker" column to match whatever vocabulary you actually use.
+## Area
+
+- `downloads`: download engine, codecs, and output naming
+- `extension`: browser extension and desktop bridge
+- `i18n`: translations and locale support
+- `ui`: interface, layout, and icons
+- `macos`: macOS builds and dependencies
+- `windows`: Windows builds and compatibility
+
+## Status
+
+- `needs-info`: waiting on reporter for more information
+- `wontfix`: will not be worked on
+- `duplicate`: already reported in another issue or PR
+- `invalid`: does not match the repo or cannot be reproduced as stated
+- `question`: question or clarification request
+- `help wanted`: open for community help
+- `good first issue`: suitable for newcomers
+
+Dependabot also uses `dependencies`, `github_actions`, `rust`, and `javascript` on dependency PRs.
