@@ -1,5 +1,6 @@
 """Offline contract checks. Run with python3 -m unittest discover -s docker."""
 import http.client
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import re
 import tempfile
@@ -65,6 +66,37 @@ class BridgeTest(unittest.TestCase):
         for cmd in ("install_plugin_from_registry", "update_plugin"):
             with self.assertRaisesRegex(ValueError, "web.unavailable"):
                 self.relay.call(cmd, {"pluginId": "example", "repo": "owner/example"})
+
+    def test_telegram_stream_uses_plugin_listener_and_preserves_ranges(self):
+        seen = []
+
+        class Media(BaseHTTPRequestHandler):
+            def log_message(self, *_):
+                pass
+
+            def do_GET(self):
+                seen.append((self.path, self.headers["Range"], self.headers.get("Cookie")))
+                self.send_response(206)
+                self.send_header("Content-Type", "video/mp4")
+                self.send_header("Content-Range", "bytes 1-3/7")
+                self.send_header("Content-Length", "3")
+                self.end_headers()
+                self.wfile.write(b"abc")
+
+        media = ThreadingHTTPServer(("127.0.0.1", 0), Media)
+        self.addCleanup(media.server_close)
+        threading.Thread(target=media.serve_forever, args=(.02,), daemon=True).start()
+        self.addCleanup(media.shutdown)
+        self.relay.dispatch = lambda cmd, args: {"result": {"port": media.server_port, "token": "b" * 48}}
+        args = {"pluginId": "telegram", "command": "telegram_stream_info", "args": {}}
+        info = self.relay.call("plugin_command", args)["result"]
+        self.assertEqual(info["base_url"], server.ORIGIN + "/files/telegram")
+        target = "/stream/channel/123/4?token=" + info["token"]
+        path = "/files/telegram" + target
+        self.assertEqual(self.request(path, headers={"Range": "bytes=1-3", "Cookie": "test=1"}), (206, b"abc"))
+        self.assertEqual(self.headers["Content-Range"], "bytes 1-3/7")
+        self.assertEqual(self.request(path + "&extra=1")[0], 400)
+        self.assertEqual(seen, [(target, "bytes=1-3", None)])
 
     def test_browser_contract(self):
         command = {"cmd": "get_settings"}

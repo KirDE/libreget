@@ -3,6 +3,7 @@ import base64
 import collections
 import concurrent.futures
 import hashlib
+import http.client
 import itertools
 import json
 import mimetypes
@@ -155,6 +156,8 @@ class EventLog:
 
 
 class Transport:
+    telegram_port = None
+
     def __init__(self):
         self.socket = socket.socket(socket.AF_UNIX)
         Path(SOCKET).unlink(missing_ok=True)
@@ -195,6 +198,14 @@ class Transport:
 
     def call(self, cmd, args):
         validate(cmd, args)
+        if cmd == "plugin_command" and args.get("pluginId") == "telegram" and args.get("command") == "telegram_stream_info":
+            reply = self.dispatch(cmd, args)
+            if "result" in reply:
+                # Only the bundled plugin selects the internal loopback port.
+                info = reply["result"]
+                self.telegram_port = info["port"]
+                info.update(base_url=ORIGIN + "/files/telegram", port=int(HOST.split(":")[1]))
+            return reply
         if cmd == "plugin_command" and args.get("pluginId") == "convert" and args.get("command") == "convert_file":
             options = args["args"]["options"]
             if options.get("additional_input_args") or options.get("additional_output_args"):
@@ -264,6 +275,39 @@ class Handler(BaseHTTPRequestHandler):
         if self.command != "HEAD":
             self.wfile.write(payload)
 
+    def telegram_stream(self):
+        target = self.path.removeprefix("/files/telegram")
+        if self.command not in ("GET", "HEAD") or not re.fullmatch(
+            r"/stream/(private|group|channel)/-?[0-9]+/[0-9]+\?token=[0-9a-f]{48}", target
+        ):
+            return self.respond({}, 400)
+        port = self.server.relay.telegram_port
+        if not port:
+            return self.respond({}, 503)
+        # Preserve the plugin's token check and byte ranges. Never follow
+        # redirects or pass browser cookies to the native stream server.
+        headers = {"Range": self.headers["Range"]} if "Range" in self.headers else {}
+        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=60)
+        try:
+            try:
+                conn.request(self.command, target, headers=headers)
+                response = conn.getresponse()
+            except (OSError, http.client.HTTPException):
+                return self.respond({}, 502)
+            with response:
+                self.send_response(response.status)
+                for name in ("Content-Type", "Content-Length", "Content-Range", "Accept-Ranges"):
+                    if name in response.headers:
+                        self.send_header(name, response.headers[name])
+                self.end_headers()
+                if self.command == "GET":
+                    while chunk := response.read1(128 * 1024):
+                        self.wfile.write(chunk)
+        except (OSError, http.client.HTTPException):
+            self.close_connection = True
+        finally:
+            conn.close()
+
     def route(self):
         try:
             path = unquote(urlsplit(self.path).path)
@@ -275,6 +319,8 @@ class Handler(BaseHTTPRequestHandler):
                 (post and (origin != ORIGIN or self.headers.get("X-LIBREGET") != "1"))
                 or ((post or path.startswith("/files/")) and site not in (None, "same-origin", "none"))):
                 return self.respond({}, 403)
+            if path.startswith("/files/telegram/"):
+                return self.telegram_stream()
             if path.startswith("/files/"):
                 return files.handle(self)
             if post:
