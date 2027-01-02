@@ -894,6 +894,8 @@ pub fn run() {
         })
         .invoke_handler(ipc_guard::guard(tauri::generate_handler![
             #[cfg(all(feature = "web-bridge", target_os = "linux"))]
+            web_bridge::browser_queue_snapshot,
+            #[cfg(all(feature = "web-bridge", target_os = "linux"))]
             web_bridge::receive_browser_call,
             #[cfg(all(feature = "web-bridge", target_os = "linux"))]
             web_bridge::send_browser_message,

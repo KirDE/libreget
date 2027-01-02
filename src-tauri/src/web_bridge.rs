@@ -57,6 +57,17 @@ impl Relay {
 }
 
 #[tauri::command]
+pub async fn browser_queue_snapshot(
+    window: WebviewWindow,
+    state: State<'_, crate::AppState>,
+) -> Result<Vec<crate::core::queue::QueueItemInfo>, String> {
+    if window.label() != "main" {
+        return Err("denied".into());
+    }
+    Ok(state.download_queue.lock().await.get_state())
+}
+
+#[tauri::command]
 pub async fn receive_browser_call(
     window: WebviewWindow,
     relay: State<'_, Relay>,

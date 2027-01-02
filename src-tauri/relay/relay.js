@@ -4,6 +4,7 @@
   "use strict";
   const { invoke, transformCallback, unregisterCallback } = window.__TAURI_INTERNALS__;
   const subscriptions = new Map();
+  let queueReceived = false;
   const send = data => invoke("send_browser_message", { packet: JSON.stringify(data) });
   const shutdown = () => invoke("force_exit_app");
 
@@ -11,6 +12,7 @@
   function subscribe(event) {
     if (!subscriptions.has(event)) {
       const handler = transformCallback(({ payload }) => {
+        if (event === "queue-state-update") queueReceived = true;
         void send({ event, payload }).catch(shutdown);
       });
       const job = invoke("plugin:event|listen", { event, target: { kind: "Any" }, handler });
@@ -24,7 +26,7 @@
   }
 
   async function dispatch({ id, cmd, args }) {
-    if (cmd === "receive_browser_call" || cmd === "send_browser_message") {
+    if (cmd === "receive_browser_call" || cmd === "send_browser_message" || cmd === "browser_queue_snapshot") {
       return send({ id, error: "denied" });
     }
     try {
@@ -37,6 +39,10 @@
 
   async function run() {
     await subscribe("queue-state-update");
+    // History hydration may have finished before the WebKit page loaded.
+    // Prefer a live update if one arrived while taking the initial snapshot.
+    const snapshot = await invoke("browser_queue_snapshot");
+    if (!queueReceived) await send({ event: "queue-state-update", payload: snapshot });
     await send({ ready: true });
     for (;;) {
       const line = await invoke("receive_browser_call");

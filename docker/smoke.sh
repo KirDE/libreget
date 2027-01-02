@@ -29,4 +29,11 @@ curl --noproxy '*' --fail --silent --show-error --max-time 10 "$origin/api/invok
   python3 -c 'import json, sys
 if not isinstance(json.load(sys.stdin)["result"]["download"], dict):
     sys.exit("Unexpected response from get_settings")'
-echo 'LibreGet passed health, page and Tauri IPC checks.'
+curl --noproxy '*' --fail --silent --show-error --max-time 10 "$origin/api/events" \
+  -H "Origin: $origin" -H 'X-LIBREGET: 1' -H 'Content-Type: application/json' \
+  --data '{"boot":null,"cursor":null}' |
+  python3 -c 'import json, sys
+events = json.load(sys.stdin)["events"]
+if not any(e["event"] == "queue-state-update" and e["payload"] == [] for e in events):
+    sys.exit("Missing initial queue snapshot on fresh profile")'
+echo 'LibreGet passed health, page, Tauri IPC and queue checks.'

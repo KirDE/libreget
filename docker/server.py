@@ -75,12 +75,13 @@ def check_paths(value, name=""):
     elif isinstance(value, list):
         for item in value:
             check_paths(item, name)
-    elif isinstance(value, str) and value and (
-        name.endswith(("path", "paths", "dir", "dirs", "directory", "folder", "file"))
-        or name in ("input", "output", "file", "files", "source", "destination")
-    ):
-        if value.startswith("/") or ".." in value.split("/"):
-            target = Path(value).resolve()
+    elif isinstance(value, str) and value:
+        # Native commands run in Downloads. Bound absolute paths and parent
+        # traversal independently of the spelling of a command's arguments.
+        if (value.startswith("/") or ".." in value.split("/")
+                or name.endswith(("path", "paths", "dir", "dirs", "directory", "folder", "folders", "file", "files"))
+                or name in ("input", "inputs", "output", "outputs", "source", "dest", "destination")):
+            target = (files.ROOT / value).resolve()
             if not any(target.is_relative_to(root) for root in (files.ROOT, files.IMPORTS)):
                 raise ValueError("web.invalid_path")
 
@@ -94,6 +95,7 @@ def validate(cmd, args):
     if cmd == "plugin:event|emit" and args.get("event") in (
         "host:queue:external:enqueue", "host:queue:external:complete"
     ):
+        check_paths(args)
         return
     if cmd not in COMMANDS:
         raise ValueError(DISABLED)

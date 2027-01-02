@@ -106,6 +106,26 @@ class BridgeTest(unittest.TestCase):
         self.assertEqual(self.request("/api/invoke", {"cmd": "open_path_default"}),
                          (400, {"error": "web.unavailable"}))
 
+    def test_output_destinations_and_nested_inputs_stay_in_shared_storage(self):
+        outside = str(self.downloads.parent / "other")
+        for cmd, args in [
+            ("tool_save_url", {"dest": outside}),
+            ("tool_save_url", {"dest": "../other"}),
+            ("tool_audio_clean", {"opts": {"inputs": [outside]}}),
+            ("update_settings", {"partial": json.dumps({"download": {"default_output_dir": outside}})}),
+        ]:
+            self.assertEqual(self.request("/api/invoke", {"cmd": cmd, "args": args}),
+                             (400, {"error": "web.invalid_path"}))
+        server.validate("tool_save_url", {"dest": str(self.downloads / "image.jpg")})
+
+    def test_noise_models_can_be_selected_but_not_previewed(self):
+        path = self.downloads / "model.rnnn"
+        path.write_bytes(b"fixture")
+        self.assertEqual(self.request("/files/list")[1]["items"],
+                         [{"name": path.name, "directory": False, "preview": False}])
+        self.assertEqual(self.request("/files/upload?name=model.rnnn", b"fixture")[0], 200)
+        self.assertEqual(self.request("/files/media?" + urlencode({"path": path}))[0], 400)
+
     def test_browser_commands_are_registered_in_tauri(self):
         library = Path(__file__).resolve().parents[1] / "src-tauri/src/lib.rs"
         handlers = library.read_text().split("tauri::generate_handler![", 1)[1].split("])", 1)[0]
