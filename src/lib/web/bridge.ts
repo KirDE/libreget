@@ -1,6 +1,6 @@
 import { request } from "./http";
 import { createEvents } from "./events";
-import { downloads, mediaURL, openFileURL, openTab, pick, upload, type PickerOptions } from "./files";
+import { downloads, isDirectory, mediaURL, openFileURL, openTab, pick, upload, type PickerOptions } from "./files";
 
 type Buttons = string | { OkCancelCustom?: string[]; OkCustom?: string };
 type Args = {
@@ -71,8 +71,8 @@ export function installBridge() {
       case "open_path_default":
       case "plugin:opener|open_path": {
         const url = openFileURL(path);
-        if (/\.\w+$/.test(path) && url) return openTab(url);
-        return pick({}, "browse", path);
+        if (url && !(await isDirectory(path))) return openTab(url);
+        return pick({ directory: true }, "browse", path);
       }
       case "reveal_file":
       case "plugin:opener|reveal_item_in_dir": return pick({}, "browse", path);

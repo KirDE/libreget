@@ -40,6 +40,13 @@ export async function listFiles(path: string) {
   return (await request<{ items: Entry[] }>(endpoint("list", { path }))).items;
 }
 
+export async function isDirectory(path: string) {
+  if (path === downloads) return true;
+  if (!path.startsWith(downloads + "/")) return false;
+  const entries = await listFiles(parent(path));
+  return entries.some(item => item.name === basename(path) && item.directory);
+}
+
 export async function createPath(operation: "mkdir" | "save", path: string, name: string) {
   return (await request<{ path: string }>(endpoint(operation, { path, name }), {})).path;
 }

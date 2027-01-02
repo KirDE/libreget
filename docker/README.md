@@ -22,11 +22,11 @@ docker run -d --name libreget-web --init --restart unless-stopped \
 
 Compose creates two volumes. The `profile` volume stores settings, plugins, and history. The `downloads` volume holds the files shown under `/home/desktop/Downloads`. To put files directly in an existing host directory instead, set `LIBREGET_DOWNLOADS` to an absolute path **before the first start**. Changing the mount later does not move previously downloaded files.
 
-On Linux, use a dedicated directory writable by the app's UID 10001. For example, on a host with POSIX ACLs and `setfacl` installed, run the following in a fresh checkout. If you already have an ignored `.env` file, edit its `LIBREGET_DOWNLOADS` value instead of appending one.
+On Linux with rootful Docker and no UID remapping, use a new dedicated directory. Run these commands as the host user with `setfacl` installed on an ACL-capable filesystem. The access ACL allows container UID 10001 to write. The default ACL gives both users access to newly created files and subfolders, including conversion outputs. Existing files are unaffected. If you already have an ignored `.env` file, edit its `LIBREGET_DOWNLOADS` value instead of appending one.
 
 ```sh
-mkdir -p "$HOME/Downloads/LibreGet"
-setfacl -m u:10001:rwx "$HOME/Downloads/LibreGet"
+mkdir -m 700 -p "$HOME/Downloads/LibreGet"
+setfacl -m "u:10001:rwx,d:u:10001:rwx,d:u:$(id -u):rwx,d:g::---,d:o::---" "$HOME/Downloads/LibreGet"
 printf 'LIBREGET_DOWNLOADS=%s\n' "$HOME/Downloads/LibreGet" >> .env
 ```
 

@@ -3,7 +3,7 @@
   import { t } from "$lib/i18n";
   import DialogContainer from "$components/dialog/DialogContainer.svelte";
   import {
-    basename, createPath, downloads, initialFolder, listFiles, matchesFilter, openFileURL,
+    basename, createPath, downloads, initialFolder, isDirectory, listFiles, matchesFilter, openFileURL,
     parent, upload, type Choice, type Entry, type PickerMode, type PickerOptions,
   } from "./files";
 
@@ -17,7 +17,7 @@
   const saving = $derived(mode === "save");
   const browsing = $derived(mode === "browse");
   const multiple = $derived(!!options.multiple);
-  const folders = $derived(!!options.directory);
+  const folders = $derived(!browsing && !!options.directory);
   const extensions = $derived(options.filters?.flatMap(filter => filter.extensions) ?? []);
   let folder = $state(downloads);
   let name = $state("");
@@ -52,14 +52,15 @@
 
   async function show(path: string) {
     items = await listFiles(path);
+    if (!multiple) selected = [];
     folder = path;
   }
 
   onMount(() => {
     const start = browsing ? focusPath : options.defaultPath ?? "";
-    const folderFirst = folders || (browsing && !basename(start).includes("."));
     if (saving) name = basename(start);
     void run(async () => {
+      const folderFirst = options.directory || (browsing && await isDirectory(start));
       const first = initialFolder(start, folderFirst);
       try {
         await show(first);

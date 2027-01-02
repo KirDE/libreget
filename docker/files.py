@@ -24,10 +24,10 @@ PRIVATE = re.compile(r"(?:^|[\W_])(?:cookies?|passwo?rds?|secret|tokens?|credent
                      r"(?:$|[\W_])", re.I)
 
 
-def safe_name(name):
+def safe_name(name, *, folder=False):
     return (bool(name) and name[0] not in ". " and not name.endswith((" ", "."))
             and not re.search(r'[\x00-\x1f\x7f/\\<>:"|?*\u202a-\u202e\u2066-\u2069]', name)
-            and not PRIVATE.search(name)
+            and (folder or extension(name) in MEDIA - {"txt", "md", "csv"} or not PRIVATE.search(name))
             and not re.match(r"^(?:nul|aux|con|prn|lpt\d|com\d)(?:\.|$)", name, re.I))
 
 
@@ -45,7 +45,7 @@ def directory(folder, imported=False):
     fd = os.open(root, DIR)
     try:
         for component in parts:
-            if not safe_name(component):
+            if not safe_name(component, folder=True):
                 raise ValueError
             child = os.open(component, DIR, dir_fd=fd)
             os.close(fd)
@@ -60,13 +60,13 @@ def listing(folder):
     with directory(folder) as fd:
         with os.scandir(fd) as entries:
             for entry in entries:
-                if not safe_name(entry.name):
-                    continue
                 try:
                     info = entry.stat(follow_symlinks=False)
                 except OSError:
                     continue
                 is_dir = stat.S_ISDIR(info.st_mode)
+                if not safe_name(entry.name, folder=is_dir):
+                    continue
                 ext = extension(entry.name)
                 if not is_dir and not (stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and ext in ALLOWED):
                     continue
@@ -129,8 +129,10 @@ def conversion_path(folder, name):
         for i in range(1000):
             candidate = name if not i else f"{Path(name).stem} ({i}){Path(name).suffix}"
             try:
+                # Permit an inherited ACL for the host owner on Linux mounts.
+                # With no default ACL the container's 077 umask still applies.
                 output = os.open(candidate, os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_WRONLY,
-                                 0o600, dir_fd=fd)
+                                 0o660, dir_fd=fd)
             except FileExistsError:
                 continue
             info = os.fstat(output)
@@ -231,7 +233,7 @@ def handle(handler):
                 return stream(handler, path, allow_attachment=True)
         if handler.command == "POST":
             name = params.get("name", [""])[0]
-            if not safe_name(name) or len(name.encode()) > 255:
+            if not safe_name(name, folder=url.path == "/files/mkdir") or len(name.encode()) > 255:
                 raise ValueError
             if url.path == "/files/upload":
                 return upload(handler, name)

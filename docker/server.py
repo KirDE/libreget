@@ -19,8 +19,11 @@ import files
 
 BASE = Path(__file__).parent
 ROOT = BASE / "static"
-HOST = "127.0.0.1:" + str(int(os.getenv("LIBREGET_PORT", "17681")))
+PORT = int(os.getenv("LIBREGET_PORT", "17681"))
+HOST = "127.0.0.1" if PORT == 80 else f"127.0.0.1:{PORT}"
 ORIGIN = "http://" + HOST
+HOSTS = {HOST, f"127.0.0.1:{PORT}"}
+ORIGINS = {"http://" + host for host in HOSTS}
 BOOT = secrets.token_hex(8)
 SOCKET = "/tmp/xdg/libreget.sock"
 # A new desktop command should never become callable over HTTP by default.
@@ -85,6 +88,10 @@ def check_paths(value, name=""):
         if (value.startswith("/") or ".." in value.split("/")
                 or name.endswith(("path", "paths", "dir", "dirs", "directory", "folder", "folders", "file", "files"))
                 or name in ("input", "inputs", "output", "outputs", "source", "dest", "destination")):
+            if ":" in value.split("/", 1)[0]:
+                if value.startswith(("https://", "http://")) and name in ("source", "input"):
+                    return
+                raise ValueError("web.invalid_path")
             target = (files.ROOT / value).resolve()
             if not any(target.is_relative_to(root) for root in (files.ROOT, files.IMPORTS)):
                 raise ValueError("web.invalid_path")
@@ -103,6 +110,10 @@ def validate(cmd, args):
         return
     if cmd not in COMMANDS:
         raise ValueError(DISABLED)
+    if cmd == "tool_video_gif":
+        opts = args.get("opts")
+        if not isinstance(opts, dict) or opts.get("dither", "sierra2_4a") not in ("sierra2_4a", "bayer", "none"):
+            raise ValueError("web.invalid_request")
     if cmd in {"uninstall_plugin", "set_plugin_enabled"}:
         if not re.fullmatch(r"[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,127}", args.get("pluginId", "")):
             raise ValueError("web.invalid_request")
@@ -210,7 +221,7 @@ class Transport:
                 # Only the bundled plugin selects the internal loopback port.
                 info = reply["result"]
                 self.telegram_port = info["port"]
-                info.update(base_url=ORIGIN + "/files/telegram", port=int(HOST.split(":")[1]))
+                info.update(base_url=ORIGIN + "/files/telegram", port=PORT)
             return reply
         if cmd == "plugin_command" and args.get("pluginId") == "convert" and args.get("command") == "convert_file":
             options = args["args"]["options"]
@@ -320,9 +331,9 @@ class Handler(BaseHTTPRequestHandler):
             post = self.command == "POST"
             origin = self.headers.get("Origin")
             site = self.headers.get("Sec-Fetch-Site")
-            if (self.headers.get("Host") != HOST or origin not in (None, ORIGIN)
+            if (self.headers.get("Host") not in HOSTS or (origin is not None and origin not in ORIGINS)
                 or self.headers.get("Transfer-Encoding") or
-                (post and (origin != ORIGIN or self.headers.get("X-LIBREGET") != "1"))
+                (post and (origin is None or self.headers.get("X-LIBREGET") != "1"))
                 or ((post or path.startswith("/files/")) and site not in (None, "same-origin", "none"))):
                 return self.respond({}, 403)
             if path.startswith("/files/telegram/"):

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { downloads, initialFolder, matchesFilter, mediaURL, openFileURL, openTab, upload } from "./files";
+import { downloads, initialFolder, isDirectory, matchesFilter, mediaURL, openFileURL, openTab, upload } from "./files";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -9,6 +9,14 @@ describe("web file chooser", () => {
     expect(initialFolder(downloads + "/clips", true)).toBe(downloads + "/clips");
     expect(initialFolder("/home/desktop", true)).toBe(downloads);
     expect(initialFolder("file.mp4", false)).toBe(downloads);
+  });
+
+  it("distinguishes dotted folders from files using the directory entries", async () => {
+    vi.stubGlobal("fetch", async () => Response.json({ items: [
+      { name: "course.v1", directory: true }, { name: "clip.mp4", directory: false },
+    ] }));
+    expect(await isDirectory(downloads + "/course.v1")).toBe(true);
+    expect(await isDirectory(downloads + "/clip.mp4")).toBe(false);
   });
 
   it("matches complete extensions, including filters that accept any file", () => {

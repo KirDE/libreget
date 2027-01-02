@@ -118,6 +118,24 @@ class BridgeTest(unittest.TestCase):
                              (400, {"error": "web.invalid_path"}))
         server.validate("tool_save_url", {"dest": str(self.downloads / "image.jpg")})
 
+    def test_gif_ui_options_and_local_file_arguments(self):
+        opts = {"inputs": [str(self.downloads / "clip.mp4")]}
+        for choice in ("sierra2_4a", "none", "bayer"):
+            server.validate("tool_video_gif", {"opts": {**opts, "dither": choice}})
+        with self.assertRaisesRegex(ValueError, "web.invalid_request"):
+            server.validate("tool_video_gif", {"opts": {**opts, "dither": "unsupported"}})
+        with self.assertRaisesRegex(ValueError, "web.invalid_path"):
+            server.validate("tool_video_gif", {"opts": {"inputs": ["file:clip.mp4"]}})
+
+    def test_media_titles_are_independent_of_private_data_names(self):
+        folder = self.downloads / "Session 1"
+        folder.mkdir()
+        for name in ("Login tutorial.mp4", "The Secret.mp4", "cookies.txt", "credentials.json"):
+            (folder / name).write_bytes(b"fixture")
+        self.assertIn({"name": folder.name, "directory": True, "preview": False}, files.listing(self.downloads))
+        self.assertEqual([row["name"] for row in files.listing(folder)], ["Login tutorial.mp4", "The Secret.mp4"])
+        self.assertEqual(self.request("/files/media?" + urlencode({"path": folder / "The Secret.mp4"}))[0], 200)
+
     def test_literal_text_does_not_change_file_validation(self):
         text = "/usr/bin/python3"
         for cmd, field, args in [
