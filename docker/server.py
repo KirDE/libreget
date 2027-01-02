@@ -96,6 +96,14 @@ def check_paths(value, name=""):
             if not any(target.is_relative_to(root) for root in (files.ROOT, files.IMPORTS)):
                 raise ValueError("web.invalid_path")
 
+def output_stem(cmd, path):
+    stem = Path(path).stem
+    if cmd == "tool_sticker":
+        # Match the native sanitize_name trim before adding the new extension.
+        stem = stem.strip() or "arquivo"
+    return stem.casefold()
+
+
 def has_import(value):
     if isinstance(value, dict):
         return any(has_import(item) for item in value.values())
@@ -231,7 +239,7 @@ class Transport:
             # "Same folder" would strand results next to a temporary upload.
             # Use a fresh shared folder so repeated runs cannot replace files.
             inputs = opts.get("inputs", [])
-            if isinstance(inputs, list) and len({Path(p).stem.casefold() for p in inputs}) < len(inputs):
+            if isinstance(inputs, list) and len({output_stem(cmd, p) for p in inputs}) < len(inputs):
                 if cmd != "tool_resize":
                     raise ValueError("web.name_taken")
                 # Resize may also normalize different extensions to one format.

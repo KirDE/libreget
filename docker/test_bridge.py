@@ -224,6 +224,10 @@ class BridgeTest(unittest.TestCase):
         self.assertEqual([Path(p).read_bytes() for p in result["outputs"]], [b"first", b"second"])
         with self.assertRaisesRegex(ValueError, "web.name_taken"):
             self.relay.call("tool_img_compress", args)
+        spaced = self.request("/files/upload?name=photo%20.png", b"third")[1]["path"]
+        with self.assertRaisesRegex(ValueError, "web.name_taken"):
+            self.relay.call("tool_sticker", {"opts": {"inputs": [first, spaced], "output_dir": ""}})
+        self.assertNotEqual(server.output_stem("tool_resize", first), server.output_stem("tool_resize", spaced))
 
     def test_import_and_conversion_keep_existing_files(self):
         status, data = self.request("/files/upload?name=sample.wav", b"sample")
