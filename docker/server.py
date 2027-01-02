@@ -96,6 +96,14 @@ def check_paths(value, name=""):
             if not any(target.is_relative_to(root) for root in (files.ROOT, files.IMPORTS)):
                 raise ValueError("web.invalid_path")
 
+def has_import(value):
+    if isinstance(value, dict):
+        return any(has_import(item) for item in value.values())
+    if isinstance(value, list):
+        return any(has_import(item) for item in value)
+    return isinstance(value, str) and value.startswith(str(files.IMPORTS) + "/")
+
+
 def validate(cmd, args):
     if not isinstance(cmd, str) or not isinstance(args, dict):
         raise ValueError("web.invalid_request")
@@ -215,6 +223,15 @@ class Transport:
 
     def call(self, cmd, args):
         validate(cmd, args)
+        opts = args.get("opts")
+        if (cmd.startswith("tool_") and isinstance(opts, dict)
+                and ("output_dir" in opts or cmd == "tool_resize")
+                and isinstance(opts.get("output_dir", ""), str)
+                and not opts.get("output_dir", "").strip() and has_import(opts)):
+            # "Same folder" would strand results next to a temporary upload.
+            # Use a fresh shared folder so repeated runs cannot replace files.
+            folder = files.create_shared_folder(files.ROOT, "LibreGet-" + secrets.token_hex(6))
+            opts["output_dir"] = str(folder)
         if cmd == "plugin_command" and args.get("pluginId") == "telegram" and args.get("command") == "telegram_stream_info":
             reply = self.dispatch(cmd, args)
             if "result" in reply:

@@ -41,6 +41,8 @@ The browser file picker can select files already in this folder, create subfolde
 
 To retrieve files from the default Docker volume, open a completed download or browse its folder in the app. The browser previews supported media and saves supported documents and archives, including PDFs and ZIPs, as attachments. A bind mount makes the same files available directly on your host.
 
+For tools such as Resize that accept an output directory, leaving “same folder” selected with temporary uploads creates a fresh `LibreGet-…` subfolder in Downloads for the batch. Choosing a specific output directory keeps that choice.
+
 ## Operation
 
 - `docker compose ps` shows health. If startup fails, check `docker compose logs --tail 60 libreget` and the folder permissions.

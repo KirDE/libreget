@@ -55,6 +55,13 @@ def directory(folder, imported=False):
         os.close(fd)
 
 
+def create_shared_folder(parent, name):
+    with directory(parent) as fd:
+        # Keep the inherited host ACL effective, as for conversion outputs.
+        os.mkdir(name, mode=0o770, dir_fd=fd)
+    return parent / name
+
+
 def listing(folder):
     items = []
     with directory(folder) as fd:
@@ -237,19 +244,18 @@ def handle(handler):
                 raise ValueError
             if url.path == "/files/upload":
                 return upload(handler, name)
-            if url.path in ("/files/save", "/files/mkdir"):
+            if url.path == "/files/mkdir":
+                return reply(handler, path=str(create_shared_folder(path, name)))
+            if url.path == "/files/save":
                 with directory(path) as fd:
-                    if url.path == "/files/mkdir":
-                        os.mkdir(name, mode=0o700, dir_fd=fd)
+                    if extension(name) not in ALLOWED:
+                        raise ValueError
+                    try:
+                        os.stat(name, dir_fd=fd, follow_symlinks=False)
+                    except FileNotFoundError:
+                        pass
                     else:
-                        if extension(name) not in ALLOWED:
-                            raise ValueError
-                        try:
-                            os.stat(name, dir_fd=fd, follow_symlinks=False)
-                        except FileNotFoundError:
-                            pass
-                        else:
-                            raise FileExistsError
+                        raise FileExistsError
                 return reply(handler, path=str(path / name))
         return reply(handler, 404, error="web.invalid_request")
     except (ConnectionError, TimeoutError):

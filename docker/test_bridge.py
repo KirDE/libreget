@@ -192,6 +192,22 @@ class BridgeTest(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(self.request("/files/open?" + urlencode(imported))[0], 400)
 
+    def test_tool_outputs_from_imports_have_a_persistent_folder(self):
+        source = self.request("/files/upload?name=example.png", b"fixture")[1]["path"]
+        dirs = []
+        for _ in range(2):
+            opts = {"inputs": [source], "output_dir": ""}
+            self.relay.call("tool_resize", {"opts": opts})
+            folder = Path(opts["output_dir"])
+            self.assertEqual(folder.parent, self.downloads)
+            self.assertTrue(folder.is_dir())
+            dirs.append(folder)
+        self.assertNotEqual(*dirs)
+        for src, out in [(source, str(self.downloads)), (str(self.downloads / "local.png"), "")]:
+            opts = {"inputs": [src], "output_dir": out}
+            self.relay.call("tool_resize", {"opts": opts})
+            self.assertEqual(opts["output_dir"], out)
+
     def test_import_and_conversion_keep_existing_files(self):
         status, data = self.request("/files/upload?name=sample.wav", b"sample")
         self.assertEqual(status, 200)
