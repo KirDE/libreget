@@ -37,6 +37,31 @@ describe("browser transport", () => {
     expect(JSON.parse(options.body)).toEqual({ cmd: "get_settings", args: {} });
   });
 
+  it("passes the uploaded torrent path through the home input", async () => {
+    const path = "/tmp/libreget-imports/abc/sample.torrent";
+    const fetch = vi.fn().mockResolvedValue(Response.json({ path }));
+    const addEventListener = vi.fn();
+    class Input {
+      value = "";
+      isConnected = true;
+      hasAttribute = (name: string) => name === "data-web-torrent";
+      dispatchEvent = vi.fn();
+    }
+    vi.stubGlobal("HTMLInputElement", Input);
+    vi.stubGlobal("fetch", fetch);
+    vi.stubGlobal("window", { addEventListener });
+    installBridge();
+    const drop = addEventListener.mock.calls.find(([name]) => name === "drop")![1];
+    const target = new Input();
+    await drop({
+      target, dataTransfer: { files: [new File(["test"], "sample.torrent")] },
+      preventDefault: vi.fn(), stopImmediatePropagation: vi.fn(),
+    });
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(target.value).toBe(path);
+    expect(target.dispatchEvent).toHaveBeenCalledWith(expect.objectContaining({ type: "input", bubbles: true }));
+  });
+
   it("preserves structured command errors", async () => {
     const error = { code: "busy" };
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ error })));

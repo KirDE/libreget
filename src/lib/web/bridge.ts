@@ -103,14 +103,31 @@ export function installBridge() {
       payload: name === "resize" ? { width: innerWidth, height: innerHeight } : null,
     }));
   }
-  // DropZone reads text lists directly. Other files need a container path.
+  const torrentInput = (target: EventTarget | null) =>
+    target instanceof HTMLInputElement && target.hasAttribute("data-web-torrent") ? target : null;
+  window.addEventListener("dragover", e => {
+    if (e.dataTransfer?.types.includes("Files") && torrentInput(e.target)) e.preventDefault();
+  });
+
+  // Text lists can be read directly. Other files need a container path.
   window.addEventListener("drop", async e => {
     const files = Array.from(e.dataTransfer?.files ?? []);
     if (!files.length || files.every(file => /\.txt$/i.test(file.name))) return;
     e.preventDefault();
     e.stopImmediatePropagation();
+    const input = torrentInput(e.target);
     const position = { x: e.clientX, y: e.clientY };
     try {
+      if (input) {
+        const torrent = files.find(file => file.name.endsWith(".torrent"));
+        if (!torrent) return;
+        const [path] = await upload([torrent]);
+        if (input.isConnected) {
+          input.value = path;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        return;
+      }
       const paths = await upload(files);
       events.deliver({ event: "tauri://drag-drop", payload: { paths, position } });
     } catch (error) {
