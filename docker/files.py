@@ -17,7 +17,7 @@ DIR = os.O_DIRECTORY | os.O_NOFOLLOW | os.O_RDONLY
 MEDIA = set(("jpg jpeg png bmp webp gif avif ico tif tiff heic mp4 m4v webm mov mkv avi mpg "
              "mpeg flv ogv ts m2ts wmv mp3 m4a ogg oga opus wav flac aac wma aiff weba "
              "vtt srt ass ssa txt md csv").split())
-ALLOWED = MEDIA | set("pdf epub docx xlsx pptx odt ods odp rtf zip 7z rar gz tar bz2 xz torrent rnnn".split())
+ALLOWED = MEDIA | set("pdf epub docx xlsx pptx odt ods odp rtf json zip 7z rar gz tar bz2 xz torrent rnnn".split())
 CONVERT = set("mp4 mkv webm avi mov mp3 wav flac aac ogg opus".split())
 PRIVATE = re.compile(r"(?:^|[\W_])(?:cookies?|passwo?rds?|secret|tokens?|credentials?|session|"
                      r"private[-_ ]?key|api[-_ ]?key|auth|oauth|vault|login|keyring|keys?|id_rsa)"

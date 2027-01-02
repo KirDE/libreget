@@ -118,6 +118,17 @@ class BridgeTest(unittest.TestCase):
                              (400, {"error": "web.invalid_path"}))
         server.validate("tool_save_url", {"dest": str(self.downloads / "image.jpg")})
 
+    def test_literal_text_does_not_change_file_validation(self):
+        text = "/usr/bin/python3"
+        for cmd, field, args in [
+            ("subtitle_save", "path", {"cues": [{"text": text}]}),
+            ("tool_tts_speak", "outputPath", {"opts": {"text": text}}),
+            ("tools_save_text", "outputDir", {"content": text}),
+        ]:
+            server.validate(cmd, {**args, field: str(self.downloads / "result")})
+            with self.assertRaisesRegex(ValueError, "web.invalid_path"):
+                server.validate(cmd, {**args, field: str(self.downloads.parent / "other")})
+
     def test_noise_models_can_be_selected_but_not_previewed(self):
         path = self.downloads / "model.rnnn"
         path.write_bytes(b"fixture")
@@ -143,9 +154,11 @@ class BridgeTest(unittest.TestCase):
         self.assertEqual(self.request("/files/save?name=two+words.txt", {})[0], 409)
 
     def test_open_downloads_documents_as_attachments_and_keeps_previews_separate(self):
-        for name in ("notes #1.pdf", "архив.zip"):
+        for name in ("notes #1.pdf", "архив.zip", "metadata.info.json", "chapters.json"):
             path = self.downloads / name
             path.write_bytes(b"test data")
+            self.assertIn({"name": name, "directory": False, "preview": False},
+                          self.request("/files/list")[1]["items"])
             query = "?" + urlencode({"path": path})
             self.assertEqual(self.request("/files/media" + query)[0], 400)
             self.assertEqual(self.request("/files/open" + query), (200, b"test data"))

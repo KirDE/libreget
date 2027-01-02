@@ -76,6 +76,10 @@ def check_paths(value, name=""):
         for item in value:
             check_paths(item, name)
     elif isinstance(value, str) and value:
+        # Subtitle cues, speech, text exports and media labels are literal
+        # content even when the first word looks like an absolute path.
+        if name in ("text", "content", "caption", "description", "message", "title"):
+            return
         # Native commands run in Downloads. Bound absolute paths and parent
         # traversal independently of the spelling of a command's arguments.
         if (value.startswith("/") or ".." in value.split("/")

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { invoke } from "@tauri-apps/api/core";
+import { invoke, transformCallback } from "@tauri-apps/api/core";
 import { addFiles, clearFiles, getFiles, markFileComplete, markFileConverting } from "$lib/stores/convert-store.svelte";
 import { installBridge, message } from "./bridge";
 import { createEvents } from "./events";
@@ -60,6 +60,35 @@ describe("browser transport", () => {
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(target.value).toBe(path);
     expect(target.dispatchEvent).toHaveBeenCalledWith(expect.objectContaining({ type: "input", bubbles: true }));
+  });
+
+  it("accepts file drags in an open Telegram chat and delivers the imported path", async () => {
+    class Pane {
+      isConnected = true;
+      dataset = { webChat: "private:1" };
+      closest(selector: string) { return selector === "[data-web-chat]" ? this : null; }
+    }
+    const path = "/tmp/libreget-imports/abc/notes.txt";
+    const addEventListener = vi.fn();
+    const listener = vi.fn();
+    vi.stubGlobal("window", { addEventListener });
+    vi.stubGlobal("Element", Pane);
+    vi.stubGlobal("HTMLInputElement", class {});
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ path })));
+    installBridge();
+    const handler = transformCallback(listener);
+    await invoke("plugin:event|listen", { event: "tauri://drag-drop", handler });
+    const drag = {
+      target: new Pane(), preventDefault: vi.fn(), stopImmediatePropagation: vi.fn(),
+      dataTransfer: { types: ["Files"], files: [new File(["test"], "notes.txt")] },
+    };
+    const handlers = Object.fromEntries(addEventListener.mock.calls);
+    handlers.dragover(drag);
+    expect(drag.preventDefault).toHaveBeenCalledOnce();
+    await handlers.drop(drag);
+    expect(listener).toHaveBeenCalledWith(expect.objectContaining({
+      payload: expect.objectContaining({ paths: [path] }),
+    }));
   });
 
   it("preserves structured command errors", async () => {

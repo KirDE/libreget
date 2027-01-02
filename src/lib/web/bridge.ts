@@ -105,17 +105,23 @@ export function installBridge() {
   }
   const torrentInput = (target: EventTarget | null) =>
     target instanceof HTMLInputElement && target.hasAttribute("data-web-torrent") ? target : null;
+  const chatPane = (target: EventTarget | null) =>
+    target instanceof Element ? target.closest<HTMLElement>("[data-web-chat]") : null;
   window.addEventListener("dragover", e => {
-    if (e.dataTransfer?.types.includes("Files") && torrentInput(e.target)) e.preventDefault();
+    if (e.dataTransfer?.types.includes("Files") && (torrentInput(e.target) || chatPane(e.target))) {
+      e.preventDefault();
+    }
   });
 
-  // Text lists can be read directly. Other files need a container path.
   window.addEventListener("drop", async e => {
     const files = Array.from(e.dataTransfer?.files ?? []);
-    if (!files.length || files.every(file => /\.txt$/i.test(file.name))) return;
+    if (!files.length) return;
     e.preventDefault();
-    e.stopImmediatePropagation();
     const input = torrentInput(e.target);
+    const pane = input ? null : chatPane(e.target);
+    const chat = pane?.dataset.webChat;
+    if (!input && !pane) return;
+    e.stopImmediatePropagation();
     const position = { x: e.clientX, y: e.clientY };
     try {
       if (input) {
@@ -129,6 +135,7 @@ export function installBridge() {
         return;
       }
       const paths = await upload(files);
+      if (!pane?.isConnected || pane.dataset.webChat !== chat) return;
       events.deliver({ event: "tauri://drag-drop", payload: { paths, position } });
     } catch (error) {
       events.deliver({ event: "tauri://drag-leave", payload: {} });
