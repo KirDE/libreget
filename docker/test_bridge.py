@@ -208,6 +208,23 @@ class BridgeTest(unittest.TestCase):
             self.relay.call("tool_resize", {"opts": opts})
             self.assertEqual(opts["output_dir"], out)
 
+    def test_matching_resize_inputs_use_independent_destinations(self):
+        first, second = [self.request("/files/upload?name=photo.png", data)[1]["path"]
+                         for data in (b"first", b"second")]
+
+        def resize(cmd, args):
+            opts = args["opts"]
+            output = Path(opts["output_dir"]) / "photo-resized.png"
+            output.write_bytes(Path(opts["inputs"][0]).read_bytes())
+            return {"result": {"outputs": [str(output)], "failed": []}}
+
+        self.relay.dispatch = resize
+        args = {"opts": {"inputs": [first, second], "output_dir": ""}}
+        result = self.relay.call("tool_resize", args)["result"]
+        self.assertEqual([Path(p).read_bytes() for p in result["outputs"]], [b"first", b"second"])
+        with self.assertRaisesRegex(ValueError, "web.name_taken"):
+            self.relay.call("tool_img_compress", args)
+
     def test_import_and_conversion_keep_existing_files(self):
         status, data = self.request("/files/upload?name=sample.wav", b"sample")
         self.assertEqual(status, 200)

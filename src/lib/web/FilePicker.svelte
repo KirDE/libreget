@@ -60,9 +60,10 @@
     const start = browsing ? focusPath : options.defaultPath ?? "";
     if (saving) name = basename(start);
     void run(async () => {
-      const folderFirst = options.directory || (browsing && await isDirectory(start));
-      const first = initialFolder(start, folderFirst);
+      let first: string | undefined;
       try {
+        const folderFirst = options.directory || (browsing && await isDirectory(start));
+        first = initialFolder(start, folderFirst);
         await show(first);
       } catch (error) {
         if (first === downloads) throw error;

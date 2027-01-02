@@ -230,6 +230,22 @@ class Transport:
                 and not opts.get("output_dir", "").strip() and has_import(opts)):
             # "Same folder" would strand results next to a temporary upload.
             # Use a fresh shared folder so repeated runs cannot replace files.
+            inputs = opts.get("inputs", [])
+            if isinstance(inputs, list) and len({Path(p).stem.casefold() for p in inputs}) < len(inputs):
+                if cmd != "tool_resize":
+                    raise ValueError("web.name_taken")
+                # Resize may also normalize different extensions to one format.
+                # Keep the original result order and isolate each output.
+                result = {"outputs": [], "failed": []}
+                for path in inputs:
+                    folder = files.create_shared_folder(files.ROOT, "LibreGet-" + secrets.token_hex(6))
+                    item = dict(opts, inputs=[path], output_dir=str(folder))
+                    response = self.dispatch(cmd, dict(args, opts=item))
+                    if "error" in response:
+                        return response
+                    for key in result:
+                        result[key].extend(response["result"][key])
+                return {"result": result}
             folder = files.create_shared_folder(files.ROOT, "LibreGet-" + secrets.token_hex(6))
             opts["output_dir"] = str(folder)
         if cmd == "plugin_command" and args.get("pluginId") == "telegram" and args.get("command") == "telegram_stream_info":

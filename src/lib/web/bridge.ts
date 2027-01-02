@@ -71,7 +71,15 @@ export function installBridge() {
       case "open_path_default":
       case "plugin:opener|open_path": {
         const url = openFileURL(path);
-        if (url && !(await isDirectory(path))) return openTab(url);
+        if (url) {
+          let folder;
+          try {
+            folder = await isDirectory(path);
+          } catch {
+            return pick({ directory: true }, "browse", downloads);
+          }
+          if (!folder) return openTab(url);
+        }
         return pick({ directory: true }, "browse", path);
       }
       case "reveal_file":
